@@ -1,0 +1,283 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-2">
+        <h3 class="box-title">Liên kết website</h3>
+      </div>
+      <div class="col-md-3">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="loadLinkWeb(1)" [(ngModel)]="filter"
+            placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadLinkWeb(1)" title="Tìm kiếm">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <ng-select2 class="select-chon" name="kieulink" [data]="lstKieuLink" [width]="'100%'"
+          [(ngModel)]="idKieuLink" [placeholder]="" (valueChanged)="onChangeKieuLink($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-2">
+        <ng-select2 class="select-chon" name="congbosearch" [data]="lstTrangThaiKichHoat" [width]="'100%'"
+          [(ngModel)]="idTrangThaiKichHoat" [placeholder]="" (valueChanged)="onChangeTrangThaiKichHoat($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-3 text-right">
+        <button *ngIf="LINKWEB_ADD" class="btn btn-success btn-sm" (click)="showAddLinkWeb()" title="Thêm">
+          <i class="fa fa-plus"></i> Thêm
+        </button>
+        <button *ngIf="LINKWEB_EDIT && (LinkWeb.Status == false || isQuanTri)" class="btn btn-primary btn-sm" (click)="showEditLinkWeb(false)"
+          [disabled]="!LinkWeb.Id" title="Sửa">
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <button *ngIf="LINKWEB_DELETE && (LinkWeb.Status == false || isQuanTri)" class="btn btn-danger btn-sm" (click)="deleteLinkWeb()" [disabled]="!LinkWeb.Id"
+          title="Xóa">
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+        <button class="btn btn-info btn-sm" (click)="showEditLinkWeb(true)" [disabled]="!LinkWeb.Id" title="Xem">
+          <i class="fa fa-eye"></i> Xem
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <table *ngIf="listLinkWebs?.length > 0" class="table table-bordered table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="table-checkbox"></th>
+          <th class="sothutu">#</th>
+          <th class="column-image">Hình ảnh</th>
+          <th class="column-ten">Tên</th>
+          <th>Kiểu</th>
+          <th class="column-don-gia">Thứ tự</th>
+          <th class="mota">Mô tả</th>
+          <th>Ngày tạo</th>
+          <th>Thời gian đăng</th>
+          <th>Thời gian kết thúc/hết hạn</th>
+          <!-- <th class="teptin">Tệp tin</th> -->
+          <th class="column-trang-thai">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of listLinkWebs; let i = index" (click)="ClickRow(item)">
+          <td class="table-checkbox">
+            <label class="container-radio">
+              <input type="radio" name="radio" [checked]="item.Checked" />
+              <span class="checkmark"></span>
+            </label>
+          </td>
+          <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td class="column-image">
+            <div class="thumbnail">
+              <img [src]="baseFolder + item.Image" (click)="showAnhGoc(item)" style="cursor: pointer" />
+            </div>
+          </td>
+          <td class="column-ten">{{ item.Name }}</td>
+          <td>{{ item.TypeLink | List: listTypeLinks }}</td>
+          <td class="column-don-gia" style="text-align: right">
+            {{ item.DisplayOrder }}
+          </td>
+          <td class="mota">
+            <div [innerHTML]="item.Description"></div>
+          </td>
+          <td style="text-align: center">
+            {{ item.CreatedDate | date: "dd/MM/yyyy" }}
+          </td>
+          <td style="text-align: center">
+            {{ item.ThoiGianDang.split(' ')[0]}}
+          </td>
+          <td style="text-align: center">
+            {{ item.ThoiGianHetHan.split(' ')[0]}}
+          </td>
+          <!-- <td class="teptin">
+            <i (click)="showAnhGoc(item)" class="fa fa-image"> </i>
+          </td> -->
+          <td class="column-trang-thai">
+            <span *ngIf="item.Status" class="label label-success cls-status-label">Kích hoạt</span>
+            <span *ngIf="!item.Status" class="label label-danger cls-status-label">Khoá</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="listLinkWebs?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+</div>
+<div class="box-footer no-padding">
+  <div class="col-md-12 footer-phantrang">
+    <div class="row">
+      <div class="col-md-5">
+        <div class="dataTables_info">
+          <span>Tổng số bản ghi: {{ totalRow }}</span>
+        </div>
+      </div>
+      <div class="col-md-7 text-right">
+        <div class="page">
+          <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+            [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+            previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Liên kết website</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entityLinkWeb">
+          <div class="box-body">
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tên
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-10">
+                <input type="text" #tenslide="ngModel" [(ngModel)]="entityLinkWeb.Name" required maxlength="255"
+                  name="name" class="form-control" placeholder="Nhập tên danh mục" focus [readonly]="flagView" />
+                <small [hidden]="
+                    tenslide.valid ||
+                    (tenslide.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Tên không được để trống và không vượt quá 255 kí tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Kiểu </label>
+              <div class="col-sm-10">
+                <ng-select2 class="select-chon" name="kieulienket" [data]="listTypeLinks" [width]="'100%'"
+                  [(ngModel)]="entityLinkWeb.TypeLink" [placeholder]="'Vui lòng chọn khách hàng...'"
+                  [disabled]="flagView" [value]="idKieu" (valueChanged)="changeKieu($event)">
+                </ng-select2>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Url </label>
+              <div class="col-sm-10">
+                <input type="text" [(ngModel)]="entityLinkWeb.Url" maxlength="255" name="Url" class="form-control"
+                  placeholder="Đường dẫn" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Thứ tự </label>
+              <div class="col-sm-10">
+                <input type="number" [(ngModel)]="entityLinkWeb.DisplayOrder" name="DisplayOrder" class="form-control"
+                  placeholder="Thứ tự sắp xếp" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Mô tả</label>
+              <div class="col-sm-10">
+                <textarea class="form-control textrea-size" [(ngModel)]="entityLinkWeb.Description" name="Description"
+                  rows="3" placeholder="Nhập ghi chú" [readonly]="flagView"></textarea>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Thời gian đăng</label>
+              <div class="col-sm-4">
+                <datetime name="ThoiGianDang" [(ngModel)]="ThoiGianDang" [timepicker]="false" [disabled]="flagView"
+                  [datepicker]="datepickerNgay" class="date-ngay"></datetime>
+              </div>
+              <label class="col-sm-2 control-label">Thời gian kết thúc/hết hạn</label>
+              <div class="col-sm-4">
+                <datetime name="ThoiGianHetHan" [(ngModel)]="ThoiGianHetHan" [timepicker]="false"
+                  [datepicker]="datepickerNgay" [disabled]="flagView" class="date-ngay"></datetime>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Hình ảnh
+                <span class="error">*</span>
+              </label>
+              <div class="col-md-2 col-sm-2 col-xs-2" style="display: flex">
+                <div class="thumbnail" (click)="openImageExplorer()">
+                  <img [src]="baseFolder + entityLinkWeb.Image" />
+                </div>
+                <div (click)="deleteFile(entityLinkWeb)" *ngIf="entityLinkWeb.Image == '' ? false : true"
+                  style="cursor: pointer" title="Xóa">
+                  <i class="fa fa-trash"></i>
+                </div>
+              </div>
+              <div class="col-md-8 col-sm-8 col-xs-8">
+                <div *ngIf="idKieu == 1 ? true : false">
+                  <span class="error">**</span>: Chọn ảnh có kích thước 220px x
+                  120px để hiển thị tốt nhất
+                </div>
+                <div *ngIf="idKieu == 0 ? true : false">
+                  <span class="error">**</span>: Chọn ảnh có kích thước 50px x
+                  50px để hiển thị tốt nhất
+                </div>
+              </div>
+            </div>
+            <div class="form-group" *ngIf="isQuanTri">
+              <label class="col-sm-2 control-label">Trạng thái </label>
+              <div class="col-sm-10">
+                <label class="custom-checkbox">
+                  <input type="checkbox" [(ngModel)]="entityLinkWeb.Status" name="Status" [disabled]="flagView" />
+                  <span class="helping-el"></span>
+                  Kích hoạt
+                </label>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button *ngIf="!flagView" type="submit" class="btn btn-primary btn-sm" [disabled]="
+                !addEditForm.form.valid || flagSave || !entityLinkWeb.Image
+              ">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<modalimage (SaveCompolete)="SaveCompolete($event)"></modalimage>
+
+<div [ngBusy]="busy"></div>
+
+<div ngDraggable [handle]="myHandle" bsModal #modalShowAnhGoc="bs-modal" class="modal fade modal-mg-top-80"
+  tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-md" style="width: 80%">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Ảnh gốc</h4>
+        <button type="button" class="close pull-right" (click)="modalShowAnhGoc.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="box-body" style="text-align: center">
+        <img [src]="this.anhGoc" style="max-width: 80%" />
+      </div>
+      <div class="box-footer text-right">
+        <button type="button" (click)="modalShowAnhGoc.hide()" class="btn btn-danger btn-sm">
+          <i class="fa fa-close"></i> Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

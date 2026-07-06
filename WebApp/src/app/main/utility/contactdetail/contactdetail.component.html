@@ -1,0 +1,459 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-4">
+        <h3 class="box-title">Thông tin</h3>
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="loadLienHe(1)" [(ngModel)]="filter"
+            placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadLienHe(1)" title="Tìm kiếm">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <button *ngIf="_authenService.hasPermission('CONTACTDETAIL', 'update') && isQuanTri" class="btn btn-primary btn-sm"
+          (click)="showEditLienHe()" data-toggle="tooltip" data-placement="top" title="Sửa" [disabled]="!flagEdit">
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <div class="box-body table-responsive no-padding">
+      <table class="table table-bordered table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="table-checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="all" [checked]="isAllChecked()" (change)="checkAll($event)" />
+                <span class="helping-el"></span>
+              </label>
+            </th>
+            <th>Tên đơn vị</th>
+            <!-- <th></th> -->
+            <th class="phone">Điện thoại</th>
+            <th>Địa chỉ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let lienhe of listLienHes">
+            <td class="table-checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" value="{{ lienhe.Id }}" [(ngModel)]="lienhe.Checked" (change)="Icheck()" />
+                <span class="helping-el"></span>
+              </label>
+            </td>
+            <td>{{ lienhe.Name }}</td>
+            <td class="phone">{{ lienhe.Phone }}</td>
+            <td>{{ lienhe.Address }}</td>
+          </tr>
+          <tr *ngIf="listLienHes?.length == 0">
+            <td colspan="5">Không có bản ghi được tìm thấy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- /.box-body -->
+
+  <div class="box-footer no-padding">
+    <div *ngIf="listLienHes?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- /.box -->
+</div>
+
+<!-- Modal them va sua -->
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow($event)" (onHidden)="handler()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Liên hệ</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entityLienHe">
+          <div class="box-body">
+            <tabset #staticTabs>
+              <tab heading="Thông tin cơ bản">
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Đơn vị chủ quản</label>
+                  <div class="col-sm-10">
+                    <input type="text" [(ngModel)]="entityLienHe.Office" name="office" class="form-control"
+                      placeholder="Nhập văn phòng" [readonly]="flagXem" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tên đơn vị
+                    <span class="error">*</span>
+                  </label>
+                  <div class="col-sm-10">
+                    <input type="text" #manhom="ngModel" [(ngModel)]="entityLienHe.Name" required maxlength="128"
+                      name="manhom" class="form-control" placeholder="Nhập mã nhóm" focus [readonly]="flagXem" />
+                    <small [hidden]="
+                        manhom.valid ||
+                        (manhom.pristine && !addEditForm.submitted)
+                      " class="text-danger">
+                      Tên đơn vị không được để trống và không vượt quá 128 kí tự
+                    </small>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tên tiếng anh Cục</label>
+                  <div class="col-sm-10">
+                    <input type="text" [(ngModel)]="entityLienHe.TenTiengAnh" name="TenTiengAnh" class="form-control"
+                      placeholder="Tên tiếng Anh" [readonly]="flagXem" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Điện thoại</label>
+                  <div class="col-sm-4 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Phone" name="Phone" class="form-control"
+                      placeholder="Điện thoại" [readonly]="flagXem" />
+                  </div>
+                  <label class="col-sm-2 control-label">Email</label>
+                  <div class="col-sm-4 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Email" name="Email" class="form-control"
+                      placeholder="Email" [readonly]="flagXem" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Fax</label>
+                  <div class="col-sm-4 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Fax" name="HotLine" class="form-control"
+                      placeholder="Fax" [readonly]="flagXem" />
+                  </div>
+                  <label class="col-sm-2 control-label">Website</label>
+                  <div class="col-sm-4 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Website" name="Website" class="form-control"
+                      placeholder="Website" [readonly]="flagXem" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Địa chỉ</label>
+                  <div class="col-sm-10">
+                    <input type="text" [(ngModel)]="entityLienHe.Address" name="Address" class="form-control"
+                      placeholder="Nhập địa chỉ" [readonly]="flagXem" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Facebook<span class="text-danger">**</span></label>
+                  <div class="col-sm-3 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Facebook" name="Facebook" class="form-control"
+                      placeholder="Facebook" [readonly]="flagXem" />
+                  </div>
+                  <div class="col-sm-1">
+                    <div (click)="
+                        openImageExplorerNew(
+                          $event,
+                          3,
+                          entityLienHe.facebookImg
+                        )
+                      " title="Chọn ảnh">
+                      <img [src]="
+                          baseFolder +
+                          (entityLienHe.facebookImg != ''
+                            ? entityLienHe.facebookImg
+                            : '/UploadedFiles/noimage.png')
+                        " class="mini-logo" />
+                    </div>
+                    <div *ngIf="entityLienHe.facebookImg != ''">
+                      <a (click)="clearImage(3)" style="
+                          color: red;
+                          position: absolute;
+                          top: 0;
+                          right: 0;
+                          cursor: pointer;
+                        "><i class="fa fa-trash"></i></a>
+                    </div>
+                  </div>
+                  <label class="col-sm-2 control-label">Youtube<span class="text-danger">**</span></label>
+                  <div class="col-sm-3 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Youtube" name="Youtube" class="form-control"
+                      placeholder="Youtube" [readonly]="flagXem" />
+                  </div>
+                  <div class="col-sm-1">
+                    <div (click)="
+                        openImageExplorerNew($event, 4, entityLienHe.youtubeImg)
+                      " title="Chọn ảnh">
+                      <img [src]="
+                          baseFolder +
+                          (entityLienHe.youtubeImg != ''
+                            ? entityLienHe.youtubeImg
+                            : '/UploadedFiles/noimage.png')
+                        " class="mini-logo" />
+                    </div>
+                    <div *ngIf="entityLienHe.youtubeImg != ''">
+                      <a (click)="clearImage(4)" style="
+                          color: red;
+                          position: absolute;
+                          top: 0;
+                          right: 0;
+                          cursor: pointer;
+                        "><i class="fa fa-trash"></i></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Google Plus<span class="text-danger">**</span></label>
+                  <div class="col-sm-3 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Google" name="Google" class="form-control"
+                      placeholder="Google" [readonly]="flagXem" />
+                  </div>
+                  <div class="col-sm-1">
+                    <div (click)="
+                        openImageExplorerNew($event, 5, entityLienHe.googleImg)
+                      " title="Chọn ảnh">
+                      <img [src]="
+                          baseFolder +
+                          (entityLienHe.googleImg != ''
+                            ? entityLienHe.googleImg
+                            : '/UploadedFiles/noimage.png')
+                        " class="mini-logo" />
+                    </div>
+                    <div *ngIf="entityLienHe.googleImg != ''">
+                      <a (click)="clearImage(5)" style="
+                          color: red;
+                          position: absolute;
+                          top: 0;
+                          right: 0;
+                          cursor: pointer;
+                        "><i class="fa fa-trash"></i></a>
+                    </div>
+                  </div>
+                  <label class="col-sm-2 control-label">Twitter<span class="text-danger">**</span></label>
+                  <div class="col-sm-3 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Twitter" name="Twitter" class="form-control"
+                      placeholder="Twitter" [readonly]="flagXem" />
+                  </div>
+                  <div class="col-sm-1">
+                    <div (click)="
+                        openImageExplorerNew($event, 6, entityLienHe.twitterImg)
+                      " title="Chọn ảnh">
+                      <img [src]="
+                          baseFolder +
+                          (entityLienHe.twitterImg != ''
+                            ? entityLienHe.twitterImg
+                            : '/UploadedFiles/noimage.png')
+                        " class="mini-logo" />
+                    </div>
+                    <div *ngIf="entityLienHe.twitterImg != ''">
+                      <a (click)="clearImage(6)" style="
+                          color: red;
+                          position: absolute;
+                          top: 0;
+                          right: 0;
+                          cursor: pointer;
+                        "><i class="fa fa-trash"></i></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Instagram<span class="text-danger">**</span></label>
+                  <div class="col-sm-3 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Linkedin" name="Linkedin" class="form-control"
+                      placeholder="Linkedin" [readonly]="flagXem" />
+                  </div>
+                  <div class="col-sm-1">
+                    <div (click)="
+                        openImageExplorerNew(
+                          $event,
+                          7,
+                          entityLienHe.instagramImg
+                        )
+                      " title="Chọn ảnh">
+                      <img [src]="
+                          baseFolder +
+                          (entityLienHe.instagramImg != ''
+                            ? entityLienHe.instagramImg
+                            : '/UploadedFiles/noimage.png')
+                        " class="mini-logo" />
+                    </div>
+                    <div *ngIf="entityLienHe.instagramImg != ''">
+                      <a (click)="clearImage(7)" style="
+                          color: red;
+                          position: absolute;
+                          top: 0;
+                          right: 0;
+                          cursor: pointer;
+                        "><i class="fa fa-trash"></i></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Kinh độ</label>
+                  <div class="col-sm-4 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Lat" name="Lat" class="form-control"
+                      placeholder="Kinh độ" [readonly]="flagXem" />
+                  </div>
+                  <label class="col-sm-2 control-label">Vĩ độ</label>
+                  <div class="col-sm-4 date">
+                    <input type="text" [(ngModel)]="entityLienHe.Lng" name="Lng" class="form-control"
+                      placeholder="Vĩ độ" [readonly]="flagXem" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Mô tả</label>
+                  <div class="col-sm-10">
+                    <textarea class="form-control textrea-size" [(ngModel)]="entityLienHe.Description"
+                      name="Description" rows="3" placeholder="Nhập mô tả" [readonly]="flagXem"></textarea>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Logo</label>
+                  <div class="col-md-2 col-sm-2 col-xs-12">
+                    <div class="thumbnail" (click)="
+                        openImageExplorerNew($event, 1, entityLienHe.Logo)
+                      ">
+                      <img [src]="
+                          baseFolder +
+                          (entityLienHe.Logo != ''
+                            ? entityLienHe.Logo
+                            : '/UploadedFiles/noimage.png')
+                        " />
+                    </div>
+                    <div *ngIf="entityLienHe.Logo != ''">
+                      <a (click)="clearLogo()" style="
+                          color: red;
+                          position: absolute;
+                          top: 0;
+                          right: 0;
+                          cursor: pointer;
+                        "><i class="fa fa-trash"></i></a>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                  <label class="col-sm-2 control-label">Favicon (16px:16px )</label>
+                  <div class="col-md-2 col-sm-2 col-xs-12">
+                    <div class="thumbnail" (click)="
+                        openImageExplorerNew($event, 8, entityLienHe.Favicon)
+                      ">
+                      <img [src]="baseFolder + entityLienHe.Favicon" />
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <span class="col-md-1"></span>
+                  <span class="col-md-5" style="text-align: left">
+                    <span class="text-danger">**</span>: Chọn các icon kích cỡ
+                    32x32 để hiển thị tốt nhất
+                  </span>
+                </div>
+              </tab>
+              <tab heading="Thông tin Chân trang">
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Thông tin hiển thị chân trang</label>
+                  <div class="col-sm-10">
+                    <ckeditor #ckeditor name="Content" [(ngModel)]="entityLienHe.Other" [config]="ckConfigFull"
+                      debounce="500">
+                      <ckbutton [name]="'imageExplorer'" [command]="'openImageExplorer'"
+                        (click)="openImageExplorer($event, 2)" [icon]="'/assets/img/icon_image.png'"
+                        [label]="'Mở quản lý ảnh'" [toolbar]="'insert,1'">
+                      </ckbutton>
+                    </ckeditor>
+                  </div>
+                </div>
+              </tab>
+              <tab heading="Điều khoản đăng ký">
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Điều khoản đăng ký</label>
+                  <div class="col-sm-10">
+                    <ckeditor #ckeditor name="DieuKhoanDangKy" [(ngModel)]="entityLienHe.DieuKhoanDangKy"
+                      [config]="ckConfigFull" debounce="500">
+                      <ckbutton [name]="'imageExplorer'" [command]="'openImageExplorer'"
+                        (click)="openImageExplorer($event, 2)" [icon]="'/assets/img/icon_image.png'"
+                        [label]="'Mở quản lý ảnh'" [toolbar]="'insert,1'">
+                      </ckbutton>
+                    </ckeditor>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">
+                    Tệp mẫu đăng ký Tổ chức
+                  </label>
+                  <div class="col-md-8 col-sm-8 col-xs-12" style="padding-top: 7px">
+                    {{ entityLienHe.TenFileMau }}
+                  </div>
+                  <div class="col-md-2 text-right" style="padding-top: 4px">
+                    <label for="file1" style="color: #3c8dbc" class="btn btn-default btn-xs"><i
+                        class="fa fa-upload"></i></label>
+                    <input class="fileInput" type="file" name="file1" id="file1"
+                      (change)="fileSelected($event.target.files[0])" style="display: none" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">
+                    Tệp mẫu đăng ký Cá nhân
+                  </label>
+                  <div class="col-md-8 col-sm-8 col-xs-12" style="padding-top: 7px">
+                    {{ entityLienHe.TenFileMauCaNhan }}
+                  </div>
+                  <div class="col-md-2 text-right" style="padding-top: 4px">
+                    <label for="fileCaNhan" style="color: #3c8dbc" class="btn btn-default btn-xs"><i
+                        class="fa fa-upload"></i></label>
+                    <input class="fileInput" type="file" name="fileCaNhan" id="fileCaNhan"
+                      (change)="fileCaNhanSelected($event.target.files[0])" style="display: none" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">
+                    Tệp mẫu thay đổi thông tin
+                  </label>
+                  <div class="col-md-8 col-sm-8 col-xs-12" style="padding-top: 7px">
+                    {{ entityLienHe.TenFileMauThayDoi }}
+                  </div>
+                  <div class="col-md-2 text-right" style="padding-top: 4px">
+                    <label for="fileThayDoi" style="color: #3c8dbc" class="btn btn-default btn-xs"><i
+                        class="fa fa-upload"></i></label>
+                    <input class="fileInput" type="file" name="fileThayDoi" id="fileThayDoi"
+                      (change)="fileThayDoiSelected($event.target.files[0])" style="display: none" />
+                  </div>
+                </div>
+              </tab>
+            </tabset>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button type="submit" class="btn btn-primary btn-sm" [disabled]="!addEditForm.form.valid">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<modalimage (SaveCompolete)="SaveCompolete($event)"></modalimage>
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>

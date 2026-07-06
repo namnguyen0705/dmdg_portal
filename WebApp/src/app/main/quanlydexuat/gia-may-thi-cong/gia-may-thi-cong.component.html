@@ -1,0 +1,387 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-2">
+        <h3 class="box-title">Giá máy thi công</h3>
+      </div>
+      <div class="col-md-3">
+        <div class="col-md-6">
+          <datetime name="tuNgay" [(ngModel)]="TuNgay" [timepicker]="false" [datepicker]="datepickerTuNgay"
+          class="date-ngay"></datetime>
+        </div>
+        <div class="col-md-6">
+          <datetime name="denNgay" [(ngModel)]="DenNgay" [timepicker]="false" [datepicker]="datepickerDenNgay" 
+              class="date-ngay"></datetime>
+        </div>
+      </div>
+      <div class="col-md-1">
+        <ng-select2 *ngIf="lstTrangThai?.length > 0" class="select-chon" name="categorysearch" [data]="lstTrangThai"
+          [width]="'100%'" [(ngModel)]="idTrangThaiGiaMayThiCong" [placeholder]="'Chọn trạng thái'"
+          (valueChanged)="onChangeTrangThai($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-3">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="loadGiaMayThiCong(1)"
+            [(ngModel)]="filter" placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadGiaMayThiCong(1)">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-3 text-right">
+        <div class="btn-group" dropdown>
+          <button id="button-basic" dropdownToggle type="button" class="btn btn-primary dropdown-toggle btn-sm"
+            aria-controls="dropdown-basic" [title]="'Xuất file'">
+            <i class="fa fa-file-o" aria-hidden="true"></i>
+          </button>
+          <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="button-basic">
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="showModalPdf()"
+                [title]="'Xuất PDF'">
+                <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+              </button>
+            </li>
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="exportExcel()"
+                [title]="'Xuất Excel'">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i> Xuất Excel
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button class="btn btn-primary btn-sm" (click)="showEditDinhMuc(false)" [disabled]="!giaMayThiCong?.Id" 
+        *ngIf="_authenService.hasPermission('DXGCM', 'update')">
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <button class="btn btn-danger btn-sm" (click)="deleteDinhMuc()" [disabled]="!giaMayThiCong?.Id" 
+        *ngIf="_authenService.hasPermission('DXGCM', 'delete')">
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+        <!-- <button class="btn btn-info btn-sm" (click)="showEditDinhMuc(true)" [disabled]="!giaMayThiCong?.Id">
+                    <i class="fa fa-eye"></i> Xem
+                </button> -->
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <table *ngIf="lstGiaMayThiCong?.length > 0" class="table table-bordered table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="table-checkbox"></th>
+          <th class="sothutu">#</th>
+          <th class="dx-sovb">Số văn bản</th>
+          <th class="colDate">Ngày ban hành</th>
+          <th class="tenvanban">Tên văn bản</th>
+          <th>Đơn vị đề xuất</th>
+          <th class="colDate">Hiệu lực</th>
+          <th class="teptin td-taptin">Tệp tin</th>
+          <th class="colCreatedBy">Người gửi</th>
+          <th class="colDate">Ngày gửi</th>
+          <th class="colCreatedBy">Người duyệt</th>
+          <th class="colDate">Ngày duyệt</th>
+          <th class="colDate">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of lstGiaMayThiCong; let i = index" (click)="ClickRow(item)">
+          <td class="table-checkbox">
+            <label class="container-radio">
+              <input type="radio" name="radio" [checked]="item.Checked" />
+              <span class="checkmark"></span>
+            </label>
+          </td>
+          <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td class="dx-sovb text-break-word" title="{{ item.SoBanHanh }}">{{ item.SoBanHanh }}</td>
+          <td class="colDate">{{ item.NgayBanHanh | date: "dd/MM/yyyy" }}</td>
+          <td class="tenvanban">{{ item.Ten }}</td>
+          <td>
+            {{ item.TenCoQuanBanHanh }}
+          </td>
+          <td class="colDate">{{ item.HieuLuc | date: "dd/MM/yyyy" }}</td>
+          <td class="teptin td-taptin">
+            <ng-container *ngIf="item.ListFile != undefined">
+              <ul class="ul-TapTinHidden">
+                <li *ngFor="let tt of item.ListFile" (click)="download(tt.TapTin, tt.TenTapTin)"
+                  title="{{ tt.TenTapTin }}">
+                  <span>{{ tt.TenTapTin }}</span>
+                </li>
+              </ul>
+            </ng-container>
+          </td>
+          <td class="colCreatedBy text-break-word" title="{{ item.NguoiGui }}">{{ item.NguoiGui }}</td>
+          <td class="colDate text-break-word">{{ item.CreatedDate | date : 'dd/MM/yyyy' }}</td>
+          <td class="colCreatedBy text-break-word" title="{{ item.ThamKhaoTen }}">{{ item.ThamKhaoTen }}</td>
+          <td class="colDate text-break-word">{{ item.ThamKhaoDate | date : 'dd/MM/yyyy' }}</td>
+          <td class="colDate">
+            {{ item.TenTrangThai }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="lstGiaMayThiCong?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <div class="box-footer no-padding">
+    <div *ngIf="lstGiaMayThiCong?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;">
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Giá máy thi công</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entityGiaMayThiCong">
+          <div class="box-body">
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tên văn bản
+              </label>
+              <div class="col-sm-10">
+                <input type="text" #tendinhmuc="ngModel" [(ngModel)]="entityGiaMayThiCong.Ten" name="TenDinhMuc"
+                  class="form-control" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Đơn vị đề xuất</label>
+              <div class="col-sm-10">
+                <input type="text" [(ngModel)]="entityGiaMayThiCong.TenCoQuanBanHanh" name="TenCoQuanBanHanh"
+                  class="form-control" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Số văn bản</label>
+              <div class="col-sm-4">
+                <input type="text" #SoBanHanh="ngModel" [(ngModel)]="entityGiaMayThiCong.SoBanHanh"
+                  name="SoBanHanh" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Ngày ban hành</label>
+              <div class="col-sm-4 date-ngay">
+                <datetime name="ngaycap" [(ngModel)]="NgayBanHanh" [timepicker]="false" [datepicker]="datepickerNgay"
+                  class="date-ngay"></datetime>
+              </div>
+              <label class="col-sm-2 control-label">Hiệu lực</label>
+              <div class="col-sm-4">
+                <datetime name="hieuluc" [(ngModel)]="HieuLuc" [timepicker]="false" [datepicker]="datepickerNgay"
+                  class="date-ngay"></datetime>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Năm</label>
+              <div class="col-sm-2">
+                <ng-select2 class="select-chon" #Nam="ngModel" name="Nam" [data]="lstNam" [width]="'100%'"
+                  [(ngModel)]="entityGiaMayThiCong.Nam">
+                </ng-select2>
+              </div>
+              <div class="col-sm-2"></div>
+              <label class="col-sm-2 control-label">Tháng/Quý</label>
+              <div class="col-sm-2">
+                <ng-select2 class="select-chon" #ThangQuy="ngModel" name="ThangQuy" [data]="lstThangQuy"
+                  [width]="'100%'" [(ngModel)]="entityGiaMayThiCong.ThangQuy">
+                </ng-select2>
+              </div>
+              <div class="col-sm-2"></div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tệp tin dữ liệu </label>
+              <div class="col-sm-4">
+                <div style="max-height: 400px; overflow: auto">
+                  <p class="tenfile">
+                    <a (click)="
+                        clickDownload(
+                          entityGiaMayThiCong.DuongDanFile,
+                          entityGiaMayThiCong.TenTapTin
+                        )
+                      ">{{ entityGiaMayThiCong.TenTapTin }}</a>
+                  </p>
+                </div>
+              </div>
+              <label class="col-sm-2 control-label">Tệp tin đính kèm </label>
+              <div class="col-sm-4">
+                <div style="max-height: 400px; overflow: auto">
+                  <p class="tenfile" *ngFor="let file of entityGiaMayThiCong.ListFile">
+                    -
+                    <a (click)="clickDownload(file.TapTin, file.TenTapTin)">
+                      {{ file.TenTapTin }}</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tỉnh/Thành phố</label>
+              <div class="col-sm-4" *ngIf="lstCoQuanBanHanh != undefined">
+                <ng-select2 class="select-chon" name="category" [data]="lstCoQuanBanHanh" [width]="'100%'"
+                  [(ngModel)]="entityGiaMayThiCong.IdCoQuanBanHanh" required>
+                </ng-select2>
+              </div>
+              <label class="col-sm-2 control-label">Trạng thái </label>
+              <div class="col-sm-4">
+                <label class="control-label">{{
+                  entityGiaMayThiCong.IdTrangThai == 1 ? "Tham khảo" : "Đề xuất"
+                  }}</label>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button type="button" class="btn btn-success btn-sm" *ngIf="entityGiaMayThiCong.IdTrangThai != 1"
+              (click)="DuaVaoThamKhao()">
+              <i class="fa fa-upload"></i>Tham khảo
+            </button>
+            <button *ngIf="!flagView" type="submit" class="btn btn-primary btn-sm" [disabled]="!addEditForm.form.valid">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button *ngIf="!flagView" type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div ngDraggable [handle]="myHandle" bsModal #modalImport="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg modal-dialog-centered" style="width: 500px">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Import Excel</h4>
+        <button type="button" class="close pull-right" (click)="modalImport.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" *ngIf="dinhMucImport?.ListFile.length > 0">
+        <div *ngFor="let item of dinhMucImport.ListFile" style="display: flex; justify-content: space-between">
+          <div title="{{ getFileName(item.TenFile) }}" class="fileName">
+            {{ item.TenFile }}
+          </div>
+          <div *ngIf="item.IsExcel && !item.DaImport">
+            <button class="btn btn-sm btn-info" style="cursor: pointer" (click)="ImportExcel(item)">
+              Import File
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div [ngBusy]="busy"></div>
+
+<!-- Modal Pdf -->
+<div bsModal #modalShowPDF="bs-modal" class="modal fade modal-mg-top-80 modalPdf" tabindex="-1" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Xuất PDF</h4>
+        <button type="button" class="close pull-right" (click)="modalShowPDF.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <!-- Body -->
+      <div>
+        <div class="box-body body-max-height-450" id="content" #content>
+          <h3 class="box-title" style="text-align: center">Giá máy thi công</h3>
+          <table *ngIf="lstGiaMayThiCongFilter?.length > 0" class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th class="sothutu">#</th>
+                <th class="sovanban">Số văn bản</th>
+                <th>Ngày ban hành</th>
+                <th class="tenvanban">Tên văn bản</th>
+                <th>Đơn vị đề xuất</th>
+                <th>Hiệu lực</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lstGiaMayThiCongFilter; let i = index">
+                <td class="sothutu">
+                  {{ (pageIndex - 1) * pageSize + i + 1 }}
+                </td>
+                <td>
+                  {{ item.SoBanHanh }}
+                </td>
+                <td>
+                  {{ item.NgayBanHanh | date: "dd/MM/yyyy" }}
+                </td>
+                <td>{{ item.Ten }}</td>
+                <td>{{ item.TenCoQuanBanHanh }}</td>
+                <td>{{ item.HieuLuc | date: "dd/MM/yyyy" }}</td>
+                <td>
+                  {{ item?.Portal_DanhMucTrangThaiDinhMuc?.TenTrangThai }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="box-footer no-padding">
+        <div *ngIf="lstGiaMayThiCongFilter?.length > 0" class="col-md-12 footer-phantrang">
+          <div class="row">
+            <div class="col-md-5">
+              <div class="dataTables_info">
+                <span>Tổng số bản ghi: {{ totalRow }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div class="box-footer text-right">
+        <div class="col-md-7"></div>
+        <div class="col-md-2" style="text-align: center">
+          <ng-select2 class="select-chon" name="chonkieupdf" [data]="lstKieuPdf" [width]="'100%'"
+            [(ngModel)]="idKieuPdf" [placeholder]="" (valueChanged)="selectKieuExport($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary btn-sm" (click)="exportPDF()">
+            <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+          </button>
+
+          <button type="button" (click)="modalShowPDF.hide()" class="btn btn-danger btn-sm">
+            <i class="fa fa-close"></i> Hủy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pdf -->

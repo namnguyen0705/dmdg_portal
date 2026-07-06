@@ -1,0 +1,136 @@
+﻿@model WebAPI.Models.Web.TraCuuDonGiaViewModel
+@{
+    ViewBag.Title = "Tra cứu suất vốn đầu tư";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+@section HeaderCss
+    {
+    <link href="~/Content/bootstrap-datepicker.min.css" rel="stylesheet" />
+}
+
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu suất vốn đầu tư</h4>
+    </div>
+    <div class="box-body">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label>Đơn vị ban hành</label>
+                    <select class="form-control select2" id="idDonVi">
+                        <option value="">Tất cả</option>
+                        @foreach (var item in Model.DonVis)
+                        {
+                            <option value="@item.Id">@item.Ten</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-6">
+                    <label>Tỉnh/Thành phố</label>
+                    <select class="form-control select2" id="idTinh">
+                        <option value="">Tất cả</option>
+                        @foreach (var item in Model.DcDmTinhs)
+                        {
+                            <option value="@item.IDTinh">@item.Ten</option>
+                        }
+                    </select>
+                </div>
+                
+            </div>
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label>Số văn bản</label>
+                    <input type="text" class="form-control" id="txtSoVanBan" placeholder="Nhập số văn bản" autofocus>
+                </div>
+                <div class="col-sm-6">
+                    <label>Tên suất vốn đầu tư</label>
+                    <input type="text" class="form-control" id="txtTemSuatVonDauTu" placeholder="Nhập tên suất vốn đầu tư">
+                </div>
+            </div>
+            <div class="form-group text-right">
+                <div class="col-sm-3" style="text-align: left;">
+                    <label>Hiệu lực</label>
+                    <select class="form-control select2" id="hieuluc">
+                        <option value="">Tất cả</option>
+                        <option value="1">Còn hiệu lực</option>
+                        <option value="0">Hết hiệu lực</option>
+                        <option value="2">Hết hiệu lực 1 phần</option>
+                    </select>
+                </div>
+                <div class="col-sm-3" style="text-align: left;">
+                    <label>Năm ban hành</label>
+                    <select class="form-control select2" id="idNam">
+                        <option value="">Tất cả</option>
+                        @foreach (var item in Model.Nams)
+                        {
+                            <option value="@item">@item</option>
+                        }
+                        @*@{
+            var namHienTai = DateTime.Now.Year;
+        }
+        @for (int i = 0; i < 20; i++)
+        {
+            <option value="@(namHienTai-i)">@(namHienTai - i)</option>
+        }*@
+                    </select>
+                </div>
+                <div class="col-sm-6 tracuu">
+                    <button type="reset" class="btn btn-default">Làm mới</button>
+                    <button id="btntimkiemdongia" type="submit" class="btn btn-info">Tra cứu</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body">
+        <table class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr>
+                    <th class="col-stt">STT</th>
+                    <th class="col-mahieu">Số văn bản</th>
+                    <th class="col-ngay">Ngày ban hành</th>
+                    <th>Tên suất vốn đầu tư</th>
+                    <th class="col-chuc-nang"></th>
+                </tr>
+            </thead>
+            <tbody id="bodynoidung">
+                <tr>
+                    <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-12 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang">
+                </select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination"></ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+@section footerJS
+{
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.vi.min.js"></script>
+    <script>
+        $('.date').datepicker({
+            format: "dd/mm/yyyy",
+            clearBtn: true,
+            autoclose: true,
+            language: 'vi'
+        });
+    </script>
+    <script src="~/Scripts/banhanh/timkiemsuatvondautu.js"></script>
+}

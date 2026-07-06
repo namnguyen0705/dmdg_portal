@@ -1,0 +1,139 @@
+﻿@model WebAPI.Models.DienDan.BaiVietPageViewModel
+@{
+    ViewBag.Title = Model.ChuDe.Ten;
+    Layout = "~/Views/Shared/_LayoutDienDan.cshtml";
+}
+<div class="underMenu">
+    <div class="col-md-9 hidden-sm hidden-xs col-lg-9" style="padding: 0;">
+        <ul class="breadcrumb">
+            <li><a href="/index.html">TRANG CHỦ</a></li>
+            <li><a href="/tra-cuu-csdl.html">HỆ THỐNG CSDL</a></li>
+            <li><a href="/diendan/index.html">DIỄN ĐÀN KTXD</a></li>
+            <li>@Model.ChuDe.Ten</li>
+        </ul>
+    </div>
+    <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3" style="padding: 0;line-height: 32px; padding-right: 16px;">
+        <div id="clock" class="ngay-hien-tai"></div>
+    </div>
+</div>
+<div class="row diendan">
+    <div class="box box-primary">
+        <div class="box-header">
+            <h4>@Model.ChuDe.Ten</h4>
+        </div>
+        <div class="box-body">
+            @if (Model.BaiViet.TotalCount == 0 && Model.Ghims.Count == 0)
+            {
+                <p class="text-center">Không có bài viết nào!</p>
+            }
+            @foreach (var chuDe in Model.Ghims)
+            {
+                <div class="baiviet">
+                    <div class="dd-avatar">
+                        @if (string.IsNullOrWhiteSpace(chuDe.Avatar))
+                        {
+                            <i class="far fa-comments"></i>
+                        }
+                        else
+                        {
+                            <img src="@chuDe.Avatar" />
+                        }
+                    </div>
+                    <div class="bv-tieude">
+                        <p><a href="/diendan/@(chuDe.Alias).bv-@(chuDe.Id).html">@chuDe.Ten</a></p>
+                        <span>@chuDe.TenTaiKhoanTao - @(chuDe.UpdatedDate?.ToString("dd/MM/yyyy"))</span>
+                    </div>
+                    <div class="bv-ghim">
+                        <i class="fas fa-thumbtack"></i>
+                    </div>
+                    <div class="structItem-cell structItem-cell--meta" title="First message reaction score: 7">
+                        <dl class="pairs pairs--justified">
+                            <dt>Trả lời</dt>
+                            <dd>@chuDe.SoBinhLuan</dd>
+                        </dl>
+                        <dl class="pairs pairs--justified structItem-minor">
+                            <dt>Đọc</dt>
+                            <dd>@chuDe.View</dd>
+                        </dl>
+                    </div>
+                    <div class="dd-binhluan">
+                        <div class="bl-tk text-right">
+                            <p>@(chuDe.BinhLuans.FirstOrDefault()?.UpdatedDate?.ToString("dd/MM/yyyy"))</p>
+                            <p>@(chuDe.BinhLuans.FirstOrDefault()?.TenTaiKhoanTao)</p>
+                        </div>
+                        <div class="bl-avatar">
+                            @if (string.IsNullOrWhiteSpace(chuDe.BinhLuans.FirstOrDefault()?.Avatar))
+                            {
+                                @*<i class="far fa-comments"></i>*@
+                            }
+                            else
+                            {
+                                <img src="@(chuDe.BinhLuans.FirstOrDefault()?.Avatar)" />
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            <div class="hrGhim"></div>
+            @foreach (var chuDe in Model.BaiViet.Items)
+            {
+                <div class="baiviet">
+                    <div class="dd-avatar">
+                        @if (string.IsNullOrWhiteSpace(chuDe.Avatar))
+                        {
+                            <i class="far fa-comments"></i>
+                        }
+                        else
+                        {
+                            <img src="@chuDe.Avatar" />
+                        }
+                    </div>
+                    <div class="bv-tieude">
+                        <p><a href="/diendan/@(chuDe.Alias).bv-@(chuDe.Id).html">@chuDe.Ten</a></p>
+                        <span>@chuDe.TenTaiKhoanTao - @(chuDe.UpdatedDate?.ToString("dd/MM/yyyy"))</span>
+                    </div>
+                    <div class="structItem-cell structItem-cell--meta" title="First message reaction score: 7">
+                        <dl class="pairs pairs--justified">
+                            <dt>Trả lời</dt>
+                            <dd>@chuDe.SoBinhLuan</dd>
+                        </dl>
+                        <dl class="pairs pairs--justified structItem-minor">
+                            <dt>Đọc</dt>
+                            <dd>@chuDe.View</dd>
+                        </dl>
+                    </div>
+                    <div class="dd-binhluan">
+                        <div class="bl-tk text-right">
+                            <p>@(chuDe.BinhLuans.FirstOrDefault()?.UpdatedDate?.ToString("dd/MM/yyyy"))</p>
+                            <p>@(chuDe.BinhLuans.FirstOrDefault()?.TenTaiKhoanTao)</p>
+                        </div>
+                        <div class="bl-avatar">
+                            @if (string.IsNullOrWhiteSpace(chuDe.BinhLuans.FirstOrDefault()?.Avatar))
+                            {
+                                @*<i class="far fa-comments"></i>*@
+                            }
+                            else
+                            {
+                                <img src="@(chuDe.BinhLuans.FirstOrDefault()?.Avatar)" />
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        @if (Model.IsTaoChuDe)
+        {
+            <div class="box-footer">
+                <div class="col-md-6"></div>
+                <div class="col-md-6 text-right ft-tao">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a class="tao-chu-de" href="/diendan/them-bai-viet/@Model.ChuDe.Id">
+                            <span>Tạo bài viết</span>
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

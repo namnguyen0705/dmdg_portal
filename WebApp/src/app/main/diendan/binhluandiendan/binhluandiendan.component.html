@@ -1,0 +1,293 @@
+<div class="row box_xay_dung_cong_trinh">
+  <div class="col-md-4">
+    <tabset #staticTabs>
+      <tab heading="Danh sách bài viết">
+        <div class="box box-primary box-chieu-cao" style="border-radius: 0px">
+          <div class="box-header with-border">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="filter"
+                    (keyup.enter)="loadBaiViet(1)"
+                    [(ngModel)]="filter"
+                    placeholder="Từ khóa"
+                  />
+                  <span class="input-group-btn">
+                    <button
+                      class="btn btn-info btn-flat btn-sm"
+                      type="button"
+                      (click)="loadBaiViet(1)"
+                    >
+                      <i class="fa fa-search"></i>
+                    </button>
+                  </span>
+                </div>
+              </div>
+              <div class="col-md-4 text-right"></div>
+            </div>
+          </div>
+          <div class="box-body" style="height: calc(100vh - 191px)">
+            <table
+              *ngIf="baiViets?.length > 0"
+              class="table table-bordered table-striped table-hover"
+            >
+              <thead>
+                <tr>
+                  <th class="table-checkbox"></th>
+                  <th class="sothutu">#</th>
+                  <th>Tên bài viết</th>
+                  <!-- <th class="datetime">Ngày tạo</th> -->
+                  <th class="column-trang-thai">Bình luận</th>
+                  <th class="column-trang-thai">Like</th>
+                </tr>
+              </thead>
+              <tbody style="height: calc(100vh - 220px)">
+                <tr
+                  *ngFor="let item of baiViets; let i = index"
+                  [ngClass]="item.expanded ? '' : 'table-row-an'"
+                  (click)="ClickRow(item)"
+                >
+                  <td class="table-checkbox">
+                    <label class="container-radio">
+                      <input
+                        type="radio"
+                        name="radio"
+                        [checked]="item.Checked"
+                      />
+                      <span class="checkmark"></span>
+                    </label>
+                  </td>
+                  <td class="sothutu">
+                    {{ (pageIndex - 1) * pageSize + i + 1 }}
+                  </td>
+                  <td>{{ item.Ten }}</td>
+                  <!-- <td class="datetime">
+                    {{ item.CreatedDate | date: "yyyy-MM-dd hh:mm" }}
+                  </td> -->
+                  <td class="column-trang-thai">{{ item.SoBinhLuan }}</td>
+                  <td class="column-trang-thai">{{ item.SoLike }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div *ngIf="baiViets?.length == 0" class="col-md-12">
+              <div class="alert alert-info">
+                <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được
+                tìm thấy!
+              </div>
+            </div>
+          </div>
+          <div class="box-footer no-padding">
+            <div
+              *ngIf="baiViets?.length > 0"
+              class="col-md-12 footer-phantrang"
+            >
+              <div class="row">
+                <div class="col-md-5">
+                  <div class="dataTables_info">
+                    <span>Tổng số bản ghi: {{ totalRow }}</span>
+                  </div>
+                </div>
+                <div class="col-md-7 text-right">
+                  <div class="page">
+                    <pagination
+                      [boundaryLinks]="true"
+                      [itemsPerPage]="pageSize"
+                      (pageChanged)="pageChanged($event)"
+                      [totalItems]="totalRow"
+                      [maxSize]="maxSize"
+                      [(ngModel)]="pageIndex"
+                      class="pagination-sm"
+                      previousText="&lsaquo;"
+                      nextText="&rsaquo;"
+                      firstText="&laquo;"
+                      lastText="&raquo;"
+                    ></pagination>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </tab>
+    </tabset>
+  </div>
+  <div class="col-md-8 padding_bang">
+    <tabset #staticTabs>
+      <tab heading="Danh sách bình luận">
+        <div class="box box-primary box-chieu-cao" style="border-radius: 0px">
+          <div class="box-header with-border">
+            <div class="row">
+              <div class="col-md-5">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="filterBL"
+                    (keyup.enter)="loadBinhLuan()"
+                    [(ngModel)]="filterBL"
+                    placeholder="Tên tài khoản"
+                  />
+                  <span class="input-group-btn">
+                    <button
+                      class="btn btn-info btn-flat btn-sm"
+                      type="button"
+                      (click)="loadBinhLuan()"
+                    >
+                      <i class="fa fa-search"></i>
+                    </button>
+                  </span>
+                </div>
+              </div>
+              <div class="col-md-5"></div>
+              <div class="col-md-2">
+                <button
+                  type="button"
+                  class="btn btn-warning btn-sm"
+                  (click)="checkTuNhayCam()"
+                  [disabled]="baiViets?.length == 0"
+                  title="Kiểm tra từ nhạy cảm"
+                >
+                  Kiểm tra
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="box-body" style="height: calc(100vh - 191px)">
+            <div style="height: calc(100vh - 220px); padding: 8px">
+              <div class="itemBL" *ngFor="let item of binhLuans; let i = index">
+                <div class="outterName">
+                  <span class="blName">{{ item.TenTaiKhoanTao }}</span>
+                  <button
+                    class="btn btn-danger btn-sm blDel"
+                    (click)="deleteBL(item.Id)"
+                  >
+                    <i class="fa fa-trash"></i> Xóa
+                  </button>
+                  <span class="blDate">{{
+                    item.CreatedDate | date: "dd/MM/yyyy HH:mm"
+                  }}</span>
+                </div>
+                <div
+                  class="outterNoiDung"
+                  [innerHTML]="item.NoiDung"
+                  [ngClass]="item.isViPham == true ? 'vi-pham' : ''"
+                ></div>
+                <div class="outterFile" *ngIf="item.TapTinDinhKems.length > 0">
+                  <span>Tệp đính kèm:</span>
+                  <ul>
+                    <li *ngFor="let tdk of item.TapTinDinhKems">
+                      <a (click)="clickDownload(tdk.DuongDan, tdk.TenTapTin)">{{
+                        tdk.TenTapTin
+                      }}</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="box-footer no-padding">
+            <div
+              *ngIf="binhLuans?.length > 0"
+              class="col-md-12 footer-phantrang"
+            >
+              <div class="row">
+                <div class="col-md-5">
+                  <div class="dataTables_info">
+                    <span>Tổng số bản ghi: {{ totalBLRow }}</span>
+                  </div>
+                </div>
+                <div class="col-md-7 text-right">
+                  <div class="page">
+                    <pagination
+                      [boundaryLinks]="true"
+                      [itemsPerPage]="pageSize"
+                      (pageChanged)="pageChanged($event)"
+                      [totalItems]="totalBLRow"
+                      [maxSize]="maxSize"
+                      [(ngModel)]="pageBLIndex"
+                      class="pagination-sm"
+                      previousText="&lsaquo;"
+                      nextText="&rsaquo;"
+                      firstText="&laquo;"
+                      lastText="&raquo;"
+                    ></pagination>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </tab>
+    </tabset>
+  </div>
+</div>
+
+<div [ngBusy]="busy"></div>
+
+<!-- Modal vi phạm -->
+<div
+  ngDraggable
+  [handle]="myHandle"
+  bsModal
+  #modalShowViPham="bs-modal"
+  class="modal fade modal-mg-top-80"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+  aria-hidden="true"
+  [config]="{ backdrop: 'static' }"
+>
+  <div class="modal-dialog modal-md">
+    <div class="modal-content" style="width: 800px; height: 700px">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Nội dung kiểm tra từ nhạy cảm</h4>
+        <button
+          type="button"
+          class="close pull-right"
+          (click)="modalShowViPham.hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div
+        *ngIf="lstCheckedTuNhayCam?.length > 0"
+        class="table table-hover vipham-content"
+      >
+        <div *ngFor="let item of lstCheckedTuNhayCam; let i = index">
+          <b>
+            {{ (pageIndex - 1) * pageSize + i + 1 }}. {{ item.TenTinTuc }}
+          </b>
+          <ul style="list-style-type: none">
+            <li *ngIf="item.Content.length > 0 ? true : false">
+              - Nội dung bình luận có từ: {{ item.Content }}
+            </li>
+          </ul>
+          <hr />
+        </div>
+      </div>
+      <div
+        *ngIf="lstCheckedTuNhayCam?.length == 0"
+        class="col-md-12"
+        style="height: 620px"
+      >
+        <div class="alert alert-info">
+          <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm
+          thấy!
+        </div>
+      </div>
+      <div class="box-footer text-right">
+        <button
+          type="button"
+          (click)="modalShowViPham.hide()"
+          class="btn btn-danger btn-sm"
+        >
+          <i class="fa fa-close"></i> Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

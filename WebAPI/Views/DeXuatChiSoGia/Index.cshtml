@@ -1,0 +1,289 @@
+﻿@using Data.Models
+@model Data.Models.Portal_DXChiSoGia
+@using WebAPI.Models
+
+@{
+    ViewBag.Title = "Đề xuất chỉ số giá";
+    Layout = "~/Views/Shared/_LayoutDeXuat.cshtml";
+    var listHieuLuc = ViewBag.ListHieuLuc as List<Portal_DanhMucHieuLucDinhMuc>;
+    var listTrangThai = ViewBag.ListTrangThai as List<Portal_DanhMucTrangThaiDinhMuc>;
+    var listGia = ViewBag.listGia as List<Portal_DXChiSoGia>;
+    var urlFile = ViewBag.urlFile;
+    var listCoQuan = ViewBag.ListCoQuanBanHanh as List<Dc_dmTinhViewModel>;
+}
+@section HeaderCss
+{
+    <link href="~/Content/bootstrap-datepicker.min.css" rel="stylesheet" />
+}
+<div class="file-mau">
+    <div class="box-title"><span>File mẫu</span></div>
+    <div class="box-noi-dung">
+        <div class="row">
+            <div class="col-md-4 col-md-6">
+                Nhấn để tải tập tin mẫu về máy:
+            </div>
+            <div class="col-md-8 col-md-6">
+                <p><a id="idTapTin" href="javascript:void(0)">Tải về</a></p>
+                <input type="hidden" value="@urlFile" id="urlFile" />
+            </div>
+        </div>
+    </div>
+</div>
+<div class="de-xuat-moi">
+    <div class="box-title"><span>Chỉ số giá</span></div>
+    <div class="box-noi-dung">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row form-group">
+                    <label class="col-md-2 control-label">Tên chỉ số giá <span class="error">*</span></label>
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Ten, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Ten, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-md-2 control-label">Đơn vị đề xuất</label>
+                    <div class="col-md-4">
+                        @Html.EditorFor(model => model.TenCoQuanBanHanh, new { @class = "form-control" })
+                    </div>
+                    <label for="NgayBanHanh" class="col-md-2 control-label">Ngày ban hành</label>
+                    <div class="col-md-4">
+                        @*<div class="">
+                                @Html.TextBoxFor(model => model.NgayBanHanh, new { @class = "form-control datepicker", placeholder = "Ngày ban hành", @type = "date" })
+                            </div>*@
+                        <div class="input-group date">
+                            @*@Html.TextBoxFor(model => model.NgayBanHanh, new { @class = "form-control datepicker", placeholder = "Ngày ban hành", @type = "date" })*@
+                            <input type="text" class="form-control" id="NgayBanHanh" placeholder="Ngày ban hành"><span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label for="SoBanHanh" class="col-md-2 control-label">Số văn bản </label>
+                    <div class="col-md-4">
+                        @Html.EditorFor(model => model.SoBanHanh, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SoBanHanh)
+                    </div>
+                    <label for="IdHieuLucDinhMuc" class="col-md-2 control-label">Hiệu lực</label>
+                    <div class="col-md-4">
+                        @*@Html.TextBoxFor(model => model.HieuLuc, new { @class = "form-control datepicker", placeholder = "Hiệu lực", @type = "date" })*@
+                        <div class="input-group date">
+                            <input type="text" class="form-control" id="HieuLuc" placeholder="Hiệu lực"><span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-md-2 control-label">Tập tin dữ liệu <span class="error">*</span></label>
+                    <div class="col-md-4">
+                        <label for="FileImport" class="lbFile">
+                            <i class="fa fa-upload" aria-hidden="true"></i> <p id="lbFileImport"></p>
+                        </label>
+                        @Html.TextBoxFor(model => model.FileImport, new { type = "file", id = "FileImport", @class = "hidden" })
+                    </div>
+                    <label class="col-md-2 control-label">Tập tin đính kèm</label>
+                    <div class="col-md-4">
+                        <label for="FileImportEx" class="lbFile">
+                            <i class="fa fa-upload" aria-hidden="true"></i> <p id="lbFileImportEx"></p>
+                        </label>
+                        @Html.TextBoxFor(model => model.FileImportEx, new { type = "file", id = "FileImportEx", @class = "hidden", @multiple = "multiple" })
+                    </div>
+                </div>
+                <div class="wrap-tblCongViec">
+                    <div id="tblCongViec"></div>
+                </div>
+                @if (!string.IsNullOrEmpty(ViewBag.Msg))
+                {
+                    <p class="text-danger">@ViewBag.Msg</p>
+                }
+
+                <div class="form-group text-right">
+                    <div class="col-md-12">
+                        <button id="btnSubmit" type="submit" class="btn btn-primary">Gửi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="spinner" style="display:none">
+        <div class="center-div">
+            <div class="inner-div">
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+</div>
+@*}*@
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="padding: 8px 15px;">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Tập tin dữ liệu lỗi</h4>
+            </div>
+            <div class="modal-body" id="Preview" style="max-height: 480px; overflow: auto;">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="danh-sach-dm" style="max-height:400px;overflow:auto;">
+    <div class="box-title"><span>Danh sách đề xuất</span></div>
+    <div class="box-noi-dung">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th class="column-stt">STT</th>
+                    <th>Tên</th>
+                    <th>Ngày gửi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (listGia != null && listGia.Count > 0)
+                {
+                    int index = 1;
+                    foreach (var dg in listGia)
+                    {
+                        <tr class="@(Model.Id == dg.Id ? "active" : "")">
+                            <td class="column-stt">@(index++)</td>
+                            <td>@dg.Ten</td>
+                            <td>
+                                @if (dg.CreatedDate.HasValue)
+                                {
+                                    @dg.CreatedDate.Value.ToString("dd/MM/yyyy")
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section footerJS
+{
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.vi.min.js"></script>
+    <script src="~/Scripts/dexuat/dexuatchung.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#idTapTin').click(function () {
+                var tenFile = $('#urlFile').val();
+                var urlFile = location.origin + '/UploadedFiles/FileMauDeXuat/' + tenFile;
+                downloadURL(urlFile)
+            });
+        });
+
+        function downloadURL(url) {
+            var hiddenIFrameID = 'hiddenDownloader',
+                iframe = document.getElementById(hiddenIFrameID);
+            if (iframe === null) {
+                iframe = document.createElement('iframe');
+                iframe.id = hiddenIFrameID;
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+            }
+            iframe.src = url;
+        };
+
+        function validate() {
+            var ten = $('#Ten').val().trim();
+            if (!ten) {
+                alert('Vui lòng nhập tên');
+                return false;
+            }
+            var files = $("#FileImport").get(0).files;
+            if (files.length == 0) {
+                alert('Vui lòng chọn tập tin dữ liệu');
+                return false;
+            }
+            return true;
+        }
+
+        $('#btnSubmit').click(function () {
+            if (!validate()) return;
+            $(".spinner").show();
+            var filePath = '';
+            var dataCongViec = [];
+            var fileExs = $("#FileImportEx").get(0).files;
+            var fileUpload = $("#FileImport").get(0);
+            var files = fileUpload.files;
+
+            var dataForm = new FormData();
+            dataForm.append("Ten", $('#Ten').val().trim());
+            dataForm.append("SoBanHanh", $('#SoBanHanh').val().trim());
+            if ($('#NgayBanHanh').val().trim() != "") {
+                var dtr = $('#NgayBanHanh').val().trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+                dataForm.append("NgayBanHanh", getFormattedDate(new Date(dtr[3], dtr[2] - 1, dtr[1])));
+            }
+            if ($('#HieuLuc').val().trim() != "") {
+                var dtr1 = $('#HieuLuc').val().trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+                dataForm.append("HieuLuc", getFormattedDate(new Date(dtr1[3], dtr1[2] - 1, dtr1[1])));
+            }
+            dataForm.append("IdCoQuanBanHanh", 0);
+            dataForm.append("TenCoQuanBanHanh", $('#TenCoQuanBanHanh').val().trim());
+            dataForm.append("IdHieuLucDinhMuc", parseInt($('#IdHieuLucDinhMuc').val()));
+            dataForm.append("IdTrangThaiDinhMuc", parseInt($('#IdTrangThaiDinhMuc').val()));
+            dataForm.append("IdLoaiDinhMuc", parseInt($('#IdLoaiDinhMuc').val()));
+            dataForm.append("CongViecDinhMucs", dataCongViec);
+
+            for (var i = 0; i < fileExs.length; i++) {
+                dataForm.append("FileImportEx", fileExs[i]);
+            }
+            dataForm.append("FileImport", files[0]);
+
+            if (files.length > 0) {
+                var fileData = new FormData();
+                for (var i = 0; i < files.length; i++) {
+                    fileData.append(files[i].name, files[i]);
+                }
+                $.ajax({
+                    url: '/de-xuat-chi-so-gia/UploadFile',
+                    type: "POST",
+                    contentType: false,
+                    processData: false,
+                    data: fileData,
+                    success: function (result) {
+                        if (result.error == 0) {
+                            filePath = result.result ? result.result : '';
+                            LuuData(dataForm);
+                        }
+                        else {
+                            document.getElementById("FileImport").value = null;
+                            document.getElementById("lbFileImport").textContent = '';
+                            $("#Preview").empty();
+                            $("#Preview").append(result.result);
+                            $('#myModal').modal('show');
+                        }
+                        $(".spinner").hide();
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            }
+            else {
+
+            }
+        });
+
+        isRequesting = false;
+        function LuuData(data) {
+            isRequesting = true;
+            $.ajax({
+                type: "POST",
+                url: '/de-xuat-chi-so-gia/chi-so-gia.html',
+                data: data,
+                dataType: 'json',
+                contentType: false,
+                processData: false,
+                success: function (res) {
+                    alert('Đề xuất thành công!');
+                    isRequesting = false;
+                    location.href = '/de-xuat-chi-so-gia/chi-so-gia.html';
+                },
+                error: function (res) {
+                    console.log(res);
+                },
+            });
+        }
+    </script>
+}

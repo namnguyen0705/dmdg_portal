@@ -1,0 +1,292 @@
+﻿
+@{
+    ViewBag.Title = ViewBag.Title;
+    ViewBag.MetaKeywords = ViewBag.MetaKeywords;
+    ViewBag.MetaDescription = ViewBag.MetaDescription;
+    ViewBag.MetaImage = ViewBag.MetaImage;
+    Layout = "~/Views/Shared/_LayoutTraCuu.cshtml";
+}
+@section HeaderCss{
+    @RenderSection("HeaderCss", false)
+    <link href="~/Content/tracuu.css" rel="stylesheet" />
+}
+<style>
+    .tab {
+        overflow: hidden;
+        border-bottom: 1px solid #ccc;
+        background-color: #f1f1f1;
+    }
+
+        .tab button {
+            background-color: inherit;
+            float: left;
+            color: #007acc;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 8px 8px;
+            transition: 0.3s;
+            font-size: 13px;
+            background: #d9d9d9ba;
+            border-left: 1px solid #bcbcbc;
+            line-height: 18px;
+        }
+
+            .tab button:hover {
+                background-color: none;
+                color: #007acc;
+            }
+
+            .tab button.active {
+                background-color: #007acc;
+                color: #FFF;
+            }
+
+    .tabcontent578 {
+        max-height: 578px;
+        overflow: auto;
+    }
+
+    .tabcontent {
+        display: none;
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-top: none;
+    }
+
+    .kieu-so {
+        text-align: right !important;
+        width: 140px;
+    }
+
+    .th-kieu-so {
+        width: 140px;
+    }
+
+    .duan-modal-content {
+        height: 700px;
+    }
+</style>
+<div class="row">
+    <div class="col-lg-3 tra-cuu-left">
+        @{ Html.RenderAction("MenuLeft", "Home", new { url = "/tra-cuu-csdl.html", cssClass = "sub" });}
+    </div>
+    <div class="col-lg-9 tra-cuu-body">
+        @RenderBody()
+    </div>
+</div>
+
+<div id="modaltaptin" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="titModalTapTin">
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="titModalTapTin">Thông tin</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered table-striped table-hover">
+                    <tbody id="bodytaptin"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="modaldetail" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="myModalLabel">Thông tin</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered table-striped table-hover">
+                    <tbody id="bodydetail"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="modalDuAnCongTrinh" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content duan-modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="mLabelDuAn">Thông tin</h4>
+            </div>
+            <div id="mBodyDuAn" class="modal-body">
+                <!-- Tab links -->
+                <div class="tab">
+                    <button class="tablinks" onclick="openCity(event, 'tab1')" id="defaultOpen">Thông tin chung</button>
+                    <button class="tablinks" onclick="openCity(event, 'tab2')">CP Bồi thường, HT&ĐC</button>
+                    <button class="tablinks" onclick="openCity(event, 'tab3')">CP xây dựng</button>
+                    <button class="tablinks" onclick="openCity(event, 'tab4')">CP thiết bị</button>
+                    <button class="tablinks" onclick="openCity(event, 'tab5')">CP QLDA</button>
+                    <button class="tablinks" onclick="openCity(event, 'tab6')">CP Tư vấn ĐTXD</button>
+                    <button class="tablinks" onclick="openCity(event, 'tab7')">CP Khác</button>
+                    <button class="tablinks" onclick="openCity(event, 'tab8')">CP Dự phòng</button>
+                </div>
+                <div id="tab1" class="tabcontent tabcontent578"> </div>
+                <div id="tab2" class="tabcontent tabcontent578">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nội dung chi phí</th>
+                                <th class="th-kieu-so">Giá trị trước thuế</th>
+                                <th class="th-kieu-so">Thuế GTGT</th>
+                                <th class="th-kieu-so">Giá trị sau thuế</th>
+                            </tr>
+                            <tr>
+                                <th>Tổng cộng</th>
+                                <th colspan="2"></th>
+                                <th id="totalCP1" class="kieu-so"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbCP1"></tbody>
+                    </table>
+                </div>
+                <div id="tab3" class="tabcontent tabcontent578">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nội dung chi phí</th>
+                                <th class="th-kieu-so">Giá trị trước thuế</th>
+                                <th class="th-kieu-so">Thuế GTGT</th>
+                                <th class="th-kieu-so">Giá trị sau thuế</th>
+                            </tr>
+                            <tr>
+                                <th>Tổng cộng</th>
+                                <th colspan="2"></th>
+                                <th id="totalCP2" class="kieu-so"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbCP2"></tbody>
+                    </table>
+                </div>
+                <div id="tab4" class="tabcontent tabcontent578">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nội dung chi phí</th>
+                                <th class="th-kieu-so">Giá trị trước thuế</th>
+                                <th class="th-kieu-so">Thuế GTGT</th>
+                                <th class="th-kieu-so">Giá trị sau thuế</th>
+                            </tr>
+                            <tr>
+                                <th>Tổng cộng</th>
+                                <th colspan="2"></th>
+                                <th id="totalCP3" class="kieu-so"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbCP3"></tbody>
+                    </table>
+                </div>
+                <div id="tab5" class="tabcontent tabcontent578">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nội dung chi phí</th>
+                                <th class="th-kieu-so">Giá trị trước thuế</th>
+                                <th class="th-kieu-so">Thuế GTGT</th>
+                                <th class="th-kieu-so">Giá trị sau thuế</th>
+                            </tr>
+                            <tr>
+                                <th>Tổng cộng</th>
+                                <th colspan="2"></th>
+                                <th id="totalCP4" class="kieu-so"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbCP4"></tbody>
+                    </table>
+                </div>
+                <div id="tab6" class="tabcontent tabcontent578">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nội dung chi phí</th>
+                                <th class="th-kieu-so">Giá trị trước thuế</th>
+                                <th class="th-kieu-so">Thuế GTGT</th>
+                                <th class="th-kieu-so">Giá trị sau thuế</th>
+                            </tr>
+                            <tr>
+                                <th>Tổng cộng</th>
+                                <th colspan="2"></th>
+                                <th id="totalCP5" class="kieu-so"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbCP5"></tbody>
+                    </table>
+                </div>
+                <div id="tab7" class="tabcontent tabcontent578">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nội dung chi phí</th>
+                                <th class="th-kieu-so">Giá trị trước thuế</th>
+                                <th class="th-kieu-so">Thuế GTGT</th>
+                                <th class="th-kieu-so">Giá trị sau thuế</th>
+                            </tr>
+                            <tr>
+                                <th>Tổng cộng</th>
+                                <th colspan="2"></th>
+                                <th id="totalCP6" class="kieu-so"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbCP6"></tbody>
+                    </table>
+                </div>
+                <div id="tab8" class="tabcontent tabcontent578">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nội dung chi phí</th>
+                                <th class="th-kieu-so">Giá trị trước thuế</th>
+                                <th class="th-kieu-so">Thuế GTGT</th>
+                                <th class="th-kieu-so">Giá trị sau thuế</th>
+                            </tr>
+                            <tr>
+                                <th>Tổng cộng</th>
+                                <th colspan="2"></th>
+                                <th id="totalCP7" class="kieu-so">Giá trị sau thuế</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbCP7"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section footerJS{
+    <script src="~/Scripts/jquery.number.min.js"></script>
+    @RenderSection("footerJS", required: false)
+    <script>
+        function openCity(evt, cityName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(cityName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // Get the element with id="defaultOpen" and click on it
+        document.getElementById("defaultOpen").click();
+    </script>
+}

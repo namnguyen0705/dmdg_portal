@@ -1,0 +1,204 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using System.Web.UI;
+using AutoMapper;
+using Common;
+using Data.Infrastructure;
+using Data.Models;
+using Data.Repositories;
+using Microsoft.AspNet.Identity;
+using WebAPI.Infrastructure.Core;
+using WebAPI.Infrastructure.Extensions;
+using WebAPI.Models;
+using WebAPI.Providers;
+
+namespace WebAPI.Controllers.Api
+{
+    [RoutePrefix("api/capcongtrinh")]
+    [Authorize]
+    public class CapCongTrinhController : ApiControllerBase
+    {
+        private readonly ICapCongTrinhRepository _capCongTrinhRepository;
+        private readonly IUnitOfWork _unitOfWork;
+        public CapCongTrinhController(IUnitOfWork unitOfWork, IErrorRepository errorRepository, ICapCongTrinhRepository capCongTrinhRepository) : base(unitOfWork, errorRepository)
+        {
+            _unitOfWork = unitOfWork;
+            _capCongTrinhRepository = capCongTrinhRepository;
+        }
+
+        [Route("getall")]
+        [HttpGet]
+        public HttpResponseMessage GetAll(HttpRequestMessage request, string filter = null)
+        {
+            return CreateHttpResponse(request, () =>
+            {
+                var model = _capCongTrinhRepository.GetAll();
+                var modelVm = Mapper.Map<IEnumerable<CapCongTrinh>, IEnumerable<CapCongTrinhViewModel>>(model);
+                var response = request.CreateResponse(HttpStatusCode.OK, modelVm);
+                return response;
+            });
+        }
+
+        [Route("getlistpaging")]
+        [HttpGet]
+        [Permission(Action = "Read", Function = "CAPCONGTRINH")]
+        public HttpResponseMessage GetListPaging(HttpRequestMessage request, int page, int pageSize, string filter = null)
+        {
+            return CreateHttpResponse(request, () =>
+            {
+                int totalRow = 0;
+                var query = _capCongTrinhRepository.GetAll();
+                if (!string.IsNullOrEmpty(filter))
+                {
+                    filter = StringHelper.ConvertToUnString(filter);
+                    query = query.Where(x => StringHelper.ConvertToUnString(x.Ten).Contains(filter));
+                }
+
+                totalRow = query.Count();
+                var model = query.OrderBy(x => x.Id).Skip((page - 1) * pageSize).Take(pageSize);
+
+                var modelVm = Mapper.Map<IEnumerable<CapCongTrinh>, IEnumerable<CapCongTrinhViewModel>>(model);
+
+                PaginationSet<CapCongTrinhViewModel> pagedSet = new PaginationSet<CapCongTrinhViewModel>()
+                {
+                    PageIndex = page,
+                    TotalRows = totalRow,
+                    PageSize = pageSize,
+                    Items = modelVm
+                };
+
+                var response = request.CreateResponse(HttpStatusCode.OK, pagedSet);
+
+                return response;
+            });
+        }
+
+        [Route("getbyid/{id}")]
+        [HttpGet]
+        [Permission(Action = "Read", Function = "CAPCONGTRINH")]
+        public HttpResponseMessage GetById(HttpRequestMessage request, int id)
+        {
+            return CreateHttpResponse(request, () =>
+            {
+                HttpResponseMessage response;
+                var model = _capCongTrinhRepository.GetSingleById(id);
+                var modelVm = Mapper.Map<CapCongTrinh, CapCongTrinhViewModel>(model);
+                response = request.CreateResponse(HttpStatusCode.OK, modelVm);
+                return response;
+            });
+        }
+        SystemHistorysAPIController _systemHistorysAPIController = new SystemHistorysAPIController();
+        [Route("add")]
+        [HttpPost]
+        [Permission(Action = "Create", Function = "CAPCONGTRINH")]
+        public HttpResponseMessage Create(HttpRequestMessage request, CapCongTrinhViewModel pageVm)
+        {
+            return CreateHttpResponse(request, () =>
+            {
+                HttpResponseMessage response;
+                if (!ModelState.IsValid)
+                {
+                    response = request.CreateResponse(HttpStatusCode.BadRequest, ModelState);
+                }
+                else
+                {
+                    var newCapCongTrinh = new CapCongTrinh();
+                    newCapCongTrinh.Ten = pageVm.Ten;
+                    newCapCongTrinh.CreatedDate = DateTime.Now;
+                    newCapCongTrinh.CreatedBy = User.Identity.GetUserId();
+                    _capCongTrinhRepository.Add(newCapCongTrinh);
+                    _unitOfWork.Commit();
+
+                    _systemHistorysAPIController.Create(new SystemHistorysViewModel
+                    {
+                        ChucNang = "Quản lý Cấp công trình",
+                        HanhDong = 0,
+                        NoiDung = pageVm.Ten,
+                        NgayThucHien = DateTime.Now,
+                        NguoiThucHien = User.Identity.GetUserId()
+                    });
+
+                    response = request.CreateResponse(HttpStatusCode.Created, "OK");
+                }
+
+                return response;
+            });
+        }
+
+        [Route("update")]
+        [HttpPut]
+        [Permission(Action = "Update", Function = "CAPCONGTRINH")]
+        public HttpResponseMessage Update(HttpRequestMessage request, CapCongTrinhViewModel pageVm)
+        {
+            return CreateHttpResponse(request, () =>
+            {
+                HttpResponseMessage response;
+                if (!ModelState.IsValid)
+                {
+                    response = request.CreateResponse(HttpStatusCode.BadRequest, ModelState);
+                }
+                else
+                {
+                    var dbCapCongTrinh = _capCongTrinhRepository.GetSingleById(pageVm.Id);
+                    dbCapCongTrinh.Ten = pageVm.Ten;
+                    dbCapCongTrinh.UpdatedDate = DateTime.Now;
+                    dbCapCongTrinh.UpdatedBy = User.Identity.GetUserId();
+                    _capCongTrinhRepository.Update(dbCapCongTrinh);
+                    _unitOfWork.Commit();
+
+
+                    _systemHistorysAPIController.Create(new SystemHistorysViewModel
+                    {
+                        ChucNang = "Quản lý Cấp công trình",
+                        HanhDong = 1,
+                        NoiDung = dbCapCongTrinh.Ten,
+                        NgayThucHien = DateTime.Now,
+                        NguoiThucHien = User.Identity.GetUserId()
+                    });
+
+                    //var responseData = Mapper.Map<CapCongTrinh, CapCongTrinhViewModel>(dbCapCongTrinh);
+                    response = request.CreateResponse(HttpStatusCode.Created, "OK");
+                }
+                return response;
+            });
+        }
+
+        [Route("delete/")]
+        [HttpDelete]
+        [Permission(Action = "Delete", Function = "CAPCONGTRINH")]
+        public HttpResponseMessage Delete(HttpRequestMessage request, int id)
+        {
+            return CreateHttpResponse(request, () =>
+            {
+                HttpResponseMessage response;
+                if (!ModelState.IsValid)
+                {
+                    response = request.CreateResponse(HttpStatusCode.BadRequest, ModelState);
+                }
+                else
+                {
+                    _systemHistorysAPIController.Create(new SystemHistorysViewModel
+                    {
+                        ChucNang = "Quản lý Cấp công trình",
+                        HanhDong = 2,
+                        NoiDung = _capCongTrinhRepository.GetSingleById(id).Ten,
+                        NgayThucHien = DateTime.Now,
+                        NguoiThucHien = User.Identity.GetUserId()
+                    });
+
+                    _capCongTrinhRepository.Delete(id);
+                    _unitOfWork.Commit();
+
+                    response = request.CreateResponse(HttpStatusCode.Created, id);
+                }
+
+                return response;
+            });
+        }
+
+    }
+}

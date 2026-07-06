@@ -1,0 +1,384 @@
+﻿@model WebAPI.Models.Systems.RegisterViewModel
+@{
+    ViewBag.Title = "Đăng ký cá nhân";
+    Layout = "~/Views/Shared/_LayoutTraCuu.cshtml";
+
+    var message = TempData["SuccessMsg"];
+}
+@using BotDetect.Web.Mvc;
+<link href="@BotDetect.Web.CaptchaUrls.Absolute.LayoutStyleSheetUrl"
+      rel="stylesheet" type="text/css" />
+@{
+    MvcCaptcha sampleCaptcha = new MvcCaptcha("sampleCaptcha");
+    sampleCaptcha.UserInputID = "CaptchaCode";
+}
+<style>
+    .form-horizontal .control-label {
+        text-align: left;
+    }
+
+    .noti {
+        font-size: 12px;
+        font-style: italic;
+        margin: 0;
+        padding: 0;
+        color: #858687;
+        padding-top: 1px;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    text-danger {
+        color: #ff0000c2;
+        font-size: 12px;
+        font-style: italic;
+    }
+</style>
+<div class="row">
+    <div class="box-register">
+        <h3 class="text-center">Đăng ký tài khoản cá nhân</h3>
+        <div class="text-center">
+            @*Bạn có thể tải mẫu đăng ký tại đây <a href="@ViewBag.filemauurl"><i class="glyphicon glyphicon-download-alt"></i></a>*@
+            <b>Tải mẫu đăng ký tài khoản tại đây <a href="@ViewBag.filemauurl"><i class="glyphicon glyphicon-download-alt"></i></a></b>
+        </div>
+        @using (Html.BeginForm("RegisterCaNhan", "Account", FormMethod.Post, new { novalidate = true, @class = "form-horizontal", autocomplete = "new-password", enctype = "multipart/form-data" }))
+        {
+
+
+            @*if (ViewData["SuccessMsg"] != null)
+                {
+                    <div id="modaldetail" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">×</span>
+                                    </button>
+                                    <h4 class="modal-title" id="myModalLabel">Đăng ký thành công</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="alert alert-success text-center" role="alert">
+                                        <strong>Chúc mừng bạn! </strong> đã đăng ký thành công.
+                                        <br />Bạn vui lòng kiểm tra Email và chờ kích hoạt.
+                                        <br />(Ghi chú: Đối với tài khoản của Cơ quan/Tổ chức nhập địa chỉ email của người quản lý, sử dụng tài khoản)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }*@
+            if (ViewData["CaptchaErr"] != null)
+            {
+                <div class="text-danger" role="alert">
+                    @ViewBag.CaptchaErr
+                </div>
+            }
+
+            @*@Html.ValidationSummary(false, "", new { @class = "error" })*@
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Loại Tài khoản dành cho: </label>
+                <div class="col-sm-4 radio-ngang">
+                    <a href="/dang-ky-to-chuc.html" onclick="changeToChuc()">
+                        <label class="radio">
+                            Tổ chức
+                            @Html.RadioButtonFor(model => model.IsToChucCaNhan, true)
+                            <span class="checkmark"></span>
+                        </label>
+                    </a>
+                    <a href="/dang-ky-ca-nhan.html" onclick="changeCaNhan()">
+                        <label class="radio">
+                            Cá nhân
+                            @Html.RadioButtonFor(model => model.IsToChucCaNhan, false)
+                            <span class="checkmark"></span>
+                        </label>
+                    </a>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label ca-nhan">Họ và tên<span class="error">*</span></label>
+                <label class="col-sm-2 control-label cong-ty hidden">Tên tổ chức<span class="error">*</span></label>
+                <div class="col-sm-4 canhan-congty">
+                    @Html.TextBoxFor(model => model.FullName, new { @class = "form-control changeName", placeholder = "Nhập tên", title = "Thông tin không được để trống", required = true })
+                    @Html.ValidationMessageFor(model => model.FullName, "", "text-danger")
+                </div>
+                <label class="col-sm-2 control-label ca-nhan">Giới tính</label>
+                <div class="col-sm-4 radio-ngang ca-nhan">
+                    <label class="radio">
+                        Nam
+                        @Html.RadioButtonFor(model => model.Gender, true, new { @checked = "checked" })
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="radio">
+                        Nữ
+                        @Html.RadioButtonFor(model => model.Gender, false)
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Mật khẩu<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    @Html.PasswordFor(model => model.Password, new { @class = "form-control", autocomplete = "new-password", placeholder = "Nhập mật khẩu", title = "Thông tin không được để trống", required = true })
+                    @Html.ValidationMessageFor(model => model.Password, "", "text-danger")
+                    <p class="col-sm-12 noti">(Mật khẩu yêu cầu ít nhất 6 ký tự bao gồm chữ hoa, chữ thường, ký tự đặc biệt)</p>
+                </div>
+                <label class="col-sm-2 control-label">Nhắc lại mật khẩu<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    @Html.PasswordFor(model => model.PasswordConfirmed, new { @class = "form-control", autocomplete = "new-password", placeholder = "Nhập lại mật khẩu", title = "Thông tin không được để trống", required = true })
+                    @Html.ValidationMessageFor(model => model.PasswordConfirmed, "", "text-danger")
+                </div>
+            </div>
+            <div class="form-group ca-nhan">
+                <label class="col-sm-2 control-label">Ngày/Tháng/Năm sinh<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(model => model.BirthDay, new { @class = "form-control", placeholder = "dd/MM/yyyy", @type = "date" })
+                </div>
+                <label class="col-sm-2 control-label">Số CMT/CCCD/HC<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(model => model.SoChungMinhThu, new { @class = "form-control cmtValidate", placeholder = "Nhập số CMT/CCCD/HC", title = "Thông tin không được để trống", @required = true })
+                    @Html.ValidationMessageFor(model => model.SoChungMinhThu, "", "text-danger")
+                    @Html.HiddenFor(model => model.SoChungMinhThu, new { id = "SoChungMinhThu" })
+                </div>
+            </div>
+            <div class="form-group ca-nhan">
+                <label class="col-sm-2 control-label">Ngày cấp<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(model => model.NgayCap, new { @class = "form-control", placeholder = "dd/MM/yyyy", @type = "date", title = "Thông tin không được để trống", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.NgayCap, "", "text-danger")
+                    @Html.HiddenFor(model => model.NgayCap, new { id = "NgayCap" })
+                </div>
+                <label class="col-sm-2 control-label">Nơi cấp<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(model => model.NoiCap, new { @class = "form-control", placeholder = "Nhập nơi cấp", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.NoiCap, "", "text-danger")
+                    @Html.HiddenFor(model => model.NoiCap, new { id = "NoiCap" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Điện thoại<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(model => model.PhoneNumber, new { @class = "form-control numberValidate", placeholder = "Nhập số điện thoại", title = "Thông tin không được để trống", @maxLength = "11", @minLength = "10", required = true })
+                    @Html.ValidationMessageFor(model => model.PhoneNumber, "", "text-danger")
+                </div>
+                <label class="col-sm-2 control-label">Email<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(model => model.Email, new { @class = "form-control noWhite", placeholder = "Nhập email", title = "Thông tin không được để trống", required = true })
+                    @Html.ValidationMessageFor(model => model.Email, "", "text-danger")
+                    <p class="col-sm-12 noti">(Nhập chính xác để xác nhận tài khoản)</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Cơ quan công tác<span class="error">*</span></label>
+                <div class="col-sm-10">
+                    @Html.TextBoxFor(model => model.Address, new { @class = "form-control", placeholder = "Nhập cơ quan công tác", required = true })
+                    @Html.ValidationMessageFor(model => model.Address, "", "text-danger")
+                </div>
+            </div>
+            <div class="form-group ca-nhan">
+                <label class="col-sm-2 control-label">Ảnh CMT/CCCD/HC mặt trước<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    <label for="fileCMTT" class="lbFile">
+                        <i class="fa fa-upload" aria-hidden="true"></i> <p id="lbFileCMTT">Chọn ảnh</p>
+                    </label>
+                    @Html.TextBoxFor(m => m.AnhCmndMatTruoc, new { type = "file", id = "fileCMTT", @class = "hidden", @required = "required", accept = "image/*" })
+                    @Html.ValidationMessageFor(model => model.AnhCmndMatTruoc, "", "text-danger")
+                    @Html.HiddenFor(model => model.AnhCmndMatTruoc, new { id = "AnhCmndMatTruoc" })
+                </div>
+                <label class="col-sm-2 control-label">Ảnh CMT/CCCD/HC mặt sau<span class="error">*</span></label>
+                <div class="col-sm-4">
+                    <label for="fileCMTS" class="lbFile">
+                        <i class="fa fa-upload" aria-hidden="true"></i> <p id="lbFileCMTS">Chọn ảnh</p>
+                    </label>
+                    @Html.TextBoxFor(m => m.AnhCmndMatSau, new { type = "file", id = "fileCMTS", @class = "hidden", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.AnhCmndMatSau, "", "text-danger")
+                    @Html.HiddenFor(model => model.AnhCmndMatSau, new { id = "AnhCmndMatSau" })
+                </div>
+            </div>
+            <div class="form-group ca-nhan">
+                <label class="col-sm-2 control-label">Lĩnh vực hoạt động</label>
+                <div class="col-sm-4">
+                    @Html.DropDownListFor(model => model.IdLinhVucHoatDong, new SelectList(Model.LinhVucHoatDong, "Id", "Ten"), "Chọn lĩnh vực hoạt động", new { @class = "form-control select2" })
+                </div>
+                <label class="col-sm-2 control-label">Phạm vi</label>
+                <div class="col-sm-4">
+                    @Html.DropDownListFor(model => model.PhamViDiaDiem, new SelectList(Model.PhamVi, "Id", "Ten"), "Chọn phạm vi", new { @class = "form-control select2" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Phần mềm đăng ký</label>
+                <div class="col-md-10">
+                    @for (var i = 0; i < Model?.PhanMems?.Count; i++)
+                    {
+                        <div class="col-sm-6">
+                            <label class="checkbox">
+                                @Model.PhanMems[i].Ten
+                                @Html.HiddenFor(m => m.PhanMems[i].Id)
+                                @Html.HiddenFor(m => m.PhanMems[i].Ten)
+                                @Html.CheckBoxFor(m => m.PhanMems[i].Checked)
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="form-group">
+                @*<label class="col-sm-2 control-label">Tài khoản<span class="error">*</span></label>
+                    <div class="col-sm-4">
+                        @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @class = "form-control noWhite textvalidate", autocomplete = "new-password", placeholder = "Nhập tên tài khoản", title = "Thông tin không được để trống", required = "required", autofocus = "true", onpaste = "return false" } })
+                        @Html.ValidationMessageFor(model => model.UserName, "", "text-danger")
+                        <p class="col-sm-12 noti">(Tài khoản yêu cầu từ 3 ký tự, viết liền, không dấu)</p>
+                    </div>*@
+            </div>
+
+            <div class="form-group cong-ty">
+                <label class="col-sm-2 control-label cong-ty hidden">Người đại diện</label>
+                <div class="col-sm-4 cong-ty hidden">
+                    @Html.TextBoxFor(model => model.NguoiDaiDien, new { @class = "form-control", placeholder = "Nhập tên người đại diện", title = "Thông tin không được để trống" })
+                </div>
+            </div>
+            <div class="form-group">
+                @*<label class="col-sm-2 control-label">Nộp đơn đăng ký<span class="error">*</span></label>
+                    <div class="col-sm-4">
+                        <label for="fileDinhKem" class="lbFile">
+                            <i class="fa fa-upload" aria-hidden="true"></i>  <p id="lbFileDinhKem">Chọn tệp</p>
+                        </label>
+                        @Html.TextBoxFor(m => m.TapTinDinhKem, new { type = "file", id = "fileDinhKem", @class = "hidden", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.TapTinDinhKem, "", "text-danger")
+                        @Html.HiddenFor(model => model.TapTinDinhKem, new { id = "TapTinDinhKem" })
+                    </div>*@
+                <label class="col-sm-2 control-label">Ảnh đại diện</label>
+                <div class="col-sm-4">
+                    <label for="fileAvarta" class="lbFile">
+                        <i class="fa fa-upload" aria-hidden="true"></i> <p id="lbFileAvarta">Chọn ảnh</p>
+                    </label>
+                    @Html.TextBoxFor(m => m.FileAvatar, new { type = "file", id = "fileAvarta", @class = "hidden", multiple = false, accept = "image/*" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Mã kiểm tra</label>
+                <div class="col-sm-4">
+                    @Html.Captcha(sampleCaptcha)
+                    @Html.TextBox("CaptchaCode")
+                </div>
+
+            </div>
+
+            <div class="box-dieukhoan">
+                <div>
+                    @Html.Raw(@ViewBag.dieukhoandangky)
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label class="checkbox check-dieukhoan">
+                        Tôi đồng ý với tất cả các điều khoản trên
+                        @Html.CheckBox("isActive", false)
+                        <span class="checkmark check-dieukhoan"></span>
+                    </label>
+                </div>
+                <div>
+                    <div class="col-sm-6 text-right dangky">
+                        <div style="padding-right: 217px;">
+                            <button type="submit" class="btn btn-success btn-dangky" disabled>Đăng ký</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <i> Lưu ý: Các trường có dấu <span class="error"> * </span> bắt buộc phải nhập.</i>
+            </div>
+
+
+        }
+    </div>
+</div>
+<!--<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+<!--<div class="modal-content">
+    <div class="modal-header" style="padding: 8px 15px;">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Đăng ký thành công</h4>
+    </div>
+    <div class="modal-body" id="Preview" style="max-height: 480px; overflow: auto;">-->
+@*PartialView*@
+            @*</div>
+        </div>
+    </div>
+</div>*@
+
+
+<div class="modal fade" tabindex="-1" role="dialog" id="saveok">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Đăng ký thành công</h4>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                @if (message == "OK")
+                {
+                <p><strong>Chúc mừng bạn! </strong> đã đăng ký thành công.</p>
+                <p>Bạn vui lòng kiểm tra Email và chờ kích hoạt.</p>
+                <p style="font-size:11px; font-style:italic;">(Ghi chú: Đối với tài khoản của Cơ quan/Tổ chức nhập địa chỉ email của người quản lý, sử dụng tài khoản)</p>
+                 } 
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Đóng</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+@section footerJS
+{
+    <script>
+        var message = '@message';
+        if (message == "OK") {
+            $('#saveok').modal('show');
+        }
+        window.onload = function () {
+            $('#fileCMTT').on("change", function () {
+                let allowedExtension = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/bmp'];
+                var sel_files = document.getElementById('fileCMTT').files;
+                var len = sel_files.length;
+                for (var i = 0; i < len; i++) {
+                    var file = sel_files[i];
+                    if (allowedExtension.indexOf(file.type) == -1) {
+                        $('#fileCMTT').val('');
+                    }
+                }
+
+            });
+            $('#fileCMTS').on("change", function () {
+                let allowedExtension = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/bmp'];
+                var sel_files = document.getElementById('fileCMTS').files;
+                var len = sel_files.length;
+                for (var i = 0; i < len; i++) {
+                    var file = sel_files[i];
+                    if (allowedExtension.indexOf(file.type) == -1) {
+                        $('#fileCMTS').val('');
+                    }
+                }
+
+            });
+            $('#fileAvarta').on("change", function () {
+                let allowedExtension = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/bmp'];
+                var sel_files = document.getElementById('fileAvarta').files;
+                var len = sel_files.length;
+                for (var i = 0; i < len; i++) {
+                    var file = sel_files[i];
+                    if (allowedExtension.indexOf(file.type) == -1) {
+                        $('#fileAvarta').val('');
+                    }
+                }
+
+            });
+        }
+    </script>
+    <script src="~/Scripts/thongtintaikhoancanhan.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+}

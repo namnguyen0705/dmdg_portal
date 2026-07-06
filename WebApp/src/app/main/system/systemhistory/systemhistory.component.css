@@ -1,0 +1,72 @@
+fieldset {
+  border: 1px solid #ddd;
+  margin: 4px;
+  padding: 4px;
+}
+
+legend {
+  margin-bottom: 0px;
+  margin-left: 16px;
+  border: none;
+  font-size: 13px;
+  font-weight: bold;
+  width: auto;
+  padding-left: 4px;
+  padding-right: 4px;
+  margin-left: 0px;
+}
+
+.tenchucnang {
+  width: 200px;
+}
+
+.spanhis {
+  line-height: 27px;
+  padding-right: 4px;
+  padding-left: 8px;
+  font-weight: bold;
+}
+
+.ngaythuchien {
+  width: 120px;
+  text-align: center;
+}
+
+.nguoithuchien {
+  width: 120px;
+}
+
+.hanhdong {
+  width: 80px;
+  text-align: center;
+}
+
+.btsl .btn-sm, .btsl .btn-group-sm>.btn {
+  padding: 2px 7px;
+}
+
+.outterDate {
+  border: 1px solid#ddd;
+  display: inline-block;
+}
+
+.control-label {
+  line-height: 25px;
+}
+
+.d-flex {
+  display: flex!important;
+}
+
+.box-chieu-cao .table tbody {
+  width: calc(100% - 2px);
+  height: calc(100vh - 215px);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+.box-chieu-cao>.box-body {
+  height: calc(100vh - 190px);
+}

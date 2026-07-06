@@ -1,0 +1,372 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            name="filter"
+            (keyup.enter)="loadSend(1)"
+            [(ngModel)]="filter"
+            placeholder="Từ khóa"
+          />
+          <span class="input-group-btn">
+            <button
+              class="btn btn-info btn-flat btn-sm"
+              type="button"
+              (click)="loadSend(1)"
+              title="Tìm kiếm"
+            >
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-8 text-right">
+        <button
+          class="btn btn-success btn-sm"
+          (click)="showAddSend()"
+          title="Thêm"
+        >
+          <i class="fa fa-plus"></i>
+        </button>
+        <button
+          class="btn btn-primary btn-sm"
+          (click)="showEditSend(false)"
+          title="Sửa"
+          [disabled]="!Send.Id"
+        >
+          <i class="fa fa-edit"></i>
+        </button>
+        <button
+          class="btn btn-danger btn-sm"
+          (click)="deleteSend()"
+          [disabled]="!Send.Id"
+          title="Xóa"
+        >
+          <i class="fa fa-trash"></i>
+        </button>
+        <button
+          class="btn btn-info btn-sm"
+          (click)="showEditSend(true)"
+          [disabled]="!Send.Id"
+          title="Xem"
+        >
+          <i class="fa fa-eye"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <table
+      *ngIf="listSend?.length > 0"
+      class="table table-bordered table-striped table-hover"
+    >
+      <thead>
+        <tr>
+          <th class="table-checkbox"></th>
+          <th class="sothutu">#</th>
+          <th>Tiêu đề</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let item of listSend; let i = index"
+          (click)="ClickRow(item)"
+        >
+          <td class="table-checkbox">
+            <label class="container-radio">
+              <input type="radio" name="radio" [checked]="item.Checked" />
+              <span class="checkmark"></span>
+            </label>
+          </td>
+          <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>{{ item.Subject }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="listSend?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <div class="box-footer no-padding">
+    <div *ngIf="listSend?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination
+              [boundaryLinks]="true"
+              [itemsPerPage]="pageSize"
+              (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow"
+              [maxSize]="maxSize"
+              [(ngModel)]="pageIndex"
+              class="pagination-sm"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div
+  ngDraggable
+  [handle]="myHandle"
+  bsModal
+  #modalAddEdit="bs-modal"
+  class="modal fade modal-mg-top-80"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+  aria-hidden="true"
+  (onShown)="onShow()"
+  [config]="{ backdrop: 'static' }"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Gửi thư thông báo</h4>
+        <button
+          type="button"
+          class="close pull-right"
+          (click)="modalAddEdit.hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form
+          class="form-horizontal"
+          novalidate
+          #addEditForm="ngForm"
+          (keydown.enter)="$event.preventDefault()"
+          *ngIf="entitySend"
+        >
+          <div class="box-body col-md-6">
+            <div class="form-group">
+              <label class="col-sm-2 control-label"
+                >Tiêu đề
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-10">
+                <input
+                  type="text"
+                  #tensanpham="ngModel"
+                  [(ngModel)]="entitySend.Subject"
+                  required
+                  maxlength="255"
+                  name="name"
+                  class="form-control"
+                  placeholder="Nhập tên"
+                  focus
+                  [readonly]="flagView"
+                />
+                <small
+                  [hidden]="
+                    tensanpham.valid ||
+                    (tensanpham.pristine && !addEditForm.submitted)
+                  "
+                  class="text-danger"
+                >
+                  Tiêu đề không được để trống và không vượt quá 1000 kí tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Nội dung</label>
+              <div class="col-sm-10">
+                <ckeditor
+                  #ckeditor
+                  name="Content"
+                  [(ngModel)]="entitySend.Body"
+                  [config]="ckConfigFull"
+                  [readonly]="flagView"
+                  debounce="500"
+                >
+                  <ckbutton
+                    [name]="'imageExplorer'"
+                    [command]="'openImageExplorer'"
+                    (click)="openImageExplorer($event, 2)"
+                    [icon]="'/assets/img/icon_image.png'"
+                    [label]="'Mở quản lý ảnh'"
+                    [toolbar]="'insert,1'"
+                  >
+                  </ckbutton>
+                </ckeditor>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <tabset #staticTabs>
+              <tab heading="Danh sách tài khoản">
+                <div class="box box-chieu-cao">
+                  <div class="box-header with-border">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <ng-select2
+                          class="select-chon"
+                          name="idDonVi"
+                          [data]="lstDonVi"
+                          [width]="'100%'"
+                          [(ngModel)]="idDonVi"
+                          [placeholder]="'Vui lòng chọn đơn vị...'"
+                          (valueChanged)="changeDonVi($event)"
+                        >
+                        </ng-select2>
+                      </div>
+                      <div class="col-md-3">
+                        <ng-select2
+                          class="select-chon"
+                          name="idTinh"
+                          [data]="lstTinh"
+                          [width]="'100%'"
+                          [(ngModel)]="idTinh"
+                          [placeholder]="'Chọn tỉnh'"
+                          (valueChanged)="changeTinh($event)"
+                        >
+                        </ng-select2>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            name="filter"
+                            [(ngModel)]="filterUser"
+                            placeholder="Từ khóa"
+                          />
+                          <span class="input-group-btn">
+                            <button
+                              class="btn btn-info btn-flat btn-sm"
+                              type="button"
+                              (click)="loadData(1)"
+                            >
+                              <i class="fa fa-search"></i>
+                            </button>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- /.box-header -->
+                  <div class="box-body box-body-tk">
+                    <div class="box-body table-responsive no-padding">
+                      <table
+                        id="example2"
+                        class="table table-bordered table-striped table-hover"
+                      >
+                        <thead>
+                          <tr>
+                            <th class="table-checkbox">
+                              <label class="custom-checkbox">
+                                <input
+                                  type="checkbox"
+                                  name="all"
+                                  [checked]="isAllChecked()"
+                                  (change)="checkAll($event)"
+                                />
+                                <span class="helping-el"></span>
+                                <!-- <span class="label-text">Customize</span> -->
+                              </label>
+                            </th>
+                            <th>Tài khoản</th>
+                            <th>Tên</th>
+                          </tr>
+                        </thead>
+                        <tbody class="tbody-tk">
+                          <tr
+                            *ngFor="let user of listUser"
+                            (click)="ClickRowUser(user)"
+                          >
+                            <td class="table-checkbox">
+                              <label class="custom-checkbox">
+                                <input
+                                  type="checkbox"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  value="{{ user.id }}"
+                                  [ngModel]="user.Checked"
+                                  disabled
+                                />
+                                <span class="helping-el"></span>
+                              </label>
+                            </td>
+                            <td>{{ user.UserName }}</td>
+                            <td>{{ user.FullName }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="listUser?.length == 0" class="col-md-12">
+                      <div class="alert alert-info">
+                        <strong>Thông báo!</strong> Hiện tại không có bản ghi
+                        nào được tìm thấy!
+                      </div>
+                    </div>
+                  </div>
+                  <!-- /.box-body -->
+                  <div class="box-footer no-padding">
+                    <div
+                      *ngIf="listUser?.length > 0"
+                      class="col-md-12 footer-phantrang"
+                    >
+                      <div class="row">
+                        <div class="col-md-5">
+                          <div class="dataTables_info">
+                            <span>Đã chọn: {{ userSelectCount }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- /.box -->
+
+                <!-- Simple syntax -->
+                <div [ngBusy]="busy"></div>
+              </tab>
+            </tabset>
+          </div>
+          <div class="box-footer text-right">
+            <button
+              *ngIf="!flagView"
+              class="btn btn-primary btn-sm"
+              [disabled]="!addEditForm.form.valid || flagSave"
+              (click)="saveChange(addEditForm)"
+            >
+              <i class="fa fa-paper-plane"></i> Gửi
+            </button>
+            <button
+              type="button"
+              (click)="modalAddEdit.hide()"
+              class="btn btn-danger btn-sm"
+            >
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<modalimage (SaveCompolete)="SaveCompolete($event)"></modalimage>
+
+<div [ngBusy]="busy"></div>

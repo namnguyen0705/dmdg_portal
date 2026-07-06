@@ -1,0 +1,88 @@
+﻿@model WebAPI.Models.Web.TraCuuDonGiaViewModel
+@{
+    ViewBag.Title = "Tra cứu hợp đồng";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu Dự án ĐTXD và hợp dồng xây dựng</h4>
+    </div>
+    <div class="box-body">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label>Địa điểm xây dựng</label>
+                    @*<select class="form-control select2" id="idTinh">
+                <option value="">Tất cả</option>
+                @foreach (var item in Model.DcDmTinhs)
+                {
+                    <option value="@item.IDTinh">@item.Ten</option>
+                }
+            </select>*@
+                    <input type="text" class="form-control" id="txtTinh" placeholder="Nhập địa điểm" autofocus>
+                </div>
+                <div class="col-sm-6">
+                    <label>Chủ đầu tư</label>
+                    <input type="text" class="form-control" id="txtChuDauTu" placeholder="Nhập chủ đầu tư">
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <label>Tên dự án/công trình</label>
+                    <input type="text" class="form-control" id="txtTenDuAn" placeholder="Nhập tên dự án/công trình">
+                </div>
+            </div>
+            <div class="form-group text-right">
+                <div class="col-sm-12">
+                    <button type="reset" class="btn btn-default">Làm mới</button>
+                    <button id="btntimkiemdongia" type="submit" class="btn btn-info">Tra cứu</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body">
+        <table class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr>
+                    <th class="col-stt">STT</th>
+                    <th class="col-mahieu">Tỉnh/Thành phố</th>
+                    <th>Tên dự án/công trình</th>
+                    <th>Địa điểm</th>
+                    <th>Chủ đầu tư</th>
+                    <th>Tổng mức đầu tư</th>
+                    <th class="col-chuc-nang"></th>
+                </tr>
+            </thead>
+            <tbody id="bodynoidung">
+                <tr>
+                    <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-12 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang">
+                </select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination"></ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+@section footerJS
+{
+    <script src="~/Scripts/banhanh/timkiemhopdong.js"></script>
+}

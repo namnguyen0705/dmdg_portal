@@ -1,0 +1,9 @@
+﻿@model WebAPI.Models.Systems.LoginViewModel
+@{
+    ViewBag.Title = "Xác nhận địa chỉ email thành công";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+<div style="text-align: center; padding-bottom: 5px; height: calc(100vh - 330px); ">
+    @Html.Raw(@ViewBag.SuccessMsg)
+</div>
+

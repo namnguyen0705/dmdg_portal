@@ -1,0 +1,225 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-4">
+        <h3 class="box-title">Quản lý tệp tin mẫu</h3>
+      </div>
+      <div class="col-md-8 text-right">
+        <!-- <button class="btn btn-success btn-sm" (click)="showAddFile()" title="Xem">
+          <i class="fa fa-plus"></i> Thêm
+        </button> -->
+        <button
+          class="btn btn-primary btn-sm"
+          (click)="showEditFile(false)"
+          title="Sửa"
+        >
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <!-- <button class="btn btn-danger btn-sm" title="Xóa"
+          (click)="deleteFile($event)">
+          <i class="fa fa-trash"></i> Xóa
+        </button> -->
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <table
+      *ngIf="files?.length > 0"
+      class="table table-bordered table-striped table-hover"
+    >
+      <thead>
+        <tr>
+          <th class="table-checkbox"></th>
+          <th class="sothutu">#</th>
+          <th class="tenmenu">Tên</th>
+          <th>Tệp tin</th>
+          <th class="table-checkbox"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of files; let i = index" (click)="ClickRow(item)">
+          <td class="table-checkbox">
+            <label class="container-radio">
+              <input type="radio" name="radio" [checked]="item.Checked" />
+              <span class="checkmark"></span>
+            </label>
+          </td>
+          <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td class="tenmenu">{{ item.Ten }}</td>
+          <td>
+            <div class="col-md-12">
+              {{ item.TapTin }}
+            </div>
+          </td>
+          <td class="table-checkbox">
+            <span>
+              <a [href]="BASE_API + item.TapTin"
+                ><i
+                  class="fa fa-download"
+                  style="cursor: pointer"
+                  *ngIf="item.TapTin != '' ? true : false"
+                  [title]="item.TenTapTin"
+                >
+                </i
+              ></a>
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="files?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <div class="box-footer no-padding">
+    <div *ngIf="files?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination
+              [boundaryLinks]="true"
+              [itemsPerPage]="pageSize"
+              (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow"
+              [maxSize]="maxSize"
+              [(ngModel)]="pageIndex"
+              class="pagination-sm"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div
+  ngDraggable
+  [handle]="myHandle"
+  bsModal
+  #modalAddEdit="bs-modal"
+  class="modal fade modal-mg-top-80"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+  aria-hidden="true"
+  [config]="{ backdrop: 'static' }"
+>
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Tệp tin mẫu</h4>
+        <button
+          type="button"
+          class="close pull-right"
+          (click)="modalAddEdit.hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form
+          class="form-horizontal"
+          novalidate
+          #addEditForm="ngForm"
+          (ngSubmit)="saveChange(addEditForm)"
+          enctype="multipart/form-data"
+          autocomplete="off"
+          *ngIf="entity"
+        >
+          <div class="box-body">
+            <div class="form-group" style="display: none">
+              <label class="col-sm-2 control-label"
+                >Mã
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-10">
+                <input
+                  type="text"
+                  #ma="ngModel"
+                  [(ngModel)]="entity.Ma"
+                  required
+                  maxlength="255"
+                  name="ma"
+                  class="form-control"
+                  focus
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label"
+                >Tên
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-10">
+                <input
+                  type="text"
+                  #ten="ngModel"
+                  [(ngModel)]="entity.Ten"
+                  required
+                  maxlength="255"
+                  name="ten"
+                  class="form-control"
+                  focus
+                  readonly
+                  disabled
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tệp tin</label>
+              <div class="col-md-8 col-sm-8 col-xs-12" style="padding-top: 7px">
+                {{ entity.TenTapTin }}
+              </div>
+              <div class="col-md-2 text-right" style="padding-top: 4px">
+                <label
+                  for="file1"
+                  style="color: #3c8dbc"
+                  class="btn btn-default btn-xs"
+                  ><i class="fa fa-upload"></i
+                ></label>
+                <input
+                  class="fileInput"
+                  type="file"
+                  name="file1"
+                  id="file1"
+                  (change)="fileSelected($event.target.files[0])"
+                  style="display: none"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="box-footer text-right">
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              [disabled]="!addEditForm.form.valid"
+            >
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button
+              type="button"
+              (click)="modalAddEdit.hide()"
+              class="btn btn-danger btn-sm"
+            >
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+.navbar-header {
+  margin-top: -45px;
+  padding: 10px;
+  float: none !important;
+  display: flex;
+}
+
+.navbar-header .ten-web {
+  max-height: 80px;
+  display: table-cell;
+  vertical-align: middle;
+  padding-left: 15px;
+  color: #FFF;
+}
+
+/* .navbar-header .logo img {
+  height: 80px;
+} */
+
+.imgheader{
+  background-size: cover;
+}
+
+img {
+  vertical-align: middle;
+  border: 0;
+}
+
+.navbar-header .logo {
+  float: left;
+}
+
+.jumbotron {
+  padding-right: 15px;
+  padding-left: 3px;
+  padding-top: 48px;
+  padding-bottom: 30px;
+  max-height: 111px;
+  border-radius: 0px;
+  background-color: #7197bd;
+}
+
+.jumbotron p {
+  margin-bottom: 0px;
+  font-size: 17px;
+  font-weight: 200;
+  font-family: Optima;
+}

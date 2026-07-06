@@ -1,0 +1,48 @@
+﻿@model WebAPI.Models.PortalPagePhanMemViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+
+<style>
+    .soluottai {
+        display: inline-block;
+        float: right;
+        padding-right: 20px;
+        font-size: 11px;
+    }
+</style>
+
+<div class="box-tintuc-header">
+    <h4>
+        @Model.Name
+        <span class="soluottai">Số lượt tải: <span class="number" id="count"> @Model.DownloadCount</span></span>
+    </h4>
+</div>
+@Html.Raw(Model?.Content)
+
+@section footerJS
+{
+    <script>
+        $(document).ready(function () {
+            $('.number').number(true, 0, ',', '.');
+        })
+
+        $("table tbody tr:last-child td:last-child > a").on("click", function () {
+            $.ajax({
+                url: `/PagePhanMem/DownloadCount?alias=${'@Model.Alias'}`,
+                type: "Get",
+                dataType: "json",
+                success: function (data) {
+
+                }
+            })
+        });
+        $("table tbody tr:last-child td:last-child > a").click(function () {
+            
+        })
+    </script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+}
+

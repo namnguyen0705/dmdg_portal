@@ -1,0 +1,14 @@
+﻿@model IEnumerable<WebAPI.Models.PortalPostCategoryViewModel>
+@{
+    ViewBag.Title = "Rss";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+<h2>Rss</h2>
+<div class="row rss">
+    <div class="col-md-6"><a href="/rss/tinmoi">Tin mới</a></div>
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6"><a href="/rss/tintuc?id=@(item.Id)">@item.Name</a></div>
+    }
+</div>

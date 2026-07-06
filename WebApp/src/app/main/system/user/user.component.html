@@ -1,0 +1,481 @@
+<div class="box box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-1">
+        <h3 class="box-title">Tài khoản</h3>
+      </div>
+      <!-- <div class="col-md-2">
+        <ng-select2 class="select-chon" name="isSystem" [data]="listKieuTaiKhoans" [width]="'100%'"
+          [(ngModel)]="isSystem" [placeholder]="'Vui lòng chọn khách hàng...'"
+          (valueChanged)="changedKieuTaiKhoan($event)">
+        </ng-select2>
+      </div> -->
+      <div class="col-md-1">
+        <ng-select2 class="select-chon" name="isTrangThai" [data]="listTrangThais" [width]="'100%'"
+          [(ngModel)]="isTrangThai" [placeholder]="'Vui lòng chọn khách hàng...'"
+          (valueChanged)="changedTrangThai($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-2">
+        <ng-select2 class="select-chon" name="loaitaikhoan" [data]="ddlRoles" [width]="'100%'" [(ngModel)]="role"
+          [placeholder]="'Loại tài khoản'" (valueChanged)="changedRole($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-3">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="loadData(1)" [(ngModel)]="filter"
+            placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadData(1)">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-5 text-right">
+        <div class="btn-group" dropdown>
+          <button id="button-basic" dropdownToggle type="button" class="btn btn-primary dropdown-toggle btn-sm"
+            aria-controls="dropdown-basic" [title]="'Xuất file'">
+            <i class="fa fa-file-o" aria-hidden="true"></i>
+          </button>
+          <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="button-basic">
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="showModalPdf()"
+                [title]="'Xuất PDF'">
+                <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+              </button>
+            </li>
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="exportExcel()"
+                [title]="'Xuất Excel'">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i> Xuất Excel
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button *ngIf="_authenService.hasPermission('USER', 'create')" (click)="showAddModal()"
+          class="btn btn-success btn-sm">
+          <i class="fa fa-plus"></i> Thêm
+        </button>
+        <button *ngIf="_authenService.hasPermission('USER', 'update')" (click)="showEditModal()"
+          class="btn btn-warning btn-sm">
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <button *ngIf="_authenService.hasPermission('USER', 'delete')" (click)="deleteItem()"
+          class="btn btn-danger btn-sm">
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+        <button *ngIf="_authenService.hasPermission('USER', 'update')" (click)="showEditPassModal()"
+          class="btn btn-info btn-sm" data-toggle="tooltip">
+          <i class="fa fa-lock"></i> Đổi mật khẩu
+        </button>
+        <!-- <button (click)="KichHoatKhoa(true)" class="btn btn-primary btn-sm">Kích hoạt</button> -->
+        <!-- <button (click)="KichHoatKhoa(false)" class="btn btn-warning btn-sm">Khóa</button> -->
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <div class="box-body table-responsive no-padding">
+      <table id="example2" class="table table-bordered table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="table-checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="all" [checked]="isAllChecked()" (change)="checkAll($event)" />
+                <span class="helping-el"></span>
+                <!-- <span class="label-text">Customize</span> -->
+              </label>
+            </th>
+            <th class="sothutu">#</th>
+            <th class="trang-thai">Avatar</th>
+            <th>Tài khoản</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Điện thoại</th>
+            <th>Quyền</th>
+            <th>Ngày tạo</th>
+            <!-- <th class="trang-thai">Hệ thống</th> -->
+            <th class="trang-thai">Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users; let i = index" (click)="ClickRow(user)">
+            <td class="table-checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" value="{{ user.id }}" [ngModel]="user.Checked" disabled />
+                <span class="helping-el"></span>
+                <!-- <span class="label-text">Customize</span> -->
+              </label>
+            </td>
+            <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+            <td class="trang-thai">
+              <img [src]="
+                  user.Avatar == null
+                    ? '/assets/img/avatar.png'
+                    : baseFolder + user.Avatar
+                " class="img-circle" style="width: 30px" />
+            </td>
+            <td>{{ user.UserName }}</td>
+            <td>{{ user.FullName }}</td>
+            <td>{{ user.Email }}</td>
+            <td>{{ user.PhoneNumber }}</td>
+            <td>{{ user.Role }}</td>
+            <td style="text-align: center">
+              {{ user.CreatedDate | date: "dd/MM/yyyy" }}
+            </td>
+            <!-- <td class="trang-thai">
+              <span [ngClass]="user.IsSystem?'label label-success':'label label-danger'">{{user.IsSystem | Status}}</span>
+            </td> -->
+            <td class="trang-thai">
+              <span [ngClass]="
+                  user.Status ? 'label label-success' : 'label label-danger'
+                ">{{ user.Status | Status }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="users?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có nhóm nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <!-- /.box-body -->
+  <div class="box-footer no-padding">
+    <div *ngIf="users?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /.box -->
+
+<!-- Model them va sua -->
+<div bsModal #modalAddEdit="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel"
+  aria-hidden="true" (onShown)="onShow($event)" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-cl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">Tài khoản</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entity">
+          <div class="box-body">
+            <div class="form-group" *ngIf="!entity.Id">
+              <label class="col-sm-2 control-label">Tài khoản <span class="error">*</span></label>
+              <div class="col-sm-10">
+                <input type="text" #userName="ngModel" [(ngModel)]="entity.UserName" required minlength="3"
+                  name="userName" class="form-control" placeholder="Nhập tên tài khoản" focus />
+                <small [hidden]="
+                    userName.valid ||
+                    (userName.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Tài khoản yêu cầu từ 3 ký tự, viết liền, không dấu
+                </small>
+              </div>
+            </div>
+            <div class="form-group" *ngIf="!entity.Id">
+              <label class="col-sm-2 control-label">Mật khẩu <span class="error">*</span></label>
+              <div class="col-sm-10">
+                <div>
+                  <input id="myInput" type="password" class="form-control" #password="ngModel"
+                    [(ngModel)]="entity.Password" required minlength="6" name="password" placeholder="Nhập mật khẩu" />
+                </div>
+                <div class="icon-password" (click)="togglePassword('myInput', this)">
+                  <i [ngClass]="
+                      toggleClass == false ? 'fa fa-eye' : 'fa fa-eye-slash'
+                    " aria-hidden="true"></i>
+                </div>
+
+                <small [hidden]="
+                    password.valid ||
+                    (password.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Mật khẩu phải lớn hơn hoặc bằng 6 ký tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Họ và tên <span class="error">*</span></label>
+              <div class="col-sm-4">
+                <input type="text" class="form-control" #fullName="ngModel" required [(ngModel)]="entity.FullName"
+                  name="fullName" placeholder="Nhập họ và tên" focus />
+                <small [hidden]="
+                    fullName.valid ||
+                    (fullName.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Bạn phải nhập tên họ tên nhân viên
+                </small>
+              </div>
+              <label class="col-sm-2 control-label">Email <span class="error">*</span></label>
+              <div class="col-sm-4">
+                <input type="email" #email="ngModel" pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$"
+                  [(ngModel)]="entity.Email" required name="email" class="form-control"
+                  placeholder="Nhập địa chỉ email" />
+                <small [hidden]="
+                    email.valid || (email.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Bạn phải nhập địa chỉ email
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Điện thoại <span class="error">*</span></label>
+              <div class="col-sm-4">
+                <input type="text" #phoneNumber="ngModel" pattern="[0-9]*" [(ngModel)]="entity.PhoneNumber" required
+                  minlength="10" maxlength="11" name="phoneNumber" class="form-control"
+                  placeholder="Nhập số điện thoại" />
+                <small [hidden]="
+                    phoneNumber.valid ||
+                    (phoneNumber.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Bạn phải nhập tên ít nhất 10 ký tự và nhiều nhất 11 ký tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Địa chỉ</label>
+              <div class="col-sm-10">
+                <input class="form-control" [(ngModel)]="entity.Address" name="address" placeholder="Nhập địa chỉ" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Avatar</label>
+              <div class="col-md-7 col-sm-7 col-xs-12">
+                <input type="file" #avatar name="avatar" class="form-control" />
+                <p class="help-block label label-danger">
+                  chỉ hỗ trợ định dạng *.png, *.jpg, *.jpeg
+                </p>
+                <input type="hidden" [(ngModel)]="entity.Avatar" name="avatarUrl" />
+              </div>
+
+              <div class="col-md-3 col-sm-3 col-xs-12 text-right" *ngIf="entity.Avatar">
+                <img [src]="baseFolder + entity.Avatar" width="96" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Thuộc nhóm <span class="error">*</span></label>
+              <div class="col-sm-10">
+                <ng-select2 class="select-chon" name="role" [data]="allRoles" [width]="'100%'" [value]="myRoles"
+                  [placeholder]="'chọn nhóm quyền...'" [options]="options" (valueChanged)="changedNhomQuyen($event)"
+                  required></ng-select2>
+              </div>
+            </div>
+            <!-- <div class="form-group">
+              <label class="col-sm-2 control-label">Hệ thống</label>
+              <div class="col-sm-10">
+                <label class="custom-checkbox">
+                  <input type="checkbox" [(ngModel)]="entity.IsSystem" name="IsSystem" />
+                  <span class="helping-el"></span>
+                </label>
+              </div>
+            </div> -->
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Trạng thái</label>
+              <div class="col-sm-10">
+                <label class="custom-checkbox">
+                  <input type="checkbox" [(ngModel)]="entity.Status" name="status" />
+                  <span class="helping-el"></span> Kích hoạt
+                </label>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button type="submit" class="btn btn-primary btn-sm"
+              [disabled]="!addEditForm.form.valid || entity.Roles?.length == 0">
+              <i class="fa fa-save" aria-hidden="true"></i> Lưu
+            </button>
+            <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-times" aria-hidden="true"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Model đổi mật khẩu -->
+<div bsModal #modalEditPass="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">Đổi mật khẩu</h4>
+        <button type="button" class="close pull-right" (click)="modalEditPass.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChangePass(addEditForm.valid)"
+          *ngIf="entityPassWord">
+          <div class="box-body">
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-4 control-label">Tài khoản</label>
+              <div class="col-sm-8">
+                <input type="text" #userName="ngModel" [(ngModel)]="entityPassWord.UserName" required minlength="3"
+                  name="userName" class="form-control" readonly />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-4 control-label">Họ và tên</label>
+              <div class="col-sm-8">
+                <input type="text" class="form-control" #fullName="ngModel" required
+                  [(ngModel)]="entityPassWord.FullName" name="fullName" readonly />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-4 control-label">Mật khẩu mới</label>
+              <div class="col-sm-8">
+                <input type="password" class="form-control" #password="ngModel" [(ngModel)]="entityPassWord.Password"
+                  required minlength="6" name="password" />
+                <small [hidden]="
+                    password.valid ||
+                    (password.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Mật khẩu phải lớn hơn hoặc bằng 6 ký tự.
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-4 control-label">Xác nhận mật khẩu</label>
+              <div class="col-sm-8">
+                <input type="password" class="form-control" #confirmpassword="ngModel"
+                  [(ngModel)]="entityPassWord.ConfirmPassword" validateEqual="password" name="confirmpassword" />
+                <small [hidden]="
+                    confirmpassword.valid ||
+                    (confirmpassword.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Xác nhận mật khẩu sai
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <div class="box-footer">
+            <button type="button" (click)="modalEditPass.hide()" class="btn btn-danger">
+              Hủy
+            </button>
+            <button type="submit" class="btn btn-success pull-right" [disabled]="!addEditForm.form.valid">
+              Đồng ý
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>
+
+<!-- Modal Pdf -->
+<div bsModal #modalShowPDF="bs-modal" class="modal fade modal-mg-top-80 modalPdf" tabindex="-1" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Xuất PDF</h4>
+        <button type="button" class="close pull-right" (click)="modalShowPDF.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <!-- Body -->
+      <div>
+        <div class="box-body" id="content" #content>
+          <h3 class="box-title" style="text-align: center">Tài khoản</h3>
+          <table *ngIf="usersFilter?.length > 0" class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th class="sothutu">#</th>
+                <th>Tài khoản</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Điện thoại</th>
+                <th>Quyền</th>
+                <th>Ngày tạo</th>
+                <!-- <th class="trang-thai">Hệ thống</th> -->
+                <th class="trang-thai">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of usersFilter; let i = index">
+                <td class="sothutu">
+                  {{ (pageIndex - 1) * pageSize + i + 1 }}
+                </td>
+                <td>{{ user.UserName }}</td>
+                <td>{{ user.FullName }}</td>
+                <td>{{ user.Email }}</td>
+                <td>{{ user.PhoneNumber }}</td>
+                <td>{{ user.Role }}</td>
+                <td style="text-align: center">
+                  {{ user.CreatedDate | date: "dd/MM/yyyy" }}
+                </td>
+                <!-- <td class="trang-thai">
+              <span [ngClass]="user.IsSystem?'label label-success':'label label-danger'">{{user.IsSystem | Status}}</span>
+            </td> -->
+                <td class="trang-thai">
+                  <span [ngClass]="
+                      user.Status ? 'label label-success' : 'label label-danger'
+                    ">{{ user.Status | Status }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="box-footer no-padding">
+        <div *ngIf="usersFilter?.length > 0" class="col-md-12 footer-phantrang">
+          <div class="row">
+            <div class="col-md-5">
+              <div class="dataTables_info">
+                <span>Tổng số bản ghi: {{ totalRow }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div class="box-footer text-right">
+        <div class="col-md-7"></div>
+        <div class="col-md-2" style="text-align: center">
+          <ng-select2 class="select-chon" name="chonkieupdf" [data]="lstKieuPdf" [width]="'100%'"
+            [(ngModel)]="idKieuPdf" [placeholder]="" (valueChanged)="selectKieuExport($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary btn-sm" (click)="exportPDF()">
+            <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+          </button>
+
+          <button type="button" (click)="modalShowPDF.hide()" class="btn btn-danger btn-sm">
+            <i class="fa fa-close"></i> Hủy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Pdf -->

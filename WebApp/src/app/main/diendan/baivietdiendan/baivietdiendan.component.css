@@ -1,0 +1,93 @@
+.column-trang-thai {
+  width: 75px;
+  text-align: center;
+}
+
+th.datetime, td.datetime {
+  width: 140px;
+  text-align: center;
+}
+
+.nguoitao {
+  width: 160px;
+}
+
+.column-phe-duyet {
+  width: 160px;
+  text-align: center;
+}
+
+.red {
+  color: red;
+}
+
+.yellow {
+  color: #0c45ff;
+}
+
+.green {
+  color: green;
+}
+
+select.pd {
+  padding: 4px;
+  border: 1px solid #b9b6b6;
+  border-radius: 4px;
+}
+
+select.nopd {
+  padding: 4px;
+  border: 1px solid #b9b6b6;
+  border-radius: 4px;
+  color: #ffc1c1;
+  border-color: #ffc1c1;
+}
+
+select.wpd {
+  padding: 4px;
+  border: 1px solid #b9b6b6;
+  border-radius: 4px;
+  color: #04b831;
+  border-color: #04b831;
+}
+
+select.opd {
+  padding: 4px;
+  border: 1px solid #b9b6b6;
+  border-radius: 4px;
+  color: #0112ad;
+  border-color: #0112ad;
+}
+
+td .fa-thumb-tack {
+  color: #ce8707;
+}
+
+td .fa-flag {
+  color: #088c29;
+}
+
+.btn-ghim {
+  background: #ce8707;
+  border-color: #ce8707;
+}
+
+.btn-home {
+  background: #088c29;
+  border-color: #088c29;
+}
+
+.vi-pham {
+  color: red;
+}
+
+.khong-vi-pham {
+  color: green;
+}
+
+.vipham-content {
+  height: calc(100% - 75px);
+  padding: 10px;
+  margin-bottom: 0;
+  overflow: scroll;
+}

@@ -1,0 +1,105 @@
+﻿@using System.Text.RegularExpressions
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    @{
+        ViewBag.Title = ViewBag.Title;
+        ViewBag.MetaKeywords = ViewBag.MetaKeywords;
+        ViewBag.MetaDescription = ViewBag.MetaDescription;
+        ViewBag.MetaImage = ViewBag.MetaImage;
+        var metaImage = ViewBag.MetaImage;
+        string myContent = "";
+        if (ViewBag.MetaDescription != null)
+        {
+            myContent = Regex.Replace(ViewBag.MetaDescription, @"<(.|\n)*?>", string.Empty);
+        }
+    }
+    <title>@ViewBag.Title</title>
+    <meta name="keywords" content="@ViewBag.MetaKeywords" />
+    <meta name="description" content="@myContent" />
+    <meta itemprop="image" content="@metaImage" />
+    <meta property="og:title" content="@ViewBag.Title" />
+    <meta property="og:description" content="@myContent" />
+    <meta property="og:image" content="@metaImage" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @Styles.Render("~/Content/css")
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">*@
+    <link href="~/Content/all.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.css" />
+    <link href="~/Content/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/diendan.css" rel="stylesheet" />
+    @RenderSection("HeaderCss", false)
+    @RenderSection("HeaderCss", false)
+</head>
+<body onload="time()">
+    @*<div id="fix-left">
+        @{ Html.RenderAction("BannerLeftRight", "Home");}
+    </div>*@
+
+    <div class="container">
+        <div class="header">
+            @{ Html.RenderAction("Header", "Home");}
+            @{ Html.RenderAction("MenuTraCuu", "Home");}
+            @{ Html.RenderAction("DuongDanMenu", "Home", new { url = Request.Url.AbsolutePath, isMenuTraCuu = true });}
+        </div>
+        <div>
+            @RenderBody()
+        </div>
+        <div class="footer text-left">
+            @{ Html.RenderAction("Footer", "Home");}
+        </div>
+    </div>
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="~/Scripts/timedongho.js"></script>
+    <script src="~/Scripts/jquery.lockfixed.js"></script>
+    <script>
+        var pxShow = 400;
+        var fadeInTime = 400;
+        var fadeOutTime = 400;
+        var scrollSpeed = 400;
+        $(window).scroll(function () {
+            if ($(window).scrollTop() >= pxShow) {
+                $("#backtotop").fadeIn(fadeInTime);
+            } else {
+                $("#backtotop").fadeOut(fadeOutTime);
+            }
+        });
+        $('#backtotop a').click(function () {
+            $('html, body').animate({ scrollTop: 0 }, scrollSpeed);
+            return false;
+        });
+        $.lockfixed("#fix-left", { offset: { top: 10, bottom: 300 } });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#openNav').on('click', function () {
+                $('#myNav').css("width", "100%");
+            });
+
+            $('#closeNav').on('click', function () {
+                $('#myNav').css("width", "0%");
+            });
+        });
+
+    </script>
+    @RenderSection("footerJS", required: false)
+    <div id="backtotop"><a href="#"><i class="glyphicon glyphicon-chevron-up"></i></a></div>
+</body>
+</html>
+<div id="loadding" style="display: none">
+    <div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+</div>
+
+@section footerJS{
+    <script src="~/Scripts/select2.min.js"></script>
+    <script>
+        $('.select2').select2();
+        function HuongDan() {
+            $('#modalHuongDan').modal('show');
+        }
+    </script>
+    @*<script src="~/Scripts/jquery-3.3.1.js"></script>*@
+    @*<script src="~/Scripts/bootstrap.js"></script>*@
+    @RenderSection("footerJS", required: false)
+}

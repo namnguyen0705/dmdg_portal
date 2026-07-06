@@ -1,0 +1,378 @@
+﻿@model WebAPI.Models.DienDan.BinhLuanPageViewModel
+@{
+    ViewBag.Title = Model.BaiViet.Ten;
+    Layout = "~/Views/Shared/_LayoutDienDan.cshtml";
+}
+<div class="underMenu">
+    <div class="col-md-9 hidden-sm hidden-xs col-lg-9" style="padding: 0;">
+        <ul class="breadcrumb">
+            <li><a href="/index.html">TRANG CHỦ</a></li>
+            <li><a href="/tra-cuu-csdl.html">HỆ THỐNG CSDL</a></li>
+            <li><a href="/diendan/index.html">DIỄN ĐÀN KTXD</a></li>
+            <li><a href="/diendan/@(Model.ChuDe.Alias).cd-@(Model.ChuDe.Id).html">@Model.ChuDe.Ten</a></li>
+        </ul>
+    </div>
+    <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3" style="padding: 0;line-height: 32px; padding-right: 16px;">
+        <div id="clock" class="ngay-hien-tai"></div>
+    </div>
+</div>
+<div class="row diendan">
+    <div class="box box-primary">
+        <div class="box-header header-bai-viet">
+            <h4>@Model.BaiViet.Ten</h4>
+            <span><i class="fa fa-user"></i>@Model.BaiViet.TenTaiKhoanTao - <i class="fas fa-clock"></i>@(Model.BaiViet.UpdatedDate?.ToString("dd/MM/yyyy"))</span>
+        </div>
+        <div class="box-body">
+            <div class="binhluan">
+                <div class="bl-taikhoan">
+                    @if (string.IsNullOrWhiteSpace(Model.BaiViet.Avatar))
+                    {
+                        <i class="far fa-user icon-avatar"></i>
+                    }
+                    else
+                    {
+                        <img src="@Model.BaiViet.Avatar" />
+                    }
+                    <p class="bv-taikhoan">@Model.BaiViet.TenTaiKhoanTao</p>
+                </div>
+                <div class="bl-noidung">
+                    <div>
+                        <div class="bl-nd-detail">@Html.Raw(Model.BaiViet.NoiDung)</div>
+                        @if (Model.BaiViet.TapTinDinhKems.Count > 0)
+                        {
+                            <div class="file-dinh-kem">
+                                <p>File đính kèm</p>
+                                @foreach (var item in Model.BaiViet.TapTinDinhKems)
+                                {
+                                    <div class="box-taptin">
+                                        <p><a href="@item.DuongDan"><i class="glyphicon glyphicon-file"></i> </a></p>
+                                        <p class="ten-taptin"><a href="@item.DuongDan">@item.TenTapTin</a></p>
+                                    </div>
+
+                                }
+                            </div>
+                        }
+                    </div>
+                    <div class="likerep">
+                        @if (User.IsInRole("Admin") || Model.BaiViet.TenTaiKhoanTao == User.Identity.Name || User.IsInRole("DIENDAN"))
+                        {
+                            <a href="/diendan/sua-bai-viet/@(Model.BaiViet.Id)"><i class="far fa-edit">Sửa</i></a>
+                        }
+                        @if (User.IsInRole("Admin") || User.IsInRole("DIENDAN"))
+                        {
+                            <a href="#" class="delete-xoa-bv" data-id="@Model.BaiViet.Id"><i class="far fa-trash-alt">Xóa</i></a>
+                        }
+                        @if (Request.IsAuthenticated)
+                        {
+                            if (Model.BaiViet.IsLike == true)
+                            {
+                                <i class="far fa-thumbs-up liked" data-idbv="@Model.BaiViet.Id">Bỏ thích</i>
+                            }
+                            else
+                            {
+                                <i class="far fa-thumbs-up like" data-idbv="@Model.BaiViet.Id">Thích</i>
+                            }
+                            <i class="fas fa-reply">Trả lời</i>
+                        }
+                        else
+                        {
+                            <a href="/dang-nhap.html"><i class="far fa-thumbs-up">Thích</i></a>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+
+            @foreach (var item in Model.BinhLuans.Items)
+            {
+                <div class="binhluan">
+                    <div class="bl-taikhoan">
+                        @if (string.IsNullOrWhiteSpace(item.Avatar))
+                        {
+                            <i class="far fa-user icon-avatar"></i>
+                        }
+                        else
+                        {
+                            <img src="@item.Avatar" />
+                        }
+                        <p class="bv-taikhoan">@item.TenTaiKhoanTao</p>
+                        <p class="bv-taikhoan" style="font-size: 11px;">@item.CreatedDate</p>
+                    </div>
+                    <div class="bl-noidung">
+                        <div class="bl-content">
+                            <div class="bl-nd-detail">@Html.Raw(item.NoiDung)</div>
+                            @if (item.TapTinDinhKems.Count > 0)
+                            {
+                                <div class="file-dinh-kem">
+                                    <p>File đính kèm</p>
+                                    @foreach (var f in item.TapTinDinhKems)
+                                    {
+                                        <div class="box-taptin">
+                                            <p><a href="@f.DuongDan"><i class="glyphicon glyphicon-file"></i> </a></p>
+                                            <p class="ten-taptin"><a href="@f.DuongDan">@f.TenTapTin</a></p>
+                                        </div>
+
+                                    }
+                                </div>
+                            }
+                        </div>
+                        <div class="likerep">
+                            @if (User.IsInRole("Admin") || item.TenTaiKhoanTao == User.Identity.Name || User.IsInRole("DIENDAN"))
+                            {
+                                <a href="#" class="reply-edit"><i class="far fa-edit">Sửa</i></a>
+                            }
+                            @if (User.IsInRole("Admin") || item.TenTaiKhoanTao == User.Identity.Name || User.IsInRole("DIENDAN"))
+                            {
+                                <a href="#" class="delete-xoa-bl" data-id="@item.Id"><i class="far fa-trash-alt">Xóa</i></a>
+                            }
+                            @if (Request.IsAuthenticated)
+                            {
+                                if (item.IsLike == true)
+                                {
+                                    <i class="far fa-thumbs-up liked" data-idbl="@item.Id">Bỏ thích</i>
+                                }
+                                else
+                                {
+                                    <i class="far fa-thumbs-up like" data-idbl="@item.Id">Thích</i>
+                                }
+                                <i class="fas fa-reply">Trả lời</i>
+                            }
+                            else
+                            {
+                                <a href="/dang-nhap.html"><i class="far fa-thumbs-up">Thích</i></a>
+                            }
+                        </div>
+                        @if (item.TenTaiKhoanTao == User.Identity.Name)
+                        {
+                            <form class="frm-sua-bl hidden">
+                                <input name="Id" hidden value="@item.Id" />
+                                <div class="form-group">
+                                    <textarea id="idNoiDung@(item.Id)" name="NoiDung" class="form-control" rows="5">@item.NoiDung</textarea>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 text-right">
+                                        <button type="submit" class="btn btn-primary" name="btnsuabinhluan">Cập nhật</button>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </form>
+                        }
+                    </div>
+                </div>
+            }
+
+        </div>
+
+    </div>
+    @if (Model.IsTaoChuDe)
+    {
+        @*<div class="bl-taikhoan">
+                @User.Identity.Name
+            </div>*@
+        <div class="box-primary">
+            @using (Html.BeginForm("AddBinhLuan", "DienDan", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.TextBoxFor(m => m.IdBaiViet, new { hidden = "hidden" })
+                <div class="form-group">
+                    <label>Bình luận</label>
+                    @Html.TextAreaFor(model => model.NoiDung, new { @class = "form-control", @rows = "5", @placeholder = "Nội dung", required = true })
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="custom-file-upload">
+                            <input name="TapTins" id="TapTins" type="file" multiple="multiple" />
+                            <i class="glyphicon glyphicon-paperclip"></i> Gắn kèm file
+                        </label>
+                        <label id="fileName"></label>
+                        @*@Html.TextBoxFor(m => m.TapTins, new { @type = "file"})*@
+                    </div>
+                    <div class="col-md-6 text-right">
+                        <button type="submit" class="btn btn-primary">Thêm bình luận</button>
+                    </div>
+                </div>
+                <div class="clearfix"> </div>
+            }
+        </div>
+    }
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="ModalDeleteBV">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Xác nhận</h4>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có muốn xóa bài viết không?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="delete-confirm-bv" class="btn btn-primary" data-id="0">Đồng ý</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Hủy</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div class="modal fade" tabindex="-1" role="dialog" id="ModalDeleteBL">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Xác nhận</h4>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có muốn xóa bình luận đi không?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="delete-confirm-bl" class="btn btn-primary" data-id="0">Đồng ý</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Hủy</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+@section footerJS {
+    <script src="https://cdn.ckeditor.com/4.13.0/standard/ckeditor.js"></script>
+    @foreach (var item in Model.BinhLuans.Items)
+    {
+        if (item.TenTaiKhoanTao == User.Identity.Name)
+        {
+            <script>
+                CKEDITOR.replace('idNoiDung@(item.Id)');
+            </script>
+        }
+    }
+    <script>
+        CKEDITOR.replace('NoiDung');
+        $('#TapTins').change(function () {
+            var file = $('#TapTins')[0].files[0].name;
+            $("#fileName").text(file);
+        });
+        $(".delete-xoa-bv").on("click",
+            function(e) {
+                e.preventDefault();
+                var id = $(this).data("id");
+                $("#delete-confirm-bv").attr("data-id", id);
+                $('#ModalDeleteBV').modal('show');
+            });
+        $("#delete-confirm-bv").on("click",
+            function(e) {
+                e.preventDefault();
+                $.ajax({
+                    url: '/DienDan/DeleteBaiViet?idBaiViet=' + $(this).attr("data-id"),
+                    type: 'DELETE',
+                    success: function(result) {
+                        if (result.Status == true) {
+                            document.location.href = result.Url;
+                        }
+                    }
+                });
+            });
+
+        $(".delete-xoa-bl").on("click",
+            function(e) {
+                e.preventDefault();
+                var id = $(this).data("id");
+                $("#delete-confirm-bl").attr("data-id", id);
+                $('#ModalDeleteBL').modal('show');
+            });
+        $("#delete-confirm-bl").on("click",
+            function(e) {
+                $.ajax({
+                    url: '/DienDan/DeleteBinhLuan?idBinhLuan=' + $(this).attr("data-id"),
+                    type: 'DELETE',
+                    success: function(result) {
+                        if (result.Status == true) {
+                            document.location.href = result.Url;
+                        }
+                    }
+                });
+            });
+
+        $(".like").on("click",
+            function(e) {
+                e.preventDefault();
+                var idBaiViet = $(this).attr("data-idbv");
+                var idBinhLuan = $(this).attr("data-idbl");
+                $.ajax({
+                    url: '/DienDan/Like',
+                    type: 'POST',
+                    data: {
+                        IdBaiViet: idBaiViet,
+                        IdBinhLuan: idBinhLuan
+                    },
+                    success: function(result) {
+                        location.reload();
+                    }
+                });
+            });
+        $(".liked").on("click",
+            function(e) {
+                e.preventDefault();
+                var idBaiViet = $(this).attr("data-idbv");
+                var idBinhLuan = $(this).attr("data-idbl");
+                $.ajax({
+                    url: '/DienDan/HuyLike',
+                    type: 'POST',
+                    data: {
+                        IdBaiViet: idBaiViet,
+                        IdBinhLuan: idBinhLuan
+                    },
+                    success: function(result) {
+                        location.reload();
+                    }
+                });
+            });
+        $('.reply-edit').on('click',
+            function(e) {
+                e.preventDefault();
+                var closestDivtwo = $(this).closest('.bl-noidung');
+                closestDivtwo.find('.likerep').css('display', 'none');
+                closestDivtwo.find('.bl-content').css('display', 'none');
+                //$('.frm-sua-bl').not(closestDivtwo.find('.frm-sua-bl')).css('display', 'none');
+                closestDivtwo.find('.frm-sua-bl').removeClass('hidden');
+                //closestDivtwo.find('.frm-sua-bl').slideToggle(100);
+            });
+
+        $('.frm-sua-bl').submit(function(e) {
+            e.preventDefault();
+            var formObj = {};
+            var inputs = $(this).serializeArray();
+            $.each(inputs,
+                function(i, input) {
+                    formObj[input.name] = input.value;
+                });
+            var id = $(this).find('textarea').attr('id');
+            formObj['NoiDung'] = CKEDITOR.instances[id].getData();
+            $.ajax({
+                type: "POST",
+                url: "/DienDan/UpdateBinhLuan",
+                data: formObj,
+                dataType: "Json",
+                success: function() {
+                    window.location.reload();
+                    $(this)[0].reset();
+
+                },
+                error: function() {
+                    alert("Lỗi gửi bình luận.");
+                }
+            });
+
+        });
+        $('.fa-reply').on('click',
+            function(e) {
+                e.preventDefault();
+                var closestDivtwo = $(this).closest('.bl-noidung');
+                var noidung = closestDivtwo.find('.bl-nd-detail')[0].innerHTML;
+                noidung = "<blockquote>" + noidung + "</blockquote>" + "<p></p>";
+                CKEDITOR.instances['NoiDung'].setData(noidung);
+                console.log(CKEDITOR.instances['NoiDung'].focusManager);
+                CKEDITOR.instances['NoiDung'].focusManager;
+
+            })
+    </script>
+
+}

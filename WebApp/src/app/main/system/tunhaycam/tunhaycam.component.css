@@ -1,0 +1,7 @@
+.sothutu {
+  width: 40px;
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 190px);
+}

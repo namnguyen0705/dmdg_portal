@@ -1,0 +1,200 @@
+﻿@model WebAPI.Models.Web.PostDetailGTTViewModel
+@{
+    ViewBag.Title = Model.Post.Name;
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+<style>
+    .display-none {
+        display: none;
+    }
+
+    .ul-taptin {
+        margin: 0px;
+        padding: 1px;
+    }
+
+        .ul-taptin li {
+            display: flex;
+        }
+
+    .tentt {
+        width: calc(100% - 50px);
+    }
+
+    .thaotactt {
+        text-align: right;
+    }
+</style>
+<div class="row">
+    <div class="col-md-12">
+        <div class="box-van-ban">
+            <h4 class="detail-tieude"><a href="#">@Model.Post.Name</a></h4>
+            <!--<div class="row detail-in-view">
+            <div class="col-md-12">
+                <ul class="control-detail-post">-->
+            @*<li>@Model.Post.CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy - HH:mm")</li>*@
+            <!--<li><i class="fa fa-eye"></i><span class="hiddenMobile">Lượt xem: </span>@Model.Post.ViewCount </li>
+                    <li class="hiddenAfter"><a href="/gia-thi-truong/print-@(Model.Post.Id).html" target="_blank"><i class="fa fa-print"></i><span class="hiddenMobile">In bài viết</span></a></li>
+                    <li>Cỡ chữ: <a href="javascript:void(0)" id="idtangsize">A+</a> <a href="javascript:void(0)" id="idgiamsize">A-</a></li>
+                </ul>
+            </div>
+        </div>-->
+        <div class="noi-dung-detail">
+            <table class="table table-bordered van-ban-thuc-tinh">
+                <tbody>
+                    <tr>
+                        <td class="column-name-vanban">Đơn vị báo giá</td>
+                        <td>@Model.Post.TenDonViBaoGia</td>
+                    </tr>
+                    <tr>
+                        <td class="column-name-vanban">Từ ngày</td>
+                        <td>
+                            @if (Model.Post.ThoiDiemBaoGia != null)
+                            {
+                                @DateTime.Parse(Model.Post.ThoiDiemBaoGia.ToString()).ToString("dd/MM/yyyyy")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="column-name-vanban">Đến ngày</td>
+                        <td>
+                            @if (Model.Post.ThoiHanBaoGia != null)
+                            {
+                                @DateTime.Parse(Model.Post.ThoiHanBaoGia.ToString()).ToString("dd/MM/yyyyy")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="column-name-vanban">Báo giá tại</td>
+                        <td>
+                            @Model.Post.BaoGiaTai
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="column-name-vanban">Nội dung</td>
+                        <td>@Html.Raw(Model.Post.Content)</td>
+                    </tr>
+                    <tr>
+                        <td class="column-name-vanban">Tập tin đính kèm</td>
+                        <td>
+                            @if (Model.Post.FilePath != "")
+                            {
+                                <ul class="ul-taptin">
+
+                                    <li>
+                                        <div class="tentt">@Model.Post.TenFile</div>
+                                        <div class="thaotactt">
+                                            <a href="@Model.Post.FilePath" target="_blank" title="Tải tệp tin" download style="margin-right: 10px"><i class="glyphicon glyphicon-save"></i></a>
+
+                                            @*@if (item.Name.ToLower().IndexOf(".pdf") > -1)
+                                        {
+                                            <a href="@item.FilePath@item.Name" target="_blank" title="Xem tập tin dạnh ảnh chụp, scan trực tiếp"><i class="glyphicon glyphicon-eye-open"></i></a>
+                                        }
+                                        else
+                                        {
+                                            <a href="https://view.officeapps.live.com/op/view.aspx?src=@ViewBag.Hostname@item.FilePath@item.Name" target="_blank" title="Xem tệp tin"><i class="glyphicon glyphicon-eye-open"></i></a>
+                                        }*@
+                                        </div>
+                                    </li>
+                                </ul>
+                            }
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            @*<div class="col-md-12" style="padding:0;">
+            <div class="col-md-5" style="padding:0;">
+                Từ ngày:   @if (Model.Post.ThoiDiemBaoGia != null)
+                {
+                    @DateTime.Parse(Model.Post.ThoiDiemBaoGia.ToString()).ToString("dd/MM/yyyyy")
+                }
+                Đến ngày:   @if (Model.Post.ThoiHanBaoGia != null)
+                {
+                    @DateTime.Parse(Model.Post.ThoiHanBaoGia.ToString()).ToString("dd/MM/yyyyy")
+                }
+            </div>
+            <div class="col-md-7" style="padding:0;">Đơn vị báo giá: @Model.Post.FullName</div>
+        </div>*@
+            @if (Model.Post.FilePath != "")
+            {
+                if (Model.Post.FilePath != null)
+                {
+                    string url = Request.Url.PathAndQuery.Length > 1 ? Request.Url.AbsoluteUri.Replace(Request.Url.PathAndQuery, string.Empty) : "";
+                    string linkPreview = "http://cuckinhtexd.gov.vn" + Model.Post.FilePath;
+                    string ext = Path.GetExtension(linkPreview).ToLower();
+
+                    if (url.Contains("https:"))
+                    {
+                        linkPreview = "https://cuckinhtexd.gov.vn" + Model.Post.FilePath;
+                    }
+                    if (linkPreview.LastIndexOf("pdf") > -1)
+                    {
+                        <iframe src="@linkPreview" type="application/pdf" frameborder="0" style="width:100%;height:600px"></iframe>
+                    }
+                    else if (ext == ".jpg" || ext == ".bmp" || ext == ".gif" || ext == ".png")
+                    {
+                        <img src="@linkPreview" frameborder="0" style="width:100%;height:auto" />
+                    }
+                    else
+                    {
+                        <iframe src="https://docs.google.com/viewer?embedded=true&url=@linkPreview" frameborder="0" style="width:100%;height:600px"></iframe>
+                    }
+                    @*<iframe src="https://docs.google.com/viewer?embedded=true&url=@linkPreview" frameborder="0" style="width:100%;height:600px"></iframe>*@
+                }
+                @*<div class="col-md-12" style="padding:0;">
+                Tập tin đính kèm:
+                @if (Model.Post.FilePath != null)
+                {
+
+                    var arr = Model.Post.FilePath.Split('/');
+                    var tenTapTin = arr[arr.Length - 1];
+                    <a href="@Model.Post.FilePath" target="_blank">@tenTapTin</a>
+                }
+            </div>*@
+            }
+
+        </div>
+            <div class="share text-right">
+                <div class="instagram">
+                    <a href="https://www.instagram.com/?hl=vi" target="_blank"><i class="fab fa-instagram-square"></i> Instagram</a>
+                </div>
+                <div class="fb-share-button" data-href="@Request.Url.ToString()" data-layout="button" data-size="small" data-mobile-iframe="true">
+                    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fplugins%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Chia sẻ</a>
+                </div>
+                <div class="a2a_kit a2a_default_style">
+                    <a class="a2a_button_twitter_tweet"></a>
+                </div>
+            </div>
+            <div class="box-tintuc-footer">
+                <h4>Giá thị trường khác</h4>
+                <ul>
+                    @foreach (var item in Model.RelatedPosts)
+                    {
+                        <li>
+                            <a href="/tham-khao/gia-thi-truong/@(item.Alias).gtt-@(item.Id).html">@item.Name</a>
+                            <span class="date-ngay">(@item.CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy HH:mm"))</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+@section footerJS
+{
+    <script src="~/Scripts/jquery.validate.js"></script>
+    <script src="~/Scripts/comment.js"></script>
+    <script src="~/Scripts/jquery.timeago.js"></script>
+    <script>
+        jQuery(document).ready(function () {
+            jQuery("abbr.timeago").timeago();
+        });
+    </script>
+    <script src="~/Scripts/resizefont.js"></script>
+    <script src="https://sp.zalo.me/plugins/sdk.js"></script>
+    <script src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v3.2&appId=411700216259024&autoLogAppEvents=1"></script>
+    <script src="~/Scripts/sharedskype.js"></script>
+    <script src="~/Scripts/sharetwitter.js"></script>
+}
+
+

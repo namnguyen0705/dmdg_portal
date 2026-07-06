@@ -1,0 +1,44 @@
+﻿@model WebAPI.Models.Systems.LoginViewModel
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+<div style=" text-align: center;
+        padding-bottom: 5px;
+">
+    @Html.Raw(@ViewBag.SuccessMsg)
+</div>
+<div class="row out-login">
+    <div class="box-login">
+        
+        <h3 class="text-center" style="font-size: 20px; color: #337ab7; font-weight: bold;">HỆ THỐNG CƠ SỞ DỮ LIỆU KINH TẾ XÂY DỰNG</h3>
+        @using (Html.BeginForm("Login", "Account", new { returnUrl = @ViewBag.ReturnUrl, chuoi = Request.Url.Query }, FormMethod.Post))
+        {
+            @Html.HiddenFor(model => model.PreviousPage)
+            @Html.ValidationSummary(false, "", new { @class = "error" })
+            <label for="emmail_login">Tài khoản</label>
+            @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", placeholder = "Nhập tài khoản", autofocus = "true" })
+            <label for="password_login">Mật khẩu</label>
+            @Html.PasswordFor(model => model.Password, new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+            <div class="row">
+                <div class="col-sm-6 nhomatkhau">
+                    <label class="checkbox">
+                        Nhớ mật khẩu
+                        @Html.CheckBoxFor(model => model.RememberMe)
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="col-sm-6">
+                    <p class="forgot-pass text-right"><a href="/lay-lai-mat-khau.html">Bạn quên mật khẩu?</a></p>
+                </div>
+            </div>
+            <div class="text-right">
+                <button type="submit" class="btn btn-primary">Đăng nhập</button>
+            </div>
+        }
+        <p class="text-dang-ky text-center">
+            Bạn chưa có tài khoản?
+            <a href="/dang-ky-ca-nhan.html">Đăng ký</a>
+        </p>
+    </div>
+</div>

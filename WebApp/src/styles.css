@@ -1,0 +1,698 @@
+/* You can add global styles to this file, and also import other style files */
+
+body {
+  font-size: 13px;
+  font-family: "Arial";
+  overflow-y: hidden;
+}
+.body-max-height-450{
+  max-height: 450px;
+  overflow: auto;
+}
+.content-wrapper,
+.right-side {
+  /* height: calc(100vh - 50px); */
+  /* height: 100vh; */
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  -o-text-overflow: ellipsis;
+  -ms-text-overflow: ellipsis;
+}
+
+.left-0 {
+  margin-left: 0px;
+}
+
+.list-inline > li {
+  padding-left: 1px;
+  padding-right: 1px;
+}
+
+.menu-header > ul > li > a {
+  padding: 10px 5px;
+  background: #33749e;
+  border-radius: 5px;
+}
+
+.menu-header > ul > li > a:hover {
+  background: #ffa026;
+  border-radius: 5px;
+}
+
+.menu-header .active {
+  background: #ffa026;
+  border-radius: 5px;
+}
+
+.sidebar {
+  height: calc(100vh - 50px);
+  /* height: 100vh; */
+  overflow: auto;
+}
+
+.sidebar-collapse .sidebar {
+  overflow: visible;
+}
+
+.table > tbody > tr > td {
+  padding: 5px;
+}
+
+.table-hover > tbody > tr:hover {
+  background: #c8ecfb;
+}
+
+.form-control {
+  height: 28px;
+  padding: 4px 5px;
+  font-size: 13px;
+  border-radius: 0px;
+}
+
+.form-group {
+  margin-bottom: 4px;
+}
+
+label {
+  margin-bottom: 3px;
+}
+
+.modal-body {
+  padding: 5px 15px 5px 15px;
+}
+
+.form-horizontal .form-group {
+  margin-right: -10px;
+  margin-left: -10px;
+}
+
+.footer-phantrang {
+  padding: 5px;
+  padding-top: 0px;
+}
+
+.footer-phantrang .pagination {
+  padding-top: 5px;
+  margin: 0px;
+  padding-right: 5px;
+}
+
+.footer-phantrang .dataTables_info {
+  padding-top: 10px;
+  padding-left: 5px;
+}
+
+.table-checkbox {
+  width: 40px;
+  text-align: center;
+}
+
+.table-checkbox .container-radio {
+  width: 25px;
+}
+
+.table-checkbox-vbthaythe {
+  width: 40px;
+  text-align: center;
+}
+
+.table-checkbox-vbthaythe .container-radio-vbthaythe {
+  width: 25px;
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  padding: 5px;
+  vertical-align: middle;
+}
+
+.box-footer {
+  padding: 5px 10px;
+}
+
+.date-ngay .form-group {
+  margin-right: 0px;
+  margin-left: 0px;
+  width: 100%;
+}
+
+.select-chon .select2 {
+  width: 100%;
+}
+
+.select2-container--default
+  .select2-selection--multiple
+  .select2-selection__choice {
+  background-color: #3c8dbc;
+}
+
+.select-chon .select2 .selection .select2-selection {
+  border-radius: 0px;
+  border: 1px solid #d3d6df;
+  padding: 0px;
+  padding-top: 3px;
+  height: 28px;
+}
+
+.select-chon-chitiet .select2 .selection .select2-selection {
+  border: none;
+}
+
+.control-label {
+  font-weight: 600;
+  padding-right: 0px;
+  padding-left: 0px;
+}
+
+.textrea-size {
+  resize: none;
+}
+
+.trang-thai {
+  width: 80px;
+}
+
+.well {
+  margin-bottom: 10px;
+}
+
+.box-body {
+  padding: 5px;
+}
+
+.img-folder {
+  /* background-image: url('assets/img/folder.svg'); */
+  height: 18px;
+  width: 18px;
+  margin-right: 5px;
+  padding-bottom: 3px;
+}
+
+.toggle-children-placeholder {
+  width: 13px;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbr-track {
+  background-color: #d2d6de;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #a19e96;
+}
+
+.modal.fade.modal-mg-top-80.in::-webkit-scrollbar-thumb {
+  visibility: collapse;
+}
+span.select2-selection--multiple{
+  height: auto !important;
+}
+.box-chieu-cao {
+  margin-bottom: 0px;
+}
+.box-chieu-cao-230 > .box-body {
+  height: calc(100vh - 180px) !important;
+}
+
+.box-chieu-cao > .box-body {
+  height: calc(100vh - 160px);
+}
+
+.box-chieu-cao-230 .table tbody {
+  height: calc(100vh - 230px) !important;
+  position: absolute;
+  overflow: scroll;
+  overflow-x: hidden;
+  width: calc(100% - 12px);
+  scrollbar-width: thin;
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 210px);
+  position: absolute;
+  overflow: scroll;
+  overflow-x: hidden;
+  width: calc(100% - 12px);
+  scrollbar-width: thin;
+}
+
+.box-chieu-cao .table tbody tr {
+  width: 100%;
+  display: inline-table;
+  table-layout: fixed;
+}
+
+.box-chieu-cao .table thead tr {
+  width: calc(100% - 5px);
+  display: inline-table;
+  table-layout: fixed;
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  padding: 3px 5px;
+}
+
+.box-chieu-cao .box-title {
+  height: 30px;
+}
+
+/* .modal{
+    background: none;
+} */
+
+.content {
+  padding: 5px;
+}
+
+.date a {
+  padding: 3px;
+}
+
+.date .btn {
+  border-radius: 0px;
+}
+
+.btn-sm,
+.btn-group-sm > .btn {
+  padding: 4px 10px;
+}
+
+.kieu-so {
+  text-align: right;
+}
+
+.image-page .pagination {
+  margin: 0px;
+}
+
+.modal-header {
+  padding: 5px;
+  background: #3c8dbc;
+}
+
+.modal-header .modal-title {
+  color: white;
+}
+
+.modal-header .close {
+  margin-top: 0px;
+  margin-right: 5px;
+}
+
+.modal-content {
+  border: 2px solid #3c8dbc;
+}
+
+.tab-content {
+  padding-top: 5px;
+}
+
+table thead th {
+  text-align: center;
+}
+
+.alertify .ajs-modal {
+  z-index: 9999;
+}
+
+.column-trang-thai {
+  width: 100px;
+}
+
+.column-ngay {
+  width: 120px;
+}
+.column-trichyeu {
+  width: 250px;
+}
+
+.modal {
+  background: none;
+}
+
+.tableFixHead {
+  overflow: auto;
+}
+
+.tableFixHead th {
+  position: sticky;
+  top: 0px;
+  z-index: 7;
+  background: #bfbfbf;
+}
+
+.dropdown-menu.dropdown-context {
+  z-index: 99999999;
+}
+
+.sothutu {
+  width: 40px;
+  text-align: center;
+}
+
+.select2-selection__rendered {
+  padding: 0;
+}
+
+.modal-body .nav-tabs > li > a.active {
+  background: #3c8dbcde;
+  color: #fff;
+}
+
+.modal-body .nav-tabs > li > a {
+  padding: 6px 8px;
+}
+
+.tabDuAn .tab-content {
+  height: 580px;
+}
+
+.hover-color:hover {
+  background-color: orange;
+}
+
+.width-100 {
+  width: 100px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+.box-chieu-cao .table tbody {
+  width: calc(100% - 9px);
+  scrollbar-width: thin;
+}
+
+.teptin {
+  width: 100px;
+  text-align: center;
+}
+
+.teptin i {
+  cursor: pointer;
+  font-size: 20px;
+  color: #337ab7;
+}
+
+/* .modal.fade.modal-mg-top-80.modalPdf .modal-content .box-body {
+  min-height: 700px;
+}
+
+.modal.fade.modal-mg-top-80.modalPdf .modal-content .box-body table tbody {
+  position: absolute;
+  overflow: scroll;
+  height: calc(100% - 190px);
+  width: calc(100% - 3px);
+} */
+
+.nav-tabs > li {
+  margin-bottom: 0;
+}
+
+table tbody tr td > div > p {
+  margin-bottom: 0px;
+}
+
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:focus,
+.nav-tabs > li.active > a:hover {
+  cursor: default;
+  background: #3c8dbc;
+  color: #fff;
+  border: 0;
+}
+
+.tab-content {
+  padding-top: 0;
+}
+
+.nav-tabs {
+  background: #fff;
+  border-bottom: 0;
+}
+
+.nav-tabs > li > a {
+  margin-right: 2px;
+  line-height: 1.42857143;
+  border-radius: 4px 4px 0 0;
+  padding: 8px 12px 6px;
+  border: none;
+}
+
+.colDate {
+  width: 80px;
+}
+
+.colCreatedBy {
+  width: 120px;
+  white-space: nowrap;
+}
+
+.xoa > .fa-trash {
+  color: red;
+  font-size: 16px;
+  cursor: pointer;
+}
+.text-wrap {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ul-files {
+  padding: 0;
+  margin: 0;
+}
+
+.ul-files li {
+  list-style: none;
+  display: flex;
+  border-bottom: 1px solid #ddd;
+}
+
+.ul-files li .control-label {
+  width: 95%;
+  float: left;
+  text-align: left;
+}
+
+.ul-files li .xoa {
+  width: 4%;
+  float: right;
+  text-align: right;
+}
+
+.ul-files li .xoa i {
+  padding-top: 5px;
+}
+
+.div-file {
+  text-align: left;
+}
+
+.div-file label.btn {
+  margin-top: 5px;
+}
+
+.div-filelist {
+  max-height: 200px;
+  overflow: auto;
+}
+
+.tenfile {
+  padding-top: 7px;
+  cursor: pointer;
+}
+
+.teptinouthidden:hover .div-TapTinHidden {
+  visibility: visible;
+  position: fixed;
+  background: #c8ecfb;
+  padding: 8px;
+  border: 2px solid #3c8dbc;
+}
+
+.div-TapTinHidden {
+  visibility: hidden;
+}
+
+.ul-TapTinHidden {
+  padding: 0;
+  margin: 0;
+}
+
+.ul-TapTinHidden li {
+  list-style: inside;
+  color: #33749e;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ul-TapTinHidden li span {
+  position: relative;
+  left: -10px;
+}
+
+.td-ngay {
+  width: 80px;
+}
+
+.td-taptin {
+  max-width: 200px;
+  width: auto;
+}
+
+/* .table-row-an {
+  display: none !important;
+} */
+th.dx-sovb{
+  min-width: 150px;
+}
+td.dx-sovb{
+  min-width: 150px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+td.colCreatedBy{
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.text-overflow{
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.login-box{
+  zoom: 100%;
+}
+
+@media only screen and (min-width: 767px) {
+  .login-box{
+    zoom: 50%;
+  }
+}
+@media only screen and (min-width: 768px) {
+  .sidebar-mini.sidebar-collapse .main-header .logo {
+    width: 0px;
+  }
+  .navbar-header .logo img {
+    height: 50px;
+  }
+  .jumbotron{
+    padding-bottom: 0px !important;
+  }
+  .login-box{
+    zoom: 55%;
+  }
+  .tenbo{
+    font-size: 10px !important;
+  }
+  
+  .tencuc{
+    font-size: 18px !important;
+  }
+  .tenen{
+    font-size: 9px !important;
+  }
+  .contentFooter{
+    font-size: 8px !important;
+  }
+  .contentFooter p{
+    margin: 0px !important;
+  }
+}
+@media only screen and (min-width: 1064px) {
+  .custom-spacing {
+    /* margin-top: -12px; */
+    padding-bottom: 7px;
+  }
+  .navbar-header .logo img {
+    height: 80px;
+  }
+  .login-box{
+    zoom: 75%;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .tenbo{
+    font-size: 12px !important;
+  }
+  .tencuc{
+    font-size: 28px !important;
+  }
+  .jumbotron {
+    padding-bottom: 40px !important;
+  }
+  .tenen{
+    font-size: 11px !important;
+  }
+  .contentFooter{
+    font-size:9px !important;
+  }
+  .contentFooter p{
+    margin: 0 0 10px !important;
+  }
+  .login-box{
+    zoom: 75%;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .tenbo{
+    font-size: 16px !important;
+  }
+  .tencuc{
+    font-size: 31px !important;
+  }
+  .jumbotron {
+    padding-bottom: 40px !important;
+  }
+  .tenen{
+    font-size: 13px !important;
+  }
+  .contentFooter{
+    font-size: 13px !important;
+  }
+  .contentFooter p{
+    margin: 0 0 10px !important;
+  }
+  .login-box{
+    zoom: 100%;
+  }
+}
+.tenvanban{
+  width: 300px;
+}
+.text-break-word{
+  word-wrap: break-word;
+}
+.tenvanban{
+  width: 250px;
+}

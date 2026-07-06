@@ -1,0 +1,19 @@
+.box-chieu-cao>.box-body {
+  height: calc(100vh - 190px);
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh- 220px) !important;
+}
+
+.modal-dialog {
+  width: 100%;
+}
+
+.box-body-tk {
+  height: calc(100vh - 240px) !important;
+}
+
+.tbody-tk {
+  height: calc(100vh - 270px) !important;
+}

@@ -1,0 +1,154 @@
+<div class="row">
+  <div class="col-md-12">
+    <tabset #staticTabs>
+      <tab heading="Danh sách nhật ký hệ thống">
+        <div class="box box-primary box-chieu-cao">
+          <div class="box-header with-border">
+            <div class="d-flex justify-content-end">
+              <span class="spanhis">Chức năng</span>
+              <div class="box_search">
+                <input type="text" class="form-control" name="txtChucNang" (keyup.enter)="loadData(1)"
+                  [(ngModel)]="chucnang" placeholder="Chức năng" />
+                <i *ngIf="chucnang" (click)="clearChucNang()" class="fa fa-close"></i>
+              </div>
+              <span class="spanhis">Hành động</span>
+              <div class="box_search" style="width: 160px;">
+              <ng-select2 class="select-chon" name="isTrangThai" [data]="listHanhDongs" [width]="'100%'"
+                [(ngModel)]="idHanhDong" [placeholder]="'Vui lòng chọn khách hàng...'"
+                (valueChanged)="changedHanhDong($event)">
+              </ng-select2>
+              </div>
+              <span class="spanhis">Nội dung</span>
+              <div class="box_search">
+                <input type="text" class="form-control" name="filter" (keyup.enter)="loadData(1)" [(ngModel)]="filter"
+                  placeholder="Nội dung" />
+                <i *ngIf="filter" (click)="clearFilter()" class="fa fa-close"></i>
+              </div>
+              <span class="spanhis">Từ ngày</span>
+              <datetime name="tuNgay" [(ngModel)]="tuNgay" [timepicker]="false" [datepicker]="datepickerNgay"
+                class="date-ngay"></datetime>
+              <span class="spanhis">Đến ngày</span>
+              <datetime name="denNgay" [(ngModel)]="denNgay" [timepicker]="false" [datepicker]="datepickerNgay"
+                class="date-ngay"></datetime>
+              <span class="input-group-btn" style="width: initial">
+                <button style="margin-left: 5px" class="btn btn-info btn-flat btn-sm" type="button"
+                  (click)="loadData(1)" title="Tìm kiếm">
+                  <i class="fa fa-search"></i>
+                </button>
+                <button style="margin-left: 5px" class="btn btn-info btn-flat btn-sm" type="button"
+                  (click)="exportExcel()" title="Xuất excel">
+                  <i class="fa fa-file-excel-o"></i>
+                </button>
+                <button style="margin-left: 5px;" class="btn btn-info btn-flat btn-sm" type="button" (click)="showAdd()"
+                title="Xem tập tin lịch sử">
+                <i class="fa fa-list"></i>
+              </button>
+              </span>
+            </div>
+          </div>
+
+          <!-- /.box-header -->
+          <div class="box-body table-responsive no-padding">
+            <table class="
+                table table-bordered table-striped table-hover table_vat_lieu
+              ">
+              <thead>
+                <tr>
+                  <th class="table-checkbox">STT</th>
+                  <th class="tenchucnang">Chức năng</th>
+                  <th class="hanhdong">Hành động</th>
+                  <th class="">Nội dung / Tên</th>
+                  <th class="ngaythuchien">Ngày thực hiện</th>
+                  <th class="nguoithuchien">Người thực hiện</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of lstSystemHistorys; let i = index">
+                  <td class="table-checkbox">{{ i + 1 }}</td>
+                  <td class="tenchucnang">{{ item.ChucNang }}</td>
+                  <td class="hanhdong">{{ HanhDongs[item.HanhDong] }}</td>
+                  <td class="">{{ item.NoiDung }}</td>
+                  <td class="ngaythuchien">
+                    {{ item.NgayThucHien | date: "dd/MM/yyyy HH:mm:ss" }}
+                  </td>
+                  <td class="nguoithuchien">{{ item.UserName }}</td>
+                </tr>
+                <tr *ngIf="lstSystemHistorys?.length == 0">
+                  <td colspan="100%">Không có bản nghi được tìm thấy!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer no-padding">
+            <div *ngIf="lstSystemHistorys?.length > 0" class="col-md-12 footer-phantrang">
+              <div class="row">
+                <div class="col-md-5">
+                  <div class="dataTables_info">
+                    <span>Tổng bản ghi: {{ totalRow }}</span>
+                  </div>
+                </div>
+                <div class="col-md-7 text-right">
+                  <div class="page">
+                    <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+                      [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+                      previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /.box -->
+        </div>
+        <!-- Simple syntax -->
+        <div [ngBusy]="busy"></div>
+      </tab>
+    </tabset>
+  </div>
+</div>
+
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow()"
+  [config]="{backdrop: 'static'}">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Danh sách tập tin</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="box-body">
+          <table class="
+            table table-bordered table-striped table-hover table_vat_lieu
+          ">
+            <thead>
+              <tr>
+                <th class="table-checkbox">STT</th>
+                <th class="tenchucnang">Tập tin</th>
+                <!-- <th class="nguoithuchien"></th> -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of listfiles; let i = index">
+                <td class="table-checkbox">{{ i + 1 }}</td>
+                <td class="tenchucnang"><a (click)="taitaptin(item)">{{ item }}</a></td>
+                <!-- <td class="nguoithuchien"></td> -->
+              </tr>
+              <tr *ngIf="listfiles?.length == 0">
+                <td colspan="100%">Không có bản ghi được tìm thấy!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- /.box-body -->
+        <div class="box-footer text-right">
+          <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+            <i class="fa fa-close"></i> Hủy</button>
+        </div>
+        <!-- /.box-footer -->
+      </div>
+    </div>
+  </div>
+</div>

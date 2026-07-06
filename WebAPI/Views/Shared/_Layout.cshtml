@@ -1,0 +1,101 @@
+﻿@using System.Text.RegularExpressions
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    @{
+        var metaImage = ViewBag.MetaImage;
+        string myContent = "";
+        if (ViewBag.MetaDescription != null)
+        {
+            myContent = Regex.Replace(ViewBag.MetaDescription, @"<(.|\n)*?>", string.Empty);
+        }
+    }
+    <title>@ViewBag.Title</title>
+    <meta name="keywords" content="@ViewBag.MetaKeywords" />
+    @*<meta name="description" content="@Html.Raw(@myContent)" />*@
+    <meta itemprop="image" content="@metaImage" />
+    <meta property="og:title" content="@ViewBag.Title" />
+    @*<meta property="og:description" content="@myContent" />*@
+    <meta property="og:image" content="@metaImage" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/all.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="@ViewBag.Favicon" />
+    <link href="~/Content/bootstrap.css" />
+    @RenderSection("HeaderCss", false)
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-127074056-1"></script>
+
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-typeahead/2.11.0/jquery.typeahead.css" integrity="sha512-AQG3JVpy/h0TsLsFs/HDLjnkq1ih9uUliGGXdQ7LQcGQt7GD+1b7HWOQ2oeCH7tKdtrfRg75CGApafi+//9Dbw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-typeahead/2.11.0/jquery.typeahead.min.css" integrity="sha512-7zxVEuWHAdIkT2LGR5zvHH7YagzJwzAurFyRb1lTaLLhzoPfcx3qubMGz+KffqPCj2nmfIEW+rNFi++c9jIkxw==" crossorigin="anonymous" referrerpolicy="no-referrer" />*@
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', '@ViewBag.AnalyticCode');
+    </script>
+</head>
+<body onload="time()">
+    <div id="fix-left">
+        @{ Html.RenderAction("BannerLeftRight", "Home");}
+    </div>
+
+    <div class="container">
+        <div class="header">
+            @{ Html.RenderAction("Header", "Home");}
+        </div>
+        <div class="content">
+            @RenderBody()
+        </div>
+        <div class="footer text-left">
+            @{ Html.RenderAction("Footer", "Home");}
+        </div>
+    </div>
+    @*<link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">*@
+    @Scripts.Render("~/bundles/bootstrap")
+    @*<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>*@
+
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-typeahead/2.11.0/jquery.typeahead.min.js" integrity="sha512-Rc24PGD2NTEGNYG/EMB+jcFpAltU9svgPcG/73l1/5M6is6gu3Vo1uVqyaNWf/sXfKyI0l240iwX9wpm6HE/Tg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-typeahead/2.11.0/jquery.typeahead.js" integrity="sha512-hIaMZEgNK4DTnrqBvp0sV7bUhmT8hfbhT+6RQ3YX5e3x25xaH5W1kLi4KLAy16gKiebweip2Ng1udOYHSkBMBw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>*@
+    <script src="~/Scripts/typeahead.bundle.js"></script>
+    <script src="~/Scripts/timedongho.js"></script>
+    <script src="~/Scripts/jquery.lockfixed.js"></script>
+    <script>
+        var pxShow = 400;
+        var fadeInTime = 400;
+        var fadeOutTime = 400;
+        var scrollSpeed = 400;
+        $(window).scroll(function () {
+            if ($(window).scrollTop() >= pxShow) {
+                $("#backtotop").fadeIn(fadeInTime);
+            } else {
+                $("#backtotop").fadeOut(fadeOutTime);
+            }
+        });
+        $('#backtotop a').click(function () {
+            $('html, body').animate({ scrollTop: 0 }, scrollSpeed);
+            return false;
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#openNav').on('click', function () {
+                $('#myNav').css("width", "100%");
+            });
+
+            $('#closeNav').on('click', function () {
+                $('#myNav').css("width", "0%");
+            });
+        });
+
+    </script>
+    @RenderSection("footerJS", required: false)
+    <div id="backtotop"><a href="#"><i class="glyphicon glyphicon-chevron-up"></i></a></div>
+</body>
+</html>
+<div id="loadding" style="display: none">
+    <div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+</div>

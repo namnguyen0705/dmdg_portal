@@ -1,0 +1,240 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-4">
+        <h3 class="box-title">Thư viện</h3>
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="loadLibrary()" [(ngModel)]="filter"
+            placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadLibrary()">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <button *ngIf="LIBRARY_ADD" class="btn btn-success btn-sm" (click)="showAddLibrary()">
+          <i class="fa fa-plus"></i> Thêm
+        </button>
+        <button *ngIf="LIBRARY_EDIT" class="btn btn-primary btn-sm" (click)="showEditLibrary(false)" [disabled]="!Library.Id">
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <button *ngIf="LIBRARY_DELETE" class="btn btn-danger btn-sm" (click)="deleteLibrary()"[disabled]="!Library.Id">
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+        <button class="btn btn-info btn-sm" (click)="showEditLibrary(true)" [disabled]="!Library.Id">
+          <i class="fa fa-eye"></i> Xem
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <table *ngIf="listLibrarys?.length > 0" class="table table-bordered table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="table-checkbox"></th>
+          <th class="column-image">Hình ản</th>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th class="column-trang-thai">Hiện TC</th>
+          <th class="column-trang-thai">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of listLibrarys" (click)="ClickRow(item)">
+          <td class="table-checkbox">
+            <label class="container-radio">
+              <input type="radio" name="radio" [checked]="item.Checked" />
+              <span class="checkmark"></span>
+            </label>
+          </td>
+          <td class="column-image">
+            <div class="thumbnail">
+              <img [src]="baseFolder + item.ThumbnailImage" />
+            </div>
+          </td>
+          <td>{{ item.Name }}</td>
+          <td>{{ item.Type | List: listTypes }}</td>
+          <td>
+            <div [innerHTML]="item.Description"></div>
+          </td>
+          <td class="column-trang-thai">
+            <span *ngIf="item.HomeFlag" class="label label-success cls-status-label">Kích hoạt</span>
+            <span *ngIf="!item.HomeFlag" class="label label-danger cls-status-label">Khoá</span>
+          </td>
+          <td class="column-trang-thai">
+            <span *ngIf="item.Status" class="label label-success cls-status-label">Kích hoạt</span>
+            <span *ngIf="!item.Status" class="label label-danger cls-status-label">Khoá</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="listLibrarys?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Thư viện</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entityLibrary">
+          <div class="box-body">
+            <tabset>
+              <tab heading="Thông tin">
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tên
+                    <span class="error">*</span>
+                  </label>
+                  <div class="col-sm-10">
+                    <input type="text" #tenslide="ngModel" [(ngModel)]="entityLibrary.Name" required maxlength="255"
+                      name="name" class="form-control" placeholder="Nhập tên danh mục" focus [readonly]="flagView" (input)="ChangeAlias()" />
+                    <small [hidden]="
+                        tenslide.valid ||
+                        (tenslide.pristine && !addEditForm.submitted)
+                      " class="text-danger">
+                      Tên danh mục không được để trống và không vượt quá 255 kí
+                      tự
+                    </small>
+                  </div>
+                </div>
+                <div class="form-group hidden">
+                    <label class="col-sm-2 control-label">Đường dẫn
+                      <span class="error">*</span>
+                    </label>
+                    <div class="col-sm-10">
+                      <input type="text" [(ngModel)]="entityLibrary.Alias" required maxlength="255" name="Alias"
+                        class="form-control" placeholder="Đường dẫn" [readonly]="flagView" />
+                    </div>
+                  </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Kiểu </label>
+                  <div class="col-sm-10">
+                    <ng-select2 class="select-chon" name="hangsanxuat" [data]="listTypes" [width]="'100%'"
+                      [(ngModel)]="entityLibrary.Type" [placeholder]="'Vui lòng chọn khách hàng...'"
+                      [disabled]="flagView">
+                    </ng-select2>
+                  </div>
+                </div>
+                <div class="form-group" *ngIf="entityLibrary.Type == 1">
+                  <label class="col-sm-2 control-label">Url <span class="error">*</span>
+                  </label>
+                  <div class="col-sm-10">
+                    <input type="text" [(ngModel)]="entityLibrary.Url" maxlength="255" name="Url" class="form-control"
+                      placeholder="Đường dẫn" [readonly]="flagView" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Mô tả</label>
+                  <div class="col-sm-10">
+                    <!-- <textarea class="form-control textrea-size" [(ngModel)]="entityLibrary.Description"
+                      name="Description" rows="3" placeholder="Nhập ghi chú" [readonly]="flagView"></textarea> -->
+                      <ckeditor name="Description" [(ngModel)]="entityLibrary.Description" [config]="ckConfig" [readonly]="flagView"
+                      debounce="500">
+                    </ckeditor>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Image
+                    <span class="error">*</span>
+                  </label>
+                  <div class="col-md-2 col-sm-2 col-xs-12">
+                    <div class="thumbnail" (click)="openImageExplorerNew($event, 1,entityLibrary.ThumbnailImage)">
+                      <img [src]="baseFolder + entityLibrary.ThumbnailImage" />
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Trạng thái </label>
+                  <div class="col-sm-5">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" [(ngModel)]="entityLibrary.Status" name="Status" [disabled]="flagView" />
+                      <span class="helping-el"></span>
+                      Kích hoạt
+                    </label>
+                  </div>
+                  <div class="col-sm-5">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" [(ngModel)]="entityLibrary.HomeFlag" name="HomeFlag"
+                        [disabled]="flagView" />
+                      <span class="helping-el"></span>
+                      Hiện trang chủ
+                    </label>
+                  </div>
+                </div>
+              </tab>
+              <tab heading="Chi tiết" *ngIf="entityLibrary.Type == 0">
+                  <div class="box-body table-responsive no-padding table-image">
+                      <table class="table table-hover">
+                        <tbody>
+                          <tr>
+                            <th>Hình ảnh</th>
+                            <th>Mô tả</th>
+                            <th>Thứ tự</th>
+                            <th></th>
+                          </tr>
+                          <tr *ngFor="let item of listImages; let i = index">
+                            <td class="column-image">
+                              <div class="thumbnail" (click)="openImageExplorerNew(item, 3,item.ThumbnailImage)">
+                                <img [src]="baseFolder + item.ThumbnailImage">
+                              </div>
+                            </td>
+                            <td>
+                                <textarea class="form-control textrea-size" [(ngModel)]="item.Caption"
+                                name="Caption{{item.IdTemp}}" rows="2" placeholder="Nhập mô tả" [readonly]="flagView" focus></textarea>
+                              <!-- <input type="text" [(ngModel)]="item.Caption" name="Caption{{item.IdTemp}}" name="Alias"
+                                class="form-control" placeholder="Caption" [readonly]="flagView" focus /> -->
+                            </td>
+                            <td class="column-sort">
+                              <input type="number" [(ngModel)]="item.DisplayOrder" class="form-control" [min]="0"
+                                name="DisplayOrder{{item.IdTemp}}" [readonly]="flagView">
+                            </td>
+                            <td class="column-function">
+                              <i *ngIf="item.Path" class="fa fa-trash" (click)="DeleteImage(i)"></i>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+              </tab>
+            </tabset>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button *ngIf="!flagView" type="submit" class="btn btn-primary btn-sm" [disabled]="
+                !addEditForm.form.valid || flagSave || !entityLibrary.Url
+              ">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<modalimage (SaveCompolete)="SaveCompolete($event)"></modalimage>
+
+<div [ngBusy]="busy"></div>

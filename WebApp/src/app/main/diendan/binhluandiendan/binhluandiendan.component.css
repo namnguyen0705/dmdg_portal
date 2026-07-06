@@ -1,0 +1,139 @@
+.column-trang-thai {
+  width: 75px;
+  text-align: center;
+}
+
+th.datetime, td.datetime {
+  width: 140px;
+  text-align: center;
+}
+
+.nguoitao {
+  width: 160px;
+}
+
+.column-phe-duyet {
+  width: 160px;
+  text-align: center;
+}
+
+.red {
+  color: red;
+}
+
+.yellow {
+  color: #0c45ff;
+}
+
+.green {
+  color: green;
+}
+
+select.pd {
+  padding: 4px;
+  border: 1px solid #b9b6b6;
+  border-radius: 4px;
+}
+
+select.nopd {
+  padding: 4px;
+  border: 1px solid #b9b6b6;
+  border-radius: 4px;
+  color: #ffc1c1;
+  border-color: #ffc1c1;
+}
+
+select.wpd {
+  padding: 4px;
+  border: 1px solid #b9b6b6;
+  border-radius: 4px;
+  color: #04b831;
+  border-color: #04b831;
+}
+
+select.opd {
+  padding: 4px;
+  border: 1px solid #b9b6b6;
+  border-radius: 4px;
+  color: #0112ad;
+  border-color: #0112ad;
+}
+
+td .fa-thumb-tack {
+  color: #ce8707;
+}
+
+td .fa-flag {
+  color: #088c29;
+}
+
+.btn-ghim {
+  background: #ce8707;
+  border-color: #ce8707;
+}
+
+.btn-home {
+  background: #088c29;
+  border-color: #088c29;
+}
+
+.itemBL {
+  background: #f3f3f347;
+  padding: 4px;
+  border: 1px solid #dddc;
+  border-radius: 4px;
+  box-shadow: 2px 2px 3px 0px rgb(158 158 158 / 39%);
+  -webkit-box-shadow: 2px 2px 3px 0px rgb(158 158 158 / 39%);
+  -moz-box-shadow: 2px 2px 3px 0px rgba(158, 158, 158, 0.39);
+  margin-bottom: 8px;
+}
+
+.blName {
+  float: left;
+  font-weight: bold;
+}
+
+.blDate {
+  float: right;
+  font-style: italic;
+}
+
+.outterName {
+  width: 100%;
+  height: 30px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 8px;
+  line-height: 30px;
+  background: #dedede;
+  padding: 0 8px;
+}
+
+.outterNoiDung {
+  padding: 0 8px;
+}
+
+.outterFile {
+  padding: 0 8px;
+}
+
+.blDel {
+  float: right;
+  padding: 2px 6px;
+  margin-top: 2px;
+  margin-left: 8px;
+}
+
+.vi-pham {
+  color: red;
+}
+
+.khong-vi-pham {
+  color: green;
+}
+
+.vipham-content {
+  height: calc(100% - 75px);
+  padding: 10px;
+  margin-bottom: 0;
+  overflow: scroll;
+}

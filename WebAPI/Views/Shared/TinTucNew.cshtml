@@ -1,0 +1,20 @@
+﻿@model IEnumerable<WebAPI.Models.PortalPostViewModel>
+<div class="box-tintuc-header">
+    <h4>Tin tức mới</h4>
+</div>
+<div class="box-tin-tuc-moi">
+    @foreach (var item in Model)
+    {
+        @*<div class="box-dinh-muc"><h5><a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">@item.Name</a></h5></div>*@
+        <div class="media">
+            <div class="media-left">
+                <a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">
+                    <img class="media-object" src="@item.Image" alt="@item.Name">
+                </a>
+            </div>
+            <div class="media-body">
+                <p class="media-heading"><a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">@item.Name</a></p>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,180 @@
+﻿@using Data.Models.DienDan
+@model WebAPI.Models.DienDan.DienDanBaiVietViewModel
+@{
+    ViewBag.Title = "Sửa bài viết";
+    Layout = "~/Views/Shared/_LayoutDienDan.cshtml";
+    var nhomchuDes = ViewBag.NhomChuDe as List<DienDanNhomChuDe>;
+    var chuDes = ViewBag.ChuDes as List<DienDanChuDe>;
+    var IdChuDe = ViewBag.IdChuDe;
+    var IdNhomChuDe = ViewBag.IdNhomChuDe;
+}
+<style>
+    .ul-file {
+        padding: 0;
+        margin: 0;
+    }
+
+        .ul-file li {
+            list-style: none;
+        }
+
+            .ul-file li a i {
+                font-size: 14px;
+                padding: 0;
+            }
+</style>
+<div class="diendan">
+    @using (Html.BeginForm("SuaBaiViet", "DienDan", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div class="form-group">
+            <label>Nhóm chủ đề</label>
+            <select class="form-control select2" name="nhomchudes" id="nhomchudes">
+                @if (nhomchuDes.Count() > 0)
+                {
+                    foreach (var item in nhomchuDes)
+                    {
+                        <option value="@item.Id" @(IdNhomChuDe == item.Id ? "selected" : "")>@item.Ten</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Chủ đề</label>
+            <select class="form-control select2" name="chudes" id="chudes">
+                @if (chuDes.Count() > 0)
+                {
+                    foreach (var item in chuDes)
+                    {
+                        <option value="@item.Id" @(IdChuDe == item.Id ? "selected" : "")>@item.Ten</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="form-group">
+            @Html.HiddenFor(m => m.Id)
+            <label>Tiêu đề bài viết <span class="error">*</span></label>
+            @Html.TextBoxFor(model => model.Ten, new { @class = "form-control", @placeholder = "Nhập tiêu đề bài viết", @required = "true" })
+        </div>
+        <div class="form-group">
+            <label>Nội dung</label>
+            @Html.TextAreaFor(model => model.NoiDung, new { @class = "form-control", @rows = "5", @placeholder = "Nội dung" })
+        </div>
+        if (User.IsInRole("Admin"))
+        {
+            <div class="form-group bv-gim">
+                <div class="col-sm-6">
+                    <label class="checkbox">
+                        Ghim chủ đề
+                        @Html.CheckBoxFor(m => m.Ghim)
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="col-sm-6">
+                    <label class="checkbox">
+                        Ghi trang chủ
+                        @Html.CheckBoxFor(m => m.FlagHome)
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+            </div>
+        }
+        <div class="row">
+            <div class="col-md-6">
+                <label class="custom-file-upload">
+                    @Html.TextBoxFor(m => m.TapTins, new { @type = "file", id = "file-upload", multiple = true, placeholder = "Gắn kèm file" })
+                    <i class="glyphicon glyphicon-paperclip"></i> Gắn kèm file
+                </label>
+                <label id="fileName"></label>
+                @if (TempData["successmessage"] != "OK")
+                {
+                    <label class="text-danger">@TempData["successmessage"]</label>
+                }
+                @if (Model.TapTinDinhKems.Count > 0)
+                {
+                    <ul class="ul-file">
+                        <li>Danh sách tập tin:</li>
+                        @{
+                            foreach (var tt in Model.TapTinDinhKems)
+                            {
+                                <li><label>@tt.TenTapTin</label><a class="delete-xoa-file" data-id="@tt.Id" data-idbv="@Model.Id"><i class="fa fa-trash"></i></a></li>
+                            }
+                        }
+                    </ul>
+                }
+            </div>
+            <div class="col-md-6 text-right">
+                <button type="submit" class="btn btn-primary">Lưu bài viết</button>
+            </div>
+        </div>
+        <div class="clearfix"> </div>
+    }
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="ModalDeleteFile">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Xác nhận</h4>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn xóa tập tin?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="delete-confirm-file" class="btn btn-primary" data-id="0" bv-id="0">Đồng ý</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Hủy</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+@section footerJS {
+    <script src="https://cdn.ckeditor.com/4.13.0/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('NoiDung');
+
+        $("#delete-confirm-file").on("click",
+            function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: '/DienDan/DeleteFile?id=' + $(this).attr("data-id") + '&idbv=' + $(this).attr("bv-id"),
+                    type: 'DELETE',
+                    success: function (result) {
+                        if (result.Status == true) {
+                            document.location.href = result.Url;
+                        }
+                    }
+                });
+            });
+
+        $(".delete-xoa-file").on("click",
+            function (e) {
+                e.preventDefault();
+                var id = $(this).data("id");
+                var idbv = $(this).data("idbv");
+                $("#delete-confirm-file").attr("data-id", id);
+                $("#delete-confirm-file").attr("bv-id", idbv);
+                $('#ModalDeleteFile').modal('show');
+            });
+
+        $('#file-upload').change(function () {
+            var file = $('#file-upload')[0].files[0].name;
+            $("#fileName").text(file);
+        });
+
+        $('#nhomchudes').change(function () {
+            $("#chudes").empty();
+            var id = parseInt($(this).children("option:selected").val());
+            $.ajax({
+                url: "/diendan/ChangeNhomChuDe",
+                type: "Post",
+                data: { idNhomChuDe: id },
+                success: function (result) {
+                    $(result).each(function () {
+                        $("#chudes").append($("<option></option>").val(this.Id).html(this.Ten));
+                    });
+                },
+                error: function (data) { }
+            });
+        });
+    </script>
+}

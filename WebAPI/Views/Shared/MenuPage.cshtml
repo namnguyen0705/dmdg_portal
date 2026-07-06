@@ -1,0 +1,26 @@
+﻿@model IEnumerable<WebAPI.Models.PortalMenuViewModel>
+@using WebAPI.Infrastructure.Extensions
+<div class="menu-left">
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>
+
+                @if (item.Childrens.Count > 0)
+                {
+                    <a href="@item.Url">@item.Name</a>
+                    <ul class="submenu">
+                        @foreach (var child in item.Childrens)
+                        {
+                            <li><a class="@(item.Url == Request.Url.AbsolutePath?"active":"")" href="@child.Url">@child.Name</a></li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <a class="@(item.Url == Request.Url.AbsolutePath?"active":"")" href="@item.Url">@item.Name</a>
+                }
+            </li>
+        }
+    </ul>
+</div>

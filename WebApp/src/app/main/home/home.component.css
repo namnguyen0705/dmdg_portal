@@ -1,0 +1,46 @@
+.out-content-dash {
+  padding-top: 12px;
+}
+
+.out-content-dash .panel-heading {
+  background: #3c8dbc;
+  color: #fff;
+  font-weight: bold;
+}
+
+.dashList {
+  margin: 0;
+  padding: 0;
+}
+
+.dashSubList {
+  margin: 0;
+  padding: 0;
+  margin-left: 20px;
+}
+
+.dashList>li, .dashSubList>li {
+  list-style: none;
+  padding: 4px;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+}
+
+.dashList>li:last-child, .dashSubList>li:last-child {
+  border: none;
+}
+
+.dashCount {
+  color: red;
+  float: right;
+}
+
+.panel-body ul li>a:hover {
+  cursor: pointer;
+}
+
+.scroll-dash {
+  overflow: scroll;
+  overflow-y: auto;
+  height: calc(100vh - 113px);
+}

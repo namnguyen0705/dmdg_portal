@@ -1,0 +1,118 @@
+.tap-tin i {
+  font-size: 20px;
+}
+
+.tap-tin {
+  width: 100px;
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 248px);
+  scrollbar-width: thin;
+}
+
+.box-chieu-cao>.box-body {
+  height: calc(100vh - 190px);
+}
+.col120,.datetime{
+  width: 120px;
+}
+.box-chieu-cao .table tbody{
+  position: initial;
+}
+.xoateptin {
+  width: 4%;
+  float: right;
+  text-align: right;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.nameteptin {
+  width: 95%;
+  float: left;
+  text-align: left;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.multi-delete {
+  float: right;
+  color: red;
+  cursor: pointer;
+}
+
+.box-chieu-cao-table-fix .table thead tr {
+  width: 100%;
+}
+
+.box-chieu-cao-table-fix .table tbody{
+  position: initial;
+}
+
+.box-chieu-cao-table-fix > .box-body-table-fix {
+  height: calc(100vh - 180px);
+}
+
+.table-freezing{
+  width:1900px; max-width: initial; border-collapse: separate;
+      border-spacing: 0;
+}
+.table-freezing th{
+  top:0;
+  position: -webkit-sticky;
+  position: sticky;
+  background: #FFF;
+  z-index: 801;
+}
+th.stick-col{
+  z-index: 802 !important;
+}
+td.stick-col{
+  z-index: 800;
+}
+.stick-col{
+  position: sticky;
+  background: #FFF;
+}
+.stick-col1{
+  left: 0px;
+}
+.stick-col2{
+  left: 40px;
+}
+.stick-col3{
+  left: 80px;
+}
+.stick-col4{
+  left: 200px;
+}
+.stick-col5{
+  left: 320px;
+}
+.col30{
+  width: 30px;
+}
+.col40{
+  width: 40px;
+}
+.col80{
+  width: 80px;
+}
+.col100{
+  width: 100px;
+}
+.col120{
+  width: 120px;
+}
+.col250{
+  width: 250px;
+}
+.col320{
+  width: 320px;
+}
+.mota{
+  width: auto;
+}

@@ -1,0 +1,8 @@
+#modal-table {
+  table-layout: fixed;
+  word-break: break-word;
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 190px);
+}

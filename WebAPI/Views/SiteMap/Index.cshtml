@@ -1,0 +1,39 @@
+﻿@using WebAPI.Models
+@model List<WebAPI.Models.PortalMenuViewModel>
+@{
+    ViewBag.Title = "Sơ đồ website";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+@section HeaderCss
+{
+    <link href="~/Content/treeview.css" rel="stylesheet" />
+}
+<div class="box-tintuc-header">
+    <h4>Sơ đồ website</h4>
+</div>
+<div>
+    <ul class="tree">
+        @foreach (var item in Model.Where(x => x.ParentId == null))
+        {
+            <li>
+                <a href="@item.Url">@item.Name</a>
+                @ShowTree(item.Childrens)
+            </li>
+        }
+    </ul>
+</div>
+@helper ShowTree(List<PortalMenuViewModel> menus)
+{
+    <ul>
+        @foreach (var menu in menus)
+        {
+            <li>
+                <a href="@menu.Url">@menu.Name</a>
+                @if (menu.Childrens.Any())
+                {
+                    @ShowTree(menu.Childrens)
+                }
+            </li>
+        }
+    </ul>
+}

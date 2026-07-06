@@ -1,0 +1,143 @@
+﻿@model WebAPI.Models.Svdt_SuatVonDauTuViewModel
+@{
+    ViewBag.Title = "Tra cứu suất vốn đầu tư";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu suất vốn đầu tư</h4>
+    </div>
+    <div class="box-body">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="form-group">
+                <div class="col-sm-5">
+                    <label>Loại suất vốn đầu tư</label>
+                    <select class="form-control select2" id="idLoaiSuatVonDauTu" onchange="changeLoaiSuatVonDauTu()">
+                        <option value="1">Loại Suất vốn đầu tư xây dựng công trình</option>
+                        <option value="2">Loại Giá xây dựng tổng hợp kết cấu công trình</option>
+                    </select>
+                </div>
+                <div class="col-sm-7">
+                    <label>Tên công trình</label>
+                    <input type="text" class="form-control" id="txtTemSuatVonDauTu" placeholder="Nhập tên loại công trình" autofocus>
+                </div>
+            </div>
+            <!--<div class="form-group">
+                <div class="col-sm-5">
+                    <label>Phạm vi</label>
+                    <select class="form-control select2" id="ddlPhamVi">-->
+            @*onchange="changePhamVi()"*@
+
+            <!--</select>
+                </div>
+            </div>-->
+            <input id="idSuatVonDauTu" value="@Model.IDSuatVonDauTu" hidden />
+            <div class="box box-timkiem">
+                <div class="box-header">
+                    @Model.Ten
+                </div>
+                <div class="box-body">
+                    <p>
+                        <b>Hướng dẫn:</b>
+                        - Mặc định sẽ trả ra tất cả.
+                        - Lựa chọn loại suất vốn đầu tư và kết hợp nhập tên công trình, kết quả tra cứu sẽ theo điều kiện tra cứu.
+                    </p>
+                </div>
+            </div>
+            <div class="form-group text-right">
+                <div class="col-sm-12">
+                    <button type="reset" class="btn btn-default">Làm mới</button>
+                    <button id="btntimkiemdongia" type="submit" class="btn btn-info">Tra cứu</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body" style="overflow-x: auto" id="box">
+        <table class="table table-bordered table-striped table-hover">
+            <thead id="tbheadersuatvon">
+                <tr>
+                    <th class="col-mahieu-svdt">Mã hiệu</th>
+                    <th>Công trình</th>
+                    <th>Đơn vị</th>
+                    <th>Suất vốn đầu tư</th>
+                    <th>Chi phí xây dựng/Lắp đặt</th>
+                    <th>Chi phí thiết bị</th>
+                </tr>
+            </thead>
+            <tbody id="bodynoidung">
+                <tr>
+                    <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-5 excel">
+            @*<a id="excelcongviec" href="javascript:void(0);">
+                    <img src="~/assets/img/icon-excel.png" width="30" data-toggle="tooltip" data-placement="left" title="Kết xuất danh sách ra file .xslx" />
+                </a>*@
+        </div>
+        <div class="col-sm-7 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang">
+                </select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination">
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+@*<div class="tk-huongdan">
+        <p><span class="text-bold">HƯỚNG DẪN: </span>Hãy nhập từ khóa vào ô “Mã hiệu” hoặc “Tên công việc” liên quan tới công việc muốn tra cứu.</p>
+        <p>Ví dụ: - "AC.21": Tất cả các công việc có mã hiệu là AC.21 trong mã hiệu.</p>
+        <p style="padding-left: 38px;"> - "bê tông": Tất cả các công việc có tên với từ khóa "bê tông"</p>
+    </div>*@
+
+<div id="modalCongViec" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="mySmallModalLabel">Công việc</h4>
+            </div>
+            <div class="modal-body">
+                <ul id="listChuongMuc">
+                    <li></li>
+                </ul>
+                <table class="table table-bordered table-striped table-hover">
+                    <tbody id="bodyhaophi">
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer" style="padding: 0">
+                <div class="col-md-6 text-left btn-next" id="next-previous">
+                </div>
+                <div class="col-md-6" style="display: none">
+                    @*<a id="excelcongviechp" href="javascript:void(0);">
+                            <img src="~/assets/img/icon-excel.png" width="30" style="margin-top: 13px; margin-right: 13px" data-toggle="tooltip" data-placement="left" title="Kết xuất danh sách ra file .xslx" />
+                        </a>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section footerJS
+{
+    <script src="~/Scripts/banhanh/suatvondautucongviec.js"></script>
+}

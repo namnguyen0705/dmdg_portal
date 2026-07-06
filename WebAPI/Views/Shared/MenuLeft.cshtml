@@ -1,0 +1,215 @@
+﻿@model WebAPI.Models.PortalMenuLeftViewModel
+@using WebAPI.Infrastructure.Extensions
+<div class="menu-left">
+    <ul>
+        @*Cấp 1*@
+        @{
+            var sClass = "";
+            if (Request.Browser.IsMobileDevice)
+            {
+                sClass = "collapse";
+            }
+        }
+        @foreach (var item in Model.MenuTraCuu)
+        {
+            if (item.Name == "BAN HÀNH/CÔNG BỐ" || item.Name == "THAM KHẢO" || item.Name == "ĐỀ XUẤT THÔNG TIN")
+            {
+                <li class="@ViewBag.Class">
+                    @if (item.Childrens.Count > 0)
+                    {
+                        if (Request.Browser.IsMobileDevice)
+                        {
+
+                            <a data-toggle="collapse" data-target="#sub1menu-@item.Id" aria-expanded="True"><i class="@item.IconCss"></i> @item.Name <span class="caret"></span></a>
+                        }
+                        else
+                        {
+                            <a href="@item.Url"><i class="@item.IconCss"></i> @item.Name</a>
+                        }
+
+                <ul id="sub1menu-@item.Id" class="submenu @sClass">
+                    @*cấp 2*@
+                    @foreach (var child in item.Childrens)
+                    {
+                        if (child.Name == "Đề xuất thông tin")
+                        {
+                            if (Request.IsAuthenticated)
+                            {
+                                <li>
+                                    <a href="@child.Url"><i class="@child.IconCss"></i> @child.Name </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li>
+                                    <a onclick="return ConfirmationDialog()"><i class="@child.IconCss"></i> @child.Name</a>
+                                </li>
+                            }
+                        }
+                        else if (child.Name == "Thông tin dự án/công trình" || child.Name == "Dự án ĐTXD và hợp đồng xây dựng")
+                        {
+                            if (Request.IsAuthenticated)
+                            {
+                                if (Model.IsThongTinDuAn && child.Name == "Thông tin dự án/công trình")
+                                {
+                                    <li><a class="@Html.IsSelected(actions: child.Action, controllers: child.Controller)" href="@child.Url"><i class="@child.IconCss"></i> @child.Name</a></li>
+                                }
+                                if (Model.IsHopDong && child.Name == "Dự án ĐTXD và hợp đồng xây dựng")
+                                {
+                                    <li><a class="@Html.IsSelected(actions: child.Action, controllers: child.Controller)" href="@child.Url"><i class="@child.IconCss"></i> @child.Name</a></li>
+                                }
+                            }
+                            else
+                            {
+
+                            }
+                        }
+                        else
+                        {
+                            if (@child.Name != "Giá thị trường")
+                            {
+                                if (child.Childrens.Count > 0)
+                                {
+                                    <li class="sub-leve2 dropdown">
+                                        <a data-toggle="collapse" data-target="#submenu-@child.Id" aria-expanded="True"><i class="@child.IconCss"></i> @child.Name <span class="caret"></span></a>
+                                        <ul id="submenu-@child.Id" class="submenu-leve2 collapse @(child.Childrens.Any(x => x.Url == Request.Path) ? "in" : "")">
+                                            @foreach (var con in child.Childrens)
+                                            {
+                                                <li>
+                                                    <a class="@Html.IsSelected(actions: con.Action, controllers: con.Controller)" href="@con.Url">
+                                                        <i class="@con.IconCss"></i> @con.Name
+                                                    </a>
+                                                    @if (con.Childrens.Count > 0)
+                                                    {
+                                                        <ul id="submenu-@con.Id" class="submenu-leve2 collapse @(con.Childrens.Any(x => x.Url == Request.Path) ? "in" : "")">
+                                                            @foreach (var chau in con.Childrens)
+                                                            {
+                                                                <li>
+                                                                    <a class="@Html.IsSelected(actions: chau.Action, controllers: chau.Controller)" href="@chau.Url">
+                                                                        <i class="@chau.IconCss"></i> @chau.Name
+                                                                    </a>
+                                                                </li>
+                                                            }
+
+                                                        </ul>
+                                                    }
+                                                </li>
+                                            }
+                                        </ul>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li><a class="@Html.IsSelected(actions: child.Action, controllers: child.Controller)" href="@child.Url"><i class="@child.IconCss"></i> @child.Name</a></li>
+                                }
+                            }
+
+                        }
+                    }
+                </ul>
+                    }
+                    else
+                    {
+                        <a class="@Html.IsSelected(actions: item.Action, controllers: item.Controller)" href="@item.Url"><i class="@item.IconCss"></i> @item.Name</a>
+                    }
+                </li>
+            }
+            else
+            {
+                if (Model.MenuGiaThiTruong.Count > 0)
+                {
+                    <ul>
+                        <li class="sub">
+                            @{
+                                if (Request.Browser.IsMobileDevice)
+                                {
+                                    <a data-toggle="collapse" data-target="#sub1menu-gtt" aria-expanded="True"><i class=""></i>@item.Name <span class="caret"></span></a>
+                                }
+                                else
+                                {
+                                    <a href="/tham-khao/gia-thi-truong.html"><i class=""></i>@item.Name</a>
+                                }
+                            }
+                            <ul class="submenu @sClass" id="sub1menu-gtt">
+                                @{
+                                    var dm = Request.Params["danhmuc"];
+                                    int? iDMPar = 0;
+                                    var lstChild = Model.MenuGiaThiTruong.SelectMany(x => x.Childrens);
+                                    if (dm != null && dm != "")
+                                    {
+                                        var iDM = Convert.ToInt32((Request.Params["danhmuc"]));
+                                        iDMPar = lstChild.Where(x => x.Id == iDM).FirstOrDefault().ParentId;
+                                    }
+
+                                }
+                                @foreach (var gtt in Model.MenuGiaThiTruong)
+                                {
+                                    <li class="sub-leve2 dropdown">
+
+                                        <a data-toggle="collapse" aria-expanded="True" data-target="#submenu-@gtt.PostCategory.Id">
+                                            <i class="@gtt.PostCategory.IconCss"></i>@gtt.PostCategory.Name <span class="caret">
+                                            </span>
+                                        </a>
+                                        <ul id="submenu-@gtt.PostCategory.Id" class="submenu-leve2 collapse @(gtt.Childrens.Any(x => x.ParentId == iDMPar) ? "in" : "")">
+                                            @foreach (var gttc in gtt.Childrens)
+                                            {
+                                                string sClass1 = "";
+                                                if (dm != null && dm != "")
+                                                {
+                                                    if (gttc.Id == Convert.ToInt32((Request.Params["danhmuc"])))
+                                                    {
+                                                        sClass1 = "active";
+                                                    }
+                                                }
+                                                <li onclick="changeCoQuanBanHanh(@gttc.Id)">
+                                                    <a class="@sClass1" href="/tham-khao/gia-thi-truong.html?danhmuc=@gttc.Id">@gttc.Name </a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </li>
+
+                                }
+                                <li>
+                                    @if (Request.IsAuthenticated)
+                                    {
+                                        if (Model.IsDoanhNghiepBG)
+                                        {
+                                            <a style="padding-left: 15px;" href="/tham-khao/tiep-nhan-gia-thi-truong.html">
+                                                <i class="fas fa-envelope-open-text"></i>Doanh nghiệp gửi báo giá
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a style="padding-left: 15px;" onclick="return ConfirmationDialogDuAn()">
+                                                <i class="fas fa-envelope-open-text"></i>Doanh nghiệp gửi báo giá
+                                            </a>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <a style="padding-left: 15px;" onclick="return ConfirmationDialog()">
+                                            <i class="fas fa-envelope-open-text"></i>Doanh nghiệp gửi báo giá
+                                        </a>
+                                    }
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                }
+            }
+        }
+    </ul>
+
+</div>
+
+<script type="text/javascript">
+    function ConfirmationDialog() {
+        alert('Chức năng yêu cầu đăng nhập!')
+    }
+    function ConfirmationDialogDuAn() {
+        alert('Tài khoản chưa được phân quyền!')
+    }
+    function ConfirmationTochucDialog() {
+        alert('Chức năng yêu cầu đăng nhập tài khoản tổ chức')
+    }
+</script>

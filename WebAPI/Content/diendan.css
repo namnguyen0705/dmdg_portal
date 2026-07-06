@@ -1,0 +1,327 @@
+﻿.chude>div, .baiviet>div, .binhluan>div {
+    float: left;
+}
+
+.diendan .box-primary {
+    margin: 5px 15px;
+}
+.diendan .box .box-body {
+    padding: 0px;
+}
+.diendan .box-primary .box-header {
+    background: #007acc;
+}
+.diendan .chude {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #c3c3c3;
+    margin: 0px;
+}
+.chude .dd-icon {
+    width: 46px;
+    text-align: center;
+    padding: 10px 0 10px 10px;
+}
+.chude .dd-icon i {
+    font-size: 30px;
+}
+.diendan .chude .dd-chude {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px;
+    width: calc(100% - 480px);
+}
+.diendan .chude .dd-sochude {
+    width: 70px;
+    text-align: center;
+    padding: 10px;
+}
+.diendan .chude .dd-sobaiviet {
+    width: 70px;
+    text-align: center;
+    padding: 10px;
+}
+.diendan .chude .dd-binhluan {
+    width: 280px;
+}
+.diendan .tao-chu-de {
+    padding: 5px 10px;
+    color: #fff;
+    background-color: #5cb85c;
+    border-color: #4cae4c;
+    font-weight: bold;
+}
+.ft-tao {
+    padding: 7px;
+}
+.baiviet .dd-avatar {
+    width: 60px;
+    text-align: center;
+}
+    .baiviet .dd-avatar img {
+        vertical-align: middle;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+    }
+.diendan .baiviet {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #c3c3c3;
+    margin: 0px;
+}
+.baiviet > .bv-tieude {
+    width: calc(100% - 300px);
+}
+.baiviet > .bv-tieude > p {
+    margin-bottom: 0px;
+    font-size: 16px;
+}
+.baiviet .bv-sobinhluan, .baiviet .bv-soview{
+    width: 50px;
+    text-align: center;
+}
+.bl-noidung img{
+    width: 100%;
+    height: auto;
+}
+.diendan .bl-taikhoan {
+    width: 150px;
+    padding: 5px;
+    text-align: center;
+    border-right: 1px solid #c3c3c3;
+}
+    .diendan .bl-taikhoan img {
+        vertical-align: middle;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+    }
+.diendan .bl-noidung {
+    width: calc(100% - 150px);
+    padding: 10px;
+    position:relative;
+}
+.diendan .likerep{
+    position:absolute;
+    bottom: 0;
+    right:20px;
+}
+.diendan .binhluan {
+    min-height: 62px;
+    display: flex;
+    border-bottom: 1px solid #c3c3c3;
+    margin: 0px;
+}
+.dd-binhluan .cd-avatar img {
+    vertical-align: middle;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+.chude > .dd-binhluan>div{
+    float: left;
+}
+.dd-binhluan .cd-avatar{
+    width: 40px;
+    text-align: center;
+}
+.cd-baiviet p {
+    width: 100%;
+    white-space: nowrap;
+    margin-bottom: 0px;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.chude .cd-baiviet {
+    width: 230px;
+}
+.diendan .box-primary .header-bai-viet {
+    background: #dedede;
+    
+}
+.diendan .box-primary .header-bai-viet h4 {
+    color: #333333;
+    margin-bottom: 0px;
+    font-size: 16px;
+}
+.header-bai-viet .fa {
+    font-size: 14px;
+    padding: 10px;
+    width: auto;
+    padding: 2px;
+}
+.bv-taikhoan {
+    margin-top:10px;
+}
+.dd-binhluan .bl-avatar img {
+    vertical-align: middle;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+.dd-binhluan .bl-avatar {
+    width: 40px;
+}
+.dd-binhluan .bl-tk {
+    width: 100px;
+    padding-right: 10px;
+}
+.dd-binhluan .bl-tk p{
+    margin-bottom: 0px;
+}
+.baiviet > .dd-binhluan {
+    width: 160px;
+}
+.baiviet > .dd-binhluan > div {
+    float: left;
+}
+.structItem-cell.structItem-cell--meta {
+    width: 120px;
+}
+.structItem-cell {
+    display: table-cell;
+    vertical-align: top;
+    padding: 10px 8px;
+}
+.pairs {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+    .pairs.pairs--justified:before, .pairs.pairs--justified:after {
+        content: " ";
+        display: table;
+    }
+    .pairs.pairs--justified > dt {
+        float: left;
+        max-width: 100%;
+        margin-right: 6px;
+    }
+
+    .pairs > dt {
+        padding: 0;
+        margin: 0;
+        color: #8c8c8c;
+    }
+        .pairs > dt:after {
+            content: ":";
+        }
+    .pairs.pairs--justified > dd {
+        float: right;
+        text-align: right;
+        max-width: 100%;
+    }
+
+    .pairs > dd {
+        padding: 0;
+        margin: 0;
+    }
+.structItem-minor {
+    font-size: 12px;
+    color: #8c8c8c;
+}
+.diendan input[type="file"] {
+    display: none;
+}
+.diendan .custom-file-upload {
+    border: 1px solid #ccc;
+    display: inline-block;
+    padding: 6px 12px;
+    cursor: pointer;
+    color: white;
+    background-color: #1096c7;
+}
+.file-dinh-kem i {
+    font-size: 40px;
+}
+.file-dinh-kem .box-taptin {
+    float: left;
+    height: 100px;
+    width: 90px;
+    text-align: center;
+    padding: 5px;
+}
+.file-dinh-kem .box-taptin .ten-taptin {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.menu-taikhoan {
+    border-radius: 0px;
+}
+.menu-taikhoan .panel-body {
+    padding: 0px;
+}
+    .menu-taikhoan .list-group-item.active, .menu-taikhoan .list-group-item.active:hover, .menu-taikhoan .list-group-item.active:focus {
+        z-index: 2;
+        color: #31708f;
+        background-color: #d9edf7;
+        border-color: #bce8f1;
+    }
+.menu-taikhoan .list-group-item:first-child {
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+    border-top: none;
+}
+    .menu-taikhoan .list-group-item:last-child {
+        border-top-left-radius: 0px;
+        border-top-right-radius: 0px;
+        border-bottom: 0px;
+    }
+    .menu-taikhoan .list-group {
+        margin-bottom: 0px;
+    }
+    .menu-taikhoan .panel-heading {
+        border-top-left-radius: 0px;
+        border-top-right-radius: 0px;
+    }
+.header-dd {
+    margin: 15px;
+}
+.td-stt {
+    width: 40px;
+    text-align: center;
+}
+.td-traloi {
+    width: 80px;
+}
+.td-taikhoan {
+    width: 150px;
+}
+.table-dd {
+    border: 1px solid #ddd;
+    border-top: none;
+}
+    .table-dd > tbody > tr > td {
+        border-top: 1px dotted #ddd;
+    }
+.icon-avatar {
+    font-size: 60px;
+    padding-top: 10px;
+    color: gray;
+}
+.likerep i {
+    padding-left: 5px;
+}
+.bv-gim {
+    height: 30px;
+}
+.like, .fa-reply {
+    cursor: pointer;
+    color: #137bbf;
+}
+.liked {
+    cursor: pointer;
+}
+.diendan .nav-tabs > li > a {
+    background-color: #5eb6f1;
+    color: white;
+}
+.diendan .nav-tabs > li.active > a:hover, .diendan .nav-tabs > li.active > a, .diendan .nav-tabs > li > a:hover {
+    background-color: #007acc;
+    color: white;
+}

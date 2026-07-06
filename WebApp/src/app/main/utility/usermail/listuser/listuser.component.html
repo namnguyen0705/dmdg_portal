@@ -1,0 +1,136 @@
+<div class="box box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-3">
+        <ng-select2
+          class="select-chon"
+          name="idDonVi"
+          [data]="lstDonVi"
+          [width]="'100%'"
+          [(ngModel)]="idDonVi"
+          [placeholder]="'Vui lòng chọn đơn vị...'"
+          (valueChanged)="changeDonVi($event)"
+        >
+        </ng-select2>
+      </div>
+      <div class="col-md-3">
+        <ng-select2
+          class="select-chon"
+          name="idTinh"
+          [data]="lstTinh"
+          [width]="'100%'"
+          [(ngModel)]="idTinh"
+          [placeholder]="'Chọn tỉnh'"
+          (valueChanged)="changeTinh($event)"
+        >
+        </ng-select2>
+      </div>
+      <div class="col-md-6">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            name="filter"
+            (keyup.enter)="loadData(1)"
+            [(ngModel)]="filter"
+            placeholder="Từ khóa"
+          />
+          <span class="input-group-btn">
+            <button
+              class="btn btn-info btn-flat btn-sm"
+              type="button"
+              (click)="loadData(1)"
+            >
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <div class="box-body table-responsive no-padding">
+      <table
+        id="example2"
+        class="table table-bordered table-striped table-hover"
+      >
+        <thead>
+          <tr>
+            <th class="table-checkbox">
+              <label class="custom-checkbox">
+                <input
+                  type="checkbox"
+                  name="all"
+                  [checked]="isAllChecked()"
+                  (change)="checkAll($event)"
+                />
+                <span class="helping-el"></span>
+                <!-- <span class="label-text">Customize</span> -->
+              </label>
+            </th>
+            <th>Tài khoản</th>
+            <th>Tên</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of listUser" (click)="ClickRow(user)">
+            <td class="table-checkbox">
+              <label class="custom-checkbox">
+                <input
+                  type="checkbox"
+                  value="{{ user.id }}"
+                  [ngModel]="user.Checked"
+                  disabled
+                />
+                <span class="helping-el"></span>
+              </label>
+            </td>
+            <td>{{ user.UserName }}</td>
+            <td>{{ user.FullName }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="listUser?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <!-- /.box-body -->
+  <div class="box-footer no-padding">
+    <div *ngIf="listUser?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Đã chọn: {{ userSelectCount }}</span>
+          </div>
+        </div>
+        <!-- <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination
+              [boundaryLinks]="true"
+              [itemsPerPage]="pageSize"
+              (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow"
+              [maxSize]="maxSize"
+              [(ngModel)]="pageIndex"
+              class="pagination-sm"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            >
+            </pagination>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /.box -->
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>

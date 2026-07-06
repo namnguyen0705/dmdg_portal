@@ -1,0 +1,282 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-4">
+        <label>Trạng thái</label>
+        <ng-select2 (valueChanged)="filterTrangThaiPd($event)" class="select-chon" [data]="pheDuyets"
+          [(ngModel)]="idpheduyet">
+        </ng-select2>
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="loadBaiViet(1)" [(ngModel)]="filter"
+            placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadBaiViet(1)">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <!-- <button *ngIf="_authenService.hasPermission('DDCHUDE', 'create')" class="btn btn-success btn-sm"
+          (click)="showAddChuDe()">
+          <i class="fa fa-plus"></i> Thêm
+        </button> -->
+        <!-- <button *ngIf="_authenService.hasPermission('DDCHUDE', 'update')" class="btn btn-primary btn-sm"
+          (click)="showEditChuDe(false)" [disabled]="!baiViet.Id">
+          <i class="fa fa-edit"></i> Sửa
+        </button> -->
+        <ng-container *ngIf="idpheduyet == 2">
+          <button *ngIf="_authenService.hasPermission('DDCHUDE', 'delete')" class="btn btn-danger btn-sm btn-ghim"
+            (click)="ghimBaiViet()" [disabled]="!baiViet.Id">
+            <i class="fa fa-thumb-tack"></i> Ghim
+          </button>
+          <button *ngIf="_authenService.hasPermission('DDCHUDE', 'delete')" class="btn btn-danger btn-sm btn-home"
+            (click)="homeBaiViet()" [disabled]="!baiViet.Id">
+            <i class="fa fa-flag"></i> BV Đại diện
+          </button>
+        </ng-container>
+        <button type="button" class="btn btn-warning btn-sm" (click)="checkTuNhayCam()"
+          [disabled]="baiViets?.length == 0" title="Kiểm tra từ nhạy cảm">
+          Kiểm tra
+        </button>
+        <button *ngIf="_authenService.hasPermission('DDCHUDE', 'delete')" class="btn btn-danger btn-sm"
+          (click)="delete()" [disabled]="!baiViet.Id">
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+        <button class="btn btn-info btn-sm" (click)="showEditChuDe(true)" [disabled]="!baiViet.Id">
+          <i class="fa fa-eye"></i> Xem
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <table *ngIf="baiViets?.length > 0" class="table table-bordered table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="table-checkbox"></th>
+          <th class="sothutu">#</th>
+          <th>Tên bài viết</th>
+          <th class="nguoitao">Người tạo</th>
+          <th class="datetime">Ngày tạo</th>
+          <th class="column-trang-thai">Bình luận</th>
+          <th class="column-trang-thai">Like</th>
+          <ng-container *ngIf="idpheduyet == 2">
+            <th class="column-trang-thai">Ghim</th>
+            <th class="column-trang-thai">BV Đại diện</th>
+          </ng-container>
+          <th class="column-phe-duyet">Phê duyệt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of baiViets; let i = index" (click)="ClickRow(item)"
+          [ngClass]="item.isViPham == true ? 'vi-pham' : ''">
+          <td class="table-checkbox">
+            <label class="container-radio">
+              <input type="radio" name="radio" [checked]="item.Checked" />
+              <span class="checkmark"></span>
+            </label>
+          </td>
+          <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>{{ item.Ten }}</td>
+          <td class="nguoitao">{{ item.TenTaiKhoanTao }}</td>
+          <td class="datetime">
+            {{ item.CreatedDate | date: "dd/MM/yyyy hh:mm" }}
+          </td>
+          <td class="column-trang-thai">{{ item.SoBinhLuan }}</td>
+          <td class="column-trang-thai">{{ item.SoLike }}</td>
+          <ng-container *ngIf="idpheduyet == 2">
+            <td class="column-trang-thai">
+              <ng-container *ngIf="item.Ghim == true">
+                <i class="fa fa-thumb-tack" aria-hidden="true"></i>
+              </ng-container>
+            </td>
+            <td class="column-trang-thai">
+              <ng-container *ngIf="item.FlagHome == true">
+                <i class="fa fa-flag" aria-hidden="true"></i>
+              </ng-container>
+            </td>
+          </ng-container>
+          <td class="column-phe-duyet">
+            <select [ngClass]="{
+                nopd: item.PheDuyet == 0,
+                wpd: item.PheDuyet == 1,
+                opd: item.PheDuyet == 2
+              }" id="spd{{ item.id }}" name="spd{{ item.id }}" [(ngModel)]="item.PheDuyet"
+              (change)="onChangeDuyet($event, item.Id)">
+              <option *ngFor="let p of pheDuyets" [value]="p.id">
+                {{ p.text }}
+              </option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="baiViets?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <div class="box-footer no-padding">
+    <div *ngIf="baiViets?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Bài viết</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entity">
+          <div class="box-body">
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tiêu đề bài viết
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-10">
+                <input type="text" #tendanhmuc="ngModel" [(ngModel)]="entity.Ten" required maxlength="255" name="name"
+                  class="form-control" placeholder="Nhập tên chủ đề" focus [readonly]="flagView"
+                  (input)="ChangeAlias()" />
+                <small [hidden]="
+                    tendanhmuc.valid ||
+                    (tendanhmuc.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Tên chủ đề không được để trống và không vượt quá 255 kí tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Đường dẫn </label>
+              <div class="col-sm-10">
+                <input type="text" [(ngModel)]="entity.Alias" required maxlength="255" name="Alias" class="form-control"
+                  placeholder="Đường dẫn" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Chủ đề <span class="error">*</span></label>
+              <div class="col-sm-10">
+                <ng-select2 class="select-chon" name="category" [data]="chuDes" [width]="'100%'"
+                  [(ngModel)]="entity.IdChuDe" required [disabled]="flagView">
+                </ng-select2>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Nội dung</label>
+              <div class="col-sm-10">
+                <div [innerHTML]="entity.NoiDung"></div>
+                <!-- <ckeditor #ckeditor name="Content" [(ngModel)]="entity.NoiDung" [config]="ckConfigFull"
+                  [readonly]="flagView" debounce="500">
+                </ckeditor> -->
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">BV Đại diện </label>
+              <div class="col-sm-4">
+                <label class="custom-checkbox">
+                  <input type="checkbox" [(ngModel)]="entity.FlagHome" name="FlagHome" [disabled]="flagView" />
+                  <span class="helping-el"></span>
+                </label>
+              </div>
+              <label class="col-sm-2 control-label">Ghim </label>
+              <div class="col-sm-4">
+                <label class="custom-checkbox">
+                  <input type="checkbox" [(ngModel)]="entity.Ghim" name="Ghim" [disabled]="flagView" />
+                  <span class="helping-el"></span>
+                </label>
+              </div>
+            </div>
+            <!-- <div class="form-group">
+              <label class="col-sm-2 control-label">Trạng thái </label>
+              <div class="col-sm-10">
+                <label class="custom-checkbox">
+                  <input type="checkbox" [(ngModel)]="entity.Status" name="Status" [disabled]="flagView" />
+                  <span class="helping-el"></span>
+                  Kích hoạt
+                </label>
+              </div>
+            </div> -->
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button *ngIf="!flagView" type="submit" class="btn btn-primary btn-sm"
+              [disabled]="!addEditForm.form.valid || flagSave">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div [ngBusy]="busy"></div>
+
+<!-- Modal vi phạm -->
+<div ngDraggable [handle]="myHandle" bsModal #modalShowViPham="bs-modal" class="modal fade modal-mg-top-80"
+  tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content" style="width: 800px; height: 700px">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Nội dung kiểm tra từ nhạy cảm</h4>
+        <button type="button" class="close pull-right" (click)="modalShowViPham.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div *ngIf="lstCheckedTuNhayCam?.length > 0" class="table table-hover vipham-content">
+        <div *ngFor="let item of lstCheckedTuNhayCam; let i = index">
+          <b>
+            {{ (pageIndex - 1) * pageSize + i + 1 }}. {{ item.TenTinTuc }}
+          </b>
+          <ul style="list-style-type: none">
+            <li *ngIf="item.Content.length > 0 ? true : false">
+              - Nội dung có từ: {{ item.Content }}
+            </li>
+          </ul>
+          <hr />
+        </div>
+      </div>
+      <div *ngIf="lstCheckedTuNhayCam?.length == 0" class="col-md-12" style="height: 620px">
+        <div class="alert alert-info">
+          <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm
+          thấy!
+        </div>
+      </div>
+      <div class="box-footer text-right">
+        <button type="button" (click)="modalShowViPham.hide()" class="btn btn-danger btn-sm">
+          <i class="fa fa-close"></i> Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

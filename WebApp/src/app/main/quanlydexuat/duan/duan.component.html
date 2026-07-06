@@ -1,0 +1,923 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <!-- <div class="col-md-8"> -->
+      <div class="col-md-12">
+        <div class="col-md-2">
+          <ng-select2 class="select-chon" name="congbosearch" [data]="filterTinh" [width]="'100%'" [(ngModel)]="idTinh"
+            [placeholder]="'Chọn tỉnh/thành phố'" (valueChanged)="onChangeTinh($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-2">
+          <ng-select2 class="select-chon" name="congbosearch" [data]="filterNhomDuAn" [width]="'100%'"
+            [(ngModel)]="idNhomDuAn" [placeholder]="" (valueChanged)="onChangeNhomDuAn($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-2">
+          <ng-select2 class="select-chon" name="congbosearch" [data]="filterLoaiCongTrinh" [width]="'100%'"
+            [(ngModel)]="idLoaiCongTrinh" [placeholder]="" (valueChanged)="onChangeLoaiCongTrinh($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-2">
+          <ng-select2 class="select-chon" name="congtrinhsearch" [data]="dataTenCongTrinhFilter" [width]="'100%'"
+            [(ngModel)]="idCongTrinhFilter" [placeholder]="" (valueChanged)="onChangeCongTrinh($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-4 text-right">
+          <button class="btn btn-primary btn-sm" (click)="XuatExcel()" title="Xuất excel">
+            <i class="fa fa-file-excel-o" aria-hidden="true"></i>
+          </button>
+          <button *ngIf="_authenService.hasPermission('DUANCONGTRINH', 'create')" class="btn btn-success btn-sm"
+            (click)="showAddDuAnCongTrinh()">
+            <i class="fa fa-plus"></i> Thêm
+          </button>
+          <button *ngIf="_authenService.hasPermission('DUANCONGTRINH', 'update')" class="btn btn-primary btn-sm"
+            (click)="showEditDuAnCongTrinh(false)" [disabled]="!duancongtrinh.IdDuAn">
+            <i class="fa fa-edit"></i> Sửa
+          </button>
+          <button *ngIf="_authenService.hasPermission('DUANCONGTRINH', 'delete')" class="btn btn-danger btn-sm"
+            (click)="delete()" [disabled]="!duancongtrinh.IdDuAn">
+            <i class="fa fa-trash"></i> Xóa
+          </button>
+          <button class="btn btn-info btn-sm" (click)="showEditDuAnCongTrinh(true)" [disabled]="!duancongtrinh.IdDuAn">
+            <i class="fa fa-eye"></i> Xem
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-12" style="padding-top: 5px">
+        <div class="col-md-2">
+          <ng-select2 class="select-chon" name="congbosearch" [data]="filterCapCongTrinh" [width]="'100%'"
+            [(ngModel)]="idCapCongTrinh" [placeholder]="" (valueChanged)="onChangeCapCongTrinh($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-2">
+          <datetime name="TuNgay" [(ngModel)]="TuNgay" [timepicker]="false" [datepicker]="datepickerTuNgay"
+            [disabled]="flagView" class="date-ngay"></datetime>
+        </div>
+        <div class="col-md-2">
+          <datetime name="DenNgay" [(ngModel)]="DenNgay" [timepicker]="false" [datepicker]="datepickerDenNgay"
+            [disabled]="flagView" class="date-ngay"></datetime>
+        </div>
+        <div class="col-md-2">
+          <ng-select2 class="select-chon" name="congbosearch" [data]="lstTrangThaiCongBo" [width]="'100%'"
+            [(ngModel)]="idTrangThaiCongBo" [placeholder]="" (valueChanged)="onChangeTrangThaiCongBo($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-3">
+          <div class="input-group">
+            <input type="text" class="form-control" name="filter" (keyup.enter)="loadData(1)" [(ngModel)]="filter"
+              placeholder="Từ khóa" />
+            <span class="input-group-btn">
+              <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadData(1)">
+                <i class="fa fa-search"></i>
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <table *ngIf="duancongtrinhs?.length > 0" class="table table-bordered table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="table-checkbox"></th>
+          <th class="sothutu">#</th>
+          <th>Tên dự án</th>
+          <th>Tên công trình</th>
+          <th>Địa điểm</th>
+          <th>Chủ đầu tư</th>
+          <th class="w140">Tổng mức đầu tư</th>
+          <th class="w140">Suất đầu tư</th>
+          <th class="teptin">Tệp tin</th>
+          <th class="w120">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of duancongtrinhs; let i = index" [ngClass]="item.expanded ? '' : 'table-row-an'"
+          (click)="ClickRow(item)">
+          <td class="table-checkbox">
+            <label class="container-radio">
+              <input type="radio" name="radio" [checked]="item.Checked" />
+              <span class="checkmark"></span>
+            </label>
+          </td>
+          <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>{{ item.TenDuAn }}</td>
+          <td>{{ item.TenCongTrinh }}</td>
+          <td>{{ item.DiaDiem }}</td>
+          <td>{{ item.ChuDauTu }}</td>
+          <td class="kieu-so w140">{{ item.TMDT | VND }}</td>
+          <td class="kieu-so w140">{{ item.SuatDauTuGiaTri | VND }}</td>
+          <td class="teptin">
+            <div *ngIf="item.DuongDanFile == '' && null ? false : true" [title]="item.ListFile[0]?.TenFile">
+              <i [class]="getIconTepTin(item.ListFile[0]?.DuongDanFile)" style="cursor: pointer"
+                (click)="getFile(item.ListFile[0]?.DuongDanFile)"></i>
+            </div>
+          </td>
+          <td class="w120">
+            <span *ngIf="item.Status">Xuất bản</span>
+            <span *ngIf="!item.Status">Chưa xuất bản</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="duancongtrinhs?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <div class="box-footer no-padding">
+    <div *ngIf="duancongtrinhs?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow()" (onHidden)="handler()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Dự án/Công trình</h4>
+        <button type="button" class="close pull-right" (click)="closeModal()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entity">
+          <div class="box-body">
+            <tabset #staticTabs class="tabDuAn">
+              <tab heading="Thông tin chung" active="tabActive == 1">
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tên dự án<span class="error">*</span></label>
+                  <div class="col-sm-10">
+                    <input type="text" #tenda="ngModel" [(ngModel)]="entity.TenDuAn" required name="tenda"
+                      class="form-control" focus [readonly]="flagView" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tên công trình</label>
+                  <div class="col-sm-10">
+                    <input type="text" #tencongtrinh="ngModel" [(ngModel)]="entity.TenCongTrinh" name="tencongtrinh"
+                      class="form-control" [readonly]="flagView" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Giai đoạn dự án</label>
+                  <div class="col-sm-10">
+                    <ng-select2 class="select-chon" name="parent" [data]="giaiDoanDuAns" [width]="'100%'"
+                      [(ngModel)]="entity.IdGiaiDoanDuAn" [disabled]="flagView">
+                    </ng-select2>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Thời gian </label>
+                  <div class="col-sm-2">
+                    <datetime name="HieuLuc" [(ngModel)]="ThoiDiemXayDung" [timepicker]="false"
+                      [datepicker]="datepickerNgay" [disabled]="flagView" class="date-ngay"></datetime>
+                  </div>
+                  <label class="col-sm-4 control-label">Thời gian đưa vào sử dụng
+                  </label>
+                  <div class="col-sm-2">
+                    <ng-select2 class="select-chon" name="duaVaoSuDungNam" [data]="nams" [width]="'100%'"
+                      [(ngModel)]="entity.DuaVaoSuDungNam" [disabled]="flagView"></ng-select2>
+                  </div>
+                  <div class="col-sm-2">
+                    <ng-select2 class="select-chon" name="duaVaoSuDungThang" [data]="thangs" [width]="'100%'"
+                      [(ngModel)]="entity.DuaVaoSuDungThang" [disabled]="flagView"></ng-select2>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Địa điểm xây dựng</label>
+                  <div class="col-sm-4">
+                    <input type="text" #diaDiem="ngModel" [(ngModel)]="entity.DiaDiem" name="diaDiem"
+                      class="form-control" [readonly]="flagView" />
+                  </div>
+                  <label class="col-sm-2 control-label">Tỉnh/Thành phố</label>
+                  <div class="col-sm-4">
+                    <ng-select2 class="select-chon" name="dataTinhs" [data]="dataTinhs" [width]="'100%'"
+                      [(ngModel)]="entity.IdTinh" [disabled]="flagView"></ng-select2>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Chủ đầu tư</label>
+                  <div class="col-sm-10">
+                    <input type="text" #chuDauTu="ngModel" [(ngModel)]="entity.ChuDauTu" name="chuDauTu"
+                      class="form-control" [readonly]="flagView" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Hình thức đầu tư</label>
+                  <div class="col-sm-4">
+                    <input type="text" [(ngModel)]="entity.HinhThucDauTu" name="hinhThucDauTu" class="form-control"
+                      [readonly]="flagView" />
+                  </div>
+                  <label class="col-sm-2 control-label">Nguồn vốn</label>
+                  <div class="col-sm-4">
+                    <input type="text" [(ngModel)]="entity.NguonVon" name="nguonVon" class="form-control"
+                      [readonly]="flagView" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Nhóm dự án</label>
+                  <div class="col-sm-4">
+                    <ng-select2 class="select-chon" name="nhomCongTrinhs" [data]="nhomCongTrinhs" [width]="'100%'"
+                      [(ngModel)]="entity.IdNhomCongTrinh" [disabled]="flagView"></ng-select2>
+                  </div>
+                  <label class="col-sm-2 control-label">Cấp công trình</label>
+                  <div class="col-sm-4">
+                    <ng-select2 class="select-chon" name="capCongTrinhs" [data]="capCongTrinhs" [width]="'100%'"
+                      [(ngModel)]="entity.IdCapCongTrinh" [disabled]="flagView"></ng-select2>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Loại công trình</label>
+                  <div class="col-sm-4">
+                    <ng-select2 class="select-chon" name="loaiCongTrinhs" [data]="loaiCongTrinhs" [width]="'100%'"
+                      [(ngModel)]="entity.IdLoaiCongTrinh" [disabled]="flagView"
+                      (valueChanged)="loadByIdLoaiCongTrinh($event)"></ng-select2>
+                  </div>
+                  <label class="col-sm-2 control-label">Công trình</label>
+                  <div class="col-sm-4">
+                    <ng-select2 class="select-chon" name="congTrinhs" [data]="dataCongTrinh" [width]="'100%'"
+                      [(ngModel)]="entity.IdCongTrinh" [disabled]="flagView"></ng-select2>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Quy mô, công suất thiết kế</label>
+                  <div class="col-sm-4">
+                    <input type="text" [(ngModel)]="entity.QuyMoCongSuatThietKeDonVi" name="quyMoCongSuatThietKeDonVi"
+                      placeholder="Đơn vị tính" class="form-control" [readonly]="flagView" />
+                  </div>
+                  <div class="col-sm-4">
+                    <input type="text" [(ngModel)]="entity.QuyMoCongSuatThietKeGiaTri" name="quyMoCongSuatThietKeGiaTri"
+                      placeholder="Giá trị" class="form-control kieu-so" [readonly]="flagView"
+                      [textMask]="{ mask: numberMask }" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Quy chuẩn áp dụng</label>
+                  <div class="col-sm-10">
+                    <textarea class="form-control textrea-size" name="quyChuanApDung" rows="3"
+                      [(ngModel)]="entity.QuyChuanApDung"></textarea>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tiêu chuẩn áp dụng</label>
+                  <div class="col-sm-10">
+                    <textarea class="form-control textrea-size" name="tieuChuanApDung" rows="3"
+                      [(ngModel)]="entity.TieuChuanApDung"></textarea>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tổng mức đầu tư/dự toán</label>
+                  <div class="col-sm-4">
+                    <input type="text" [(ngModel)]="entity.TMDT" name="tMDT" placeholder="Giá trị"
+                      class="form-control kieu-so" [readonly]="flagView" [textMask]="{ mask: numberMask }" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Suất đầu tư</label>
+                  <div class="col-sm-4">
+                    <input type="text" [(ngModel)]="entity.SuatDauTuDonVi" name="suatDauTuDonVi"
+                      placeholder="Đơn vị tính" class="form-control" [readonly]="flagView" />
+                  </div>
+                  <div class="col-sm-4">
+                    <input type="text" [(ngModel)]="entity.SuatDauTuGiaTri" name="suatDauTuGiaTri" placeholder="Giá trị"
+                      class="form-control kieu-so" [readonly]="flagView" [textMask]="{ mask: numberMask }" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Ghi chú</label>
+                  <div class="col-sm-10">
+                    <textarea class="form-control textrea-size" name="ghiChu" rows="5"
+                      [(ngModel)]="entity.GhiChu"></textarea>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tệp tin tải lên </label>
+                  <div class="col-sm-4">
+                    <div class="inputWrapper">
+                      <label for="fileda" class="lbFile">
+                        <i class="fa fa-upload" aria-hidden="true"></i>
+                        <p id="lbFileAvarta">Chọn tệp</p>
+                      </label>
+                      <input class="fileInput hidden" type="file" (change)="onUpload($event)" name="fileda"
+                        id="fileda" />
+                    </div>
+                    <div style="max-height: 400px; overflow: auto">
+                      <p class="lstDuongDanAnh" *ngFor="let item of entity?.ListFile" style="display: flex">
+                        <span title="{{ getFileName(item.TenFile) }}" class="fileName">{{ item.TenFile }}</span>
+                        <span>
+                          <i style="cursor: pointer" (click)="deleteFile(item)" class="fa fa-trash"></i>
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <label class="col-sm-2 control-label">Xuất bản </label>
+                  <div class="col-sm-4">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" [(ngModel)]="entity.Status" name="Status" [disabled]="flagView" />
+                      <span class="helping-el"></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group"></div>
+              </tab>
+              <tab heading="CP Bồi thường, HT&ĐC">
+                <table class="table table-striped table-bordered table-cp">
+                  <thead>
+                    <tr>
+                      <th class="w40">STT</th>
+                      <th>Nội dung chi phí</th>
+                      <th class="w136">Giá trị trước thuế</th>
+                      <th class="w136">Thuế GTGT</th>
+                      <th class="w136">Giá trị sau thuế</th>
+                      <th class="w65"></th>
+                    </tr>
+                    <tr class="trTotal">
+                      <th colspan="4">Tổng cộng</th>
+                      <th>{{ cp1Total | VND }}</th>
+                    </tr>
+                    <tr>
+                      <th class="w40">#</th>
+                      <th class="th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp1.NoiDung"
+                          class="form-control" type="text" name="cp1NoiDung" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp1.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp1GiaTriTruocThue" [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp1.ThueGTGT" class="form-control kieu-so" type="text" name="cp1ThueGTGT"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136 th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp1.GiaTriSauThue"
+                          class="form-control kieu-so" type="text" name="cp1GiaTriSauThue"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w65">
+                        <button type="button" class="btn btn-success btn-sm" (click)="themchiphi(cp1, 1)" [disabled]="
+                            cp1.NoiDung != '' && cp1.GiaTriSauThue != ''
+                              ? false
+                              : true
+                          ">
+                          <i class="fa fa-plus"></i>Thêm
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="table-body-cp">
+                    <tr *ngFor="let cp of cpBoiThuongs; let i = index">
+                      <td class="w40">{{ i + 1 }}</td>
+                      <td>
+                        <input [(ngModel)]="cp.NoiDung" class="form-control noidungchiphi" type="text"
+                          name="cp1NoiDung{{ i }}" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp1GiaTriTruocThue{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.ThueGTGT" class="form-control kieu-so" type="text"
+                          name="cp1ThueGTGT{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriSauThue" class="form-control kieu-so" type="text"
+                          name="cp1GiaTriSauThue{{ i }}" [textMask]="{ mask: numberMask }"
+                          (change)="cpModelChanged($event, 1)" />
+                      </td>
+                      <td class="w65">
+                        <button type="button" class="btn btn-danger btn-sm" (click)="xoachiphi(cp, 1)">
+                          <i class="fa fa-trash"></i> Xóa
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </tab>
+              <tab heading="CP xây dựng">
+                <table class="table table-striped table-bordered table-cp">
+                  <thead>
+                    <tr>
+                      <th class="w40">STT</th>
+                      <th>Nội dung chi phí</th>
+                      <th class="w136">Giá trị trước thuế</th>
+                      <th class="w136">Thuế GTGT</th>
+                      <th class="w136">Giá trị sau thuế</th>
+                      <th class="w65"></th>
+                    </tr>
+                    <tr class="trTotal">
+                      <th colspan="4">Tổng cộng</th>
+                      <th>{{ cp2Total | VND }}</th>
+                    </tr>
+                    <tr>
+                      <th class="w40">#</th>
+                      <th class="th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp2.NoiDung"
+                          class="form-control" type="text" name="cp2NoiDung" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp2.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp2GiaTriTruocThue" [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp2.ThueGTGT" class="form-control kieu-so" type="text" name="cp2ThueGTGT"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136 th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp2.GiaTriSauThue"
+                          class="form-control kieu-so" type="text" name="cp2GiaTriSauThue"
+                          [textMask]="{ mask: numberMask }" (change)="cpModelChanged($event, 2)" />
+                      </th>
+                      <th class="w65">
+                        <button type="button" class="btn btn-success btn-sm" [disabled]="
+                            cp2.NoiDung != '' && cp2.GiaTriSauThue != ''
+                              ? false
+                              : true
+                          " (click)="themchiphi(cp2, 2)">
+                          <i class="fa fa-plus"></i>Thêm
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="table-body-cp">
+                    <tr *ngFor="let cp of cpXayDungs; let i = index">
+                      <td class="w40">{{ i + 1 }}</td>
+                      <td>
+                        <input [(ngModel)]="cp.NoiDung" class="form-control noidungchiphi" type="text"
+                          name="cp2NoiDung{{ i }}" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp2GiaTriTruocThue{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.ThueGTGT" class="form-control kieu-so" type="text"
+                          name="cp2ThueGTGT{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriSauThue" class="form-control kieu-so" type="text"
+                          name="cp2GiaTriSauThue{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w65">
+                        <button type="button" class="btn btn-danger btn-sm" (click)="xoachiphi(cp, 2)">
+                          <i class="fa fa-trash"></i> Xóa
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </tab>
+              <tab heading="CP thiết bị">
+                <table class="table table-striped table-bordered table-cp">
+                  <thead>
+                    <tr>
+                      <th class="w40">STT</th>
+                      <th>Nội dung chi phí</th>
+                      <th class="w136">Giá trị trước thuế</th>
+                      <th class="w136">Thuế GTGT</th>
+                      <th class="w136">Giá trị sau thuế</th>
+                      <th class="w65"></th>
+                    </tr>
+                    <tr class="trTotal">
+                      <th colspan="4">Tổng cộng</th>
+                      <th>{{ cp3Total | VND }}</th>
+                    </tr>
+                    <tr>
+                      <th class="w40">#</th>
+                      <th class="th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp3.NoiDung"
+                          class="form-control" type="text" name="cp3NoiDung" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp3.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp3GiaTriTruocThue" [textMask]="{ mask: numberMask }" placeholder="Mua sắm" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp3.ThueGTGT" class="form-control kieu-so" type="text" name="cp3ThueGTGT"
+                          [textMask]="{ mask: numberMask }" placeholder="Mua sắm" />
+                      </th>
+                      <th class="w136 th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp3.GiaTriSauThue"
+                          class="form-control kieu-so" type="text" name="cp3GiaTriSauThue"
+                          [textMask]="{ mask: numberMask }" placeholder="Mua sắm" />
+                      </th>
+                      <th class="w65">
+                        <button type="button" class="btn btn-success btn-sm" [disabled]="
+                            cp3.NoiDung != '' && cp3.GiaTriSauThue != ''
+                              ? false
+                              : true
+                          " (click)="themchiphi(cp3, 3)">
+                          <i class="fa fa-plus"></i>Thêm
+                        </button>
+                      </th>
+                    </tr>
+                    <tr>
+                      <th class="w40"></th>
+                      <th class="th-controlError"></th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp3.GiaTriLapDatTruocThue" class="form-control kieu-so" type="text"
+                          name="cp3GiaTriLapDatTruocThue" [textMask]="{ mask: numberMask }" placeholder="Lắp đặt" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp3.ThueLapDatGTGT" class="form-control kieu-so" type="text"
+                          name="cp3ThueLapDatGTGT" [textMask]="{ mask: numberMask }" placeholder="Lắp đặt" />
+                      </th>
+                      <th class="w136 th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp3.GiaTriLapDatSauThue"
+                          class="form-control kieu-so" type="text" name="cp3GiaTriLapDatSauThue"
+                          [textMask]="{ mask: numberMask }" placeholder="Lắp đặt" />
+                      </th>
+                      <th class="w65"></th>
+                    </tr>
+                  </thead>
+                  <tbody class="table-body-cp" style="height: calc(100% - -330px)">
+                    <ng-container *ngFor="let cp of cpThietBis; let i = index">
+                      <tr>
+                        <td class="w40">{{ i + 1 }}</td>
+                        <td>
+                          <input [(ngModel)]="cp.NoiDung" class="form-control noidungchiphi" type="text"
+                            name="cp3NoiDung{{ i }}" />
+                        </td>
+                        <td class="w136">
+                          <input [(ngModel)]="cp.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                            name="cp3GiaTriTruocThue{{ i }}" [textMask]="{ mask: numberMask }" />
+                        </td>
+                        <td class="w136">
+                          <input [(ngModel)]="cp.ThueGTGT" class="form-control kieu-so" type="text"
+                            name="cp3ThueGTGT{{ i }}" [textMask]="{ mask: numberMask }" />
+                        </td>
+                        <td class="w136">
+                          <input [(ngModel)]="cp.GiaTriSauThue" class="form-control kieu-so" type="text"
+                            name="cp3GiaTriSauThue{{ i }}" [textMask]="{ mask: numberMask }"
+                            (change)="cpModelChanged($event, 3)" />
+                        </td>
+                        <td class="w65">
+                          <button type="button" class="btn btn-danger btn-sm" (click)="xoachiphi(cp, 3)">
+                            <i class="fa fa-trash"></i> Xóa
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="w40"></td>
+                        <td></td>
+                        <td class="w136">
+                          <input [(ngModel)]="cp.GiaTriLapDatTruocThue" class="form-control kieu-so" type="text"
+                            name="cp3GiaTriLapDatTruocThue{{ i }}" [textMask]="{ mask: numberMask }" />
+                        </td>
+                        <td class="w136">
+                          <input [(ngModel)]="cp.ThueLapDatGTGT" class="form-control kieu-so" type="text"
+                            name="cp3ThueLapDatGTGT{{ i }}" [textMask]="{ mask: numberMask }" />
+                        </td>
+                        <td class="w136">
+                          <input [(ngModel)]="cp.GiaTriLapDatSauThue" class="form-control kieu-so" type="text"
+                            name="cp3GiaTriLapDatSauThue{{ i }}" [textMask]="{ mask: numberMask }"
+                            (change)="cpModelChanged($event, 3)" />
+                        </td>
+                        <td class="w65"></td>
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                </table>
+              </tab>
+              <tab heading="CP QLDA">
+                <table class="table table-striped table-bordered table-cp">
+                  <thead>
+                    <tr>
+                      <th class="w40">STT</th>
+                      <th>Nội dung chi phí</th>
+                      <th class="w136">Giá trị trước thuế</th>
+                      <th class="w136">Thuế GTGT</th>
+                      <th class="w136">Giá trị sau thuế</th>
+                      <th class="w65"></th>
+                    </tr>
+                    <tr class="trTotal">
+                      <th colspan="4">Tổng cộng</th>
+                      <th>{{ cp4Total | VND }}</th>
+                    </tr>
+                    <tr>
+                      <th class="w40">#</th>
+                      <th class="th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp4.NoiDung"
+                          class="form-control" type="text" name="cp4NoiDung" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp4.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp4GiaTriTruocThue" [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp4.ThueGTGT" class="form-control kieu-so" type="text" name="cp4ThueGTGT"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136 th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp4.GiaTriSauThue"
+                          class="form-control kieu-so" type="text" name="cp4GiaTriSauThue"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w65">
+                        <button type="button" class="btn btn-success btn-sm" [disabled]="
+                            cp4.NoiDung != '' && cp4.GiaTriSauThue != ''
+                              ? false
+                              : true
+                          " (click)="themchiphi(cp4, 4)">
+                          <i class="fa fa-plus"></i>Thêm
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="table-body-cp">
+                    <tr *ngFor="let cp of cpQLDAs; let i = index">
+                      <td class="w40">{{ i + 1 }}</td>
+                      <td>
+                        <input [(ngModel)]="cp.NoiDung" class="form-control noidungchiphi" type="text"
+                          name="cp4NoiDung{{ i }}" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp4GiaTriTruocThue{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.ThueGTGT" class="form-control kieu-so" type="text"
+                          name="cp4ThueGTGT{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriSauThue" class="form-control kieu-so" type="text"
+                          name="cp4GiaTriSauThue{{ i }}" [textMask]="{ mask: numberMask }"
+                          (change)="cpModelChanged($event, 4)" />
+                      </td>
+                      <td class="w65">
+                        <button type="button" class="btn btn-danger btn-sm" (click)="xoachiphi(cp, 4)">
+                          <i class="fa fa-trash"></i> Xóa
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </tab>
+              <tab heading="CP Tư vấn ĐTXD">
+                <table class="table table-striped table-bordered table-cp">
+                  <thead>
+                    <tr>
+                      <th class="w40">STT</th>
+                      <th>Nội dung chi phí</th>
+                      <th class="w136">Giá trị trước thuế</th>
+                      <th class="w136">Thuế GTGT</th>
+                      <th class="w136">Giá trị sau thuế</th>
+                      <th class="w65"></th>
+                    </tr>
+                    <tr class="trTotal">
+                      <th colspan="4">Tổng cộng</th>
+                      <th>{{ cp5Total | VND }}</th>
+                    </tr>
+                    <tr>
+                      <th class="w40">#</th>
+                      <th class="th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp5.NoiDung"
+                          class="form-control" type="text" name="cp5NoiDung" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp5.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp5GiaTriTruocThue" [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp5.ThueGTGT" class="form-control kieu-so" type="text" name="cp5ThueGTGT"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136 th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp5.GiaTriSauThue"
+                          class="form-control kieu-so" type="text" name="cp5GiaTriSauThue"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w65">
+                        <button type="button" class="btn btn-success btn-sm" [disabled]="
+                            cp5.NoiDung != '' && cp5.GiaTriSauThue != ''
+                              ? false
+                              : true
+                          " (click)="themchiphi(cp5, 5)">
+                          <i class="fa fa-plus"></i>Thêm
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="table-body-cp">
+                    <tr *ngFor="let cp of cpDTXDs; let i = index">
+                      <td class="w40">{{ i + 1 }}</td>
+                      <td>
+                        <input [(ngModel)]="cp.NoiDung" class="form-control noidungchiphi" type="text"
+                          name="cp5NoiDung{{ i }}" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp5GiaTriTruocThue{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.ThueGTGT" class="form-control kieu-so" type="text"
+                          name="cp5ThueGTGT{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriSauThue" class="form-control kieu-so" type="text"
+                          name="cp5GiaTriSauThue{{ i }}" [textMask]="{ mask: numberMask }"
+                          (change)="cpModelChanged($event, 5)" />
+                      </td>
+                      <td class="w65">
+                        <button type="button" class="btn btn-danger btn-sm" (click)="xoachiphi(cp, 5)">
+                          <i class="fa fa-trash"></i> Xóa
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </tab>
+              <tab heading="CP Khác">
+                <table class="table table-striped table-bordered table-cp">
+                  <thead>
+                    <tr>
+                      <th class="w40">STT</th>
+                      <th>Nội dung chi phí</th>
+                      <th class="w136">Giá trị trước thuế</th>
+                      <th class="w136">Thuế GTGT</th>
+                      <th class="w136">Giá trị sau thuế</th>
+                      <th class="w65"></th>
+                    </tr>
+                    <tr class="trTotal">
+                      <th colspan="4">Tổng cộng</th>
+                      <th>{{ cp6Total | VND }}</th>
+                    </tr>
+                    <tr>
+                      <th class="w40">#</th>
+                      <th class="th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp6.NoiDung"
+                          class="form-control" type="text" name="cp6NoiDung" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp6.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp6GiaTriTruocThue" [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp6.ThueGTGT" class="form-control kieu-so" type="text" name="cp6ThueGTGT"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136 th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp6.GiaTriSauThue"
+                          class="form-control kieu-so" type="text" name="cp6GiaTriSauThue"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w65">
+                        <button type="button" class="btn btn-success btn-sm" [disabled]="
+                            cp6.NoiDung != '' && cp6.GiaTriSauThue != ''
+                              ? false
+                              : true
+                          " (click)="themchiphi(cp6, 6)">
+                          <i class="fa fa-plus"></i>Thêm
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="table-body-cp">
+                    <tr *ngFor="let cp of cpKhacs; let i = index">
+                      <td class="w40">{{ i + 1 }}</td>
+                      <td>
+                        <input [(ngModel)]="cp.NoiDung" class="form-control noidungchiphi" type="text"
+                          name="cp6NoiDung{{ i }}" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp6GiaTriTruocThue{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.ThueGTGT" class="form-control kieu-so" type="text"
+                          name="cp6ThueGTGT{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriSauThue" class="form-control kieu-so" type="text"
+                          name="cp6GiaTriSauThue{{ i }}" [textMask]="{ mask: numberMask }"
+                          (change)="cpModelChanged($event, 6)" />
+                      </td>
+                      <td class="w65">
+                        <button type="button" class="btn btn-danger btn-sm" (click)="xoachiphi(cp, 6)">
+                          <i class="fa fa-trash"></i> Xóa
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </tab>
+              <tab heading="CP Dự phòng">
+                <table class="table table-striped table-bordered table-cp">
+                  <thead>
+                    <tr>
+                      <th class="w40">STT</th>
+                      <th>Nội dung chi phí</th>
+                      <th class="w136">Giá trị trước thuế</th>
+                      <th class="w136">Thuế GTGT</th>
+                      <th class="w136">Giá trị sau thuế</th>
+                      <th class="w65"></th>
+                    </tr>
+                    <tr class="trTotal">
+                      <th colspan="4">Tổng cộng</th>
+                      <th>{{ cp7Total | VND }}</th>
+                    </tr>
+                    <tr>
+                      <th class="w40">#</th>
+                      <th class="th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp7.NoiDung"
+                          class="form-control" type="text" name="cp7NoiDung" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp7.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp7GiaTriTruocThue" [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136">
+                        <input [(ngModel)]="cp7.ThueGTGT" class="form-control kieu-so" type="text" name="cp7ThueGTGT"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w136 th-controlError">
+                        <span class="error error-incontrol">*</span><input [(ngModel)]="cp7.GiaTriSauThue"
+                          class="form-control kieu-so" type="text" name="cp7GiaTriSauThue"
+                          [textMask]="{ mask: numberMask }" />
+                      </th>
+                      <th class="w65">
+                        <button type="button" class="btn btn-success btn-sm" [disabled]="
+                            cp7.NoiDung != '' && cp7.GiaTriSauThue != ''
+                              ? false
+                              : true
+                          " (click)="themchiphi(cp7, 7)">
+                          <i class="fa fa-plus"></i>Thêm
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="table-body-cp">
+                    <tr *ngFor="let cp of cpDuPhongs; let i = index">
+                      <td class="w40">{{ i + 1 }}</td>
+                      <td>
+                        <input [(ngModel)]="cp.NoiDung" class="form-control noidungchiphi" type="text"
+                          name="cp7NoiDung{{ i }}" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriTruocThue" class="form-control kieu-so" type="text"
+                          name="cp7GiaTriTruocThue{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.ThueGTGT" class="form-control kieu-so" type="text"
+                          name="cp7ThueGTGT{{ i }}" [textMask]="{ mask: numberMask }" />
+                      </td>
+                      <td class="w136">
+                        <input [(ngModel)]="cp.GiaTriSauThue" class="form-control kieu-so" type="text"
+                          name="cp7GiaTriSauThue{{ i }}" [textMask]="{ mask: numberMask }"
+                          (change)="cpModelChanged($event, 7)" />
+                      </td>
+                      <td class="w65">
+                        <button type="button" class="btn btn-danger btn-sm" (click)="xoachiphi(cp, 7)">
+                          <i class="fa fa-trash"></i> Xóa
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </tab>
+            </tabset>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button *ngIf="!flagView" type="submit" class="btn btn-primary btn-sm"
+              [disabled]="!addEditForm.form.valid || flagSave">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button type="button" (click)="closeModal()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<modalimage (SaveCompolete)="SaveCompolete($event)"></modalimage>
+
+<div [ngBusy]="busy"></div>

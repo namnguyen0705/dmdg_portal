@@ -1,0 +1,303 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-2">
+        <h3 class="box-title">Bình luận</h3>
+      </div>
+      <div class="col-sm-2">
+        <ng-select2 class="select-chon" name="status" [data]="listTrangThais" [width]="'100%'" [(ngModel)]="status"
+          [placeholder]="'Vui lòng chọn khách hàng...'" (valueChanged)="changedTrangThai($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-3">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="LoadComment(1)" [(ngModel)]="filter"
+            placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="LoadComment(1)" title="Tìm kiếm">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-5 text-right">
+        <div class="btn-group" dropdown>
+          <button id="button-basic" dropdownToggle type="button" class="btn btn-primary dropdown-toggle btn-sm"
+            aria-controls="dropdown-basic" [title]="'Xuất file'">
+            <i class="fa fa-file-o" aria-hidden="true"></i>
+          </button>
+          <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="button-basic">
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="showModalPdf()"
+                [title]="'Xuất PDF'">
+                <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+              </button>
+            </li>
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="exportExcel()"
+                [title]="'Xuất Excel'">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i> Xuất Excel
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-warning btn-sm" (click)="checkTuNhayCam()"
+          [disabled]="listComment?.length == 0" title="Kiểm tra từ nhạy cảm">
+          Kiểm tra
+        </button>
+        <button *ngIf="COMMENT_EDIT && (isQuanTri)" class="btn btn-success btn-sm"
+          (click)="suaBinhLuan()" [disabled]="!flagDelete" title="Sửa">
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <button *ngIf="COMMENT_EDIT && isQuanTri" class="btn btn-success btn-sm" (click)="kichHoatKhoa(true)"
+          [disabled]="!flagDelete" title="Kích hoạt">
+          <i class="fa fa-check"></i> Kích hoạt
+        </button>
+        <button *ngIf="COMMENT_EDIT && isQuanTri" class="btn btn-warning btn-sm" (click)="kichHoatKhoa(false)"
+          [disabled]="!flagDelete" title="Khóa">
+          <i class="fa fa-lock"></i> Khóa
+        </button>
+        <button *ngIf="COMMENT_DELETE" class="btn btn-danger btn-sm" (click)="deleteMulti()" data-toggle="tooltip"
+          data-placement="top" title="Xóa" [disabled]="!flagDelete">
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <div class="box-body table-responsive no-padding">
+      <table class="table table-bordered table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="table-checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="all" [checked]="isAllChecked()" (change)="checkAll($event)" />
+                <span class="helping-el"></span>
+              </label>
+            </th>
+            <th class="sothutu">#</th>
+            <th>Họ và tên</th>
+            <th>Email</th>
+            <th class="ngaybinhluan">Ngày bình luận</th>
+            <th>Tên bài viết</th>
+            <th>Nội dung bình luận</th>
+            <th class="trangthai">Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of listComment; let i = index" (click)="clickRow(item)"
+            [ngClass]="item.isViPham == true ? 'vi-pham' : ''">
+            <td class="table-checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" value="{{ item.Id }}" [ngModel]="item.Checked" disabled />
+                <span class="helping-el"></span>
+              </label>
+            </td>
+            <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+            <td>{{ item.FullName }}</td>
+            <td class="email-hidden" [title]="item.Email">
+              {{ item.Email }}
+            </td>
+            <td class="ngaybinhluan" style="text-align: center">
+              {{ item.CreatedDate | date: "dd/MM/yyyy" }}
+            </td>
+            <td>{{ item.NamePost }}</td>
+            <td>{{ item.Content }}</td>
+            <td class="trangthai">
+              <span [ngClass]="
+                  item.Status ? 'label label-success' : 'label label-danger'
+                ">{{ item.Status | Status }}</span>
+            </td>
+          </tr>
+          <tr *ngIf="listComment?.length == 0">
+            <td colspan="5">Không có bản ghi được tìm thấy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- /.box-body -->
+
+  <div class="box-footer no-padding">
+    <div *ngIf="listComment?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal sửa bình luận -->
+  <div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+    role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+        <div #myHandle class="modal-header">
+          <h4 class="modal-title pull-left">Bình luận</h4>
+          <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)"
+            *ngIf="this.entity">
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Nội dung bình luận</label>
+              <div class="col-sm-10">
+                <textarea class="form-control textrea-size" name="Description" rows="3" placeholder="Nhập comment"
+                  [(ngModel)]="entity.Content"></textarea>
+              </div>
+            </div>
+            <!-- /.box-footer -->
+          </form>
+        </div>
+        <div class="box-footer text-right">
+          <button type="submit" class="btn btn-primary btn-sm" (click)="saveChange()">
+            <i class="fa fa-edit"></i> Lưu
+          </button>
+          <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+            <i class="fa fa-close"></i> Hủy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal sửa bình luận -->
+
+  <!-- /.box -->
+</div>
+
+<div [ngBusy]="busy"></div>
+
+<!-- Modal Pdf -->
+<div bsModal #modalShowPDF="bs-modal" class="modal fade modal-mg-top-80 modalPdf" tabindex="-1" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Xuất PDF</h4>
+        <button type="button" class="close pull-right" (click)="modalShowPDF.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <!-- Body -->
+      <div>
+        <div class="box-body" id="content" #content>
+          <h3 class="box-title" style="text-align: center">Bình luận</h3>
+          <table *ngIf="lstCommentFilter?.length > 0" class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th class="sothutu">#</th>
+                <th>Họ và tên</th>
+                <th>Email</th>
+                <th>Ngày bình luận</th>
+                <th>Tên bài viết</th>
+                <th>Nội dung bình luận</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lstCommentFilter; let i = index">
+                <td class="sothutu">
+                  {{ (pageIndex - 1) * pageSize + i + 1 }}
+                </td>
+                <td>{{ item.FullName }}</td>
+                <td class="email-hidden" [title]="item.Email">
+                  {{ item.Email }}
+                </td>
+                <td>{{ item.CreatedDate | date: "dd/MM/yyyy" }}</td>
+                <td>{{ item.NamePost }}</td>
+                <td>{{ item.Content }}</td>
+                <td>
+                  <span [ngClass]="
+                      item.Status ? 'label label-success' : 'label label-danger'
+                    ">{{ item.Status | Status }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="box-footer no-padding">
+        <div *ngIf="lstCommentFilter?.length > 0" class="col-md-12 footer-phantrang">
+          <div class="row">
+            <div class="col-md-5">
+              <div class="dataTables_info">
+                <span>Tổng số bản ghi: {{ totalRow }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div class="box-footer text-right">
+        <div class="col-md-7"></div>
+        <div class="col-md-2" style="text-align: center">
+          <ng-select2 class="select-chon" name="chonkieupdf" [data]="lstKieuPdf" [width]="'100%'"
+            [(ngModel)]="idKieuPdf" [placeholder]="" (valueChanged)="selectKieuExport($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary btn-sm" (click)="exportPDF()">
+            <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+          </button>
+
+          <button type="button" (click)="modalShowPDF.hide()" class="btn btn-danger btn-sm">
+            <i class="fa fa-close"></i> Hủy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Pdf -->
+
+<!-- Modal vi phạm -->
+<div ngDraggable [handle]="myHandle" bsModal #modalShowViPham="bs-modal" class="modal fade modal-mg-top-80"
+  tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content" style="width: 800px; height: 700px">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Nội dung kiểm tra từ nhạy cảm</h4>
+        <button type="button" class="close pull-right" (click)="modalShowViPham.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div *ngIf="lstCheckedTuNhayCam?.length > 0" class="table table-hover vipham-content">
+        <div *ngFor="let item of lstCheckedTuNhayCam; let i = index">
+          <b>
+            {{ (pageIndex - 1) * pageSize + i + 1 }}. {{ item.TenTinTuc }}
+          </b>
+          <ul style="list-style-type: none">
+            <li *ngIf="item.Content.length > 0 ? true : false">
+              - Nội dung bình luận có từ: {{ item.Content }}
+            </li>
+          </ul>
+          <hr />
+        </div>
+      </div>
+      <div *ngIf="lstCheckedTuNhayCam?.length == 0" class="col-md-12" style="height: 620px">
+        <div class="alert alert-info">
+          <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm
+          thấy!
+        </div>
+      </div>
+      <div class="box-footer text-right">
+        <button type="button" (click)="modalShowViPham.hide()" class="btn btn-danger btn-sm">
+          <i class="fa fa-close"></i> Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

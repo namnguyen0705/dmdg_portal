@@ -1,0 +1,29 @@
+.sothutu {
+  width: 40px;
+}
+
+.datetime {
+  width: 120px;
+}
+
+.text-hidden {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-touch {
+  font-weight: normal;
+}
+
+.text-untouch {
+  font-weight: bold;
+}
+
+/* .text-touch {
+  -webkit-text-stroke-width: none;
+}
+
+.text-untouch {
+  -webkit-text-stroke-width: medium;
+} */

@@ -1,0 +1,193 @@
+﻿@model WebAPI.Models.Web.DocumentDetailViewModel
+@{
+    ViewBag.Title = Model.PortalDocument.Name;
+    Layout = "~/Views/Shared/_LayoutGiaThiTruong.cshtml";
+}
+@{
+    var loaivb = HttpUtility.ParseQueryString(Request.UrlReferrer.Query)["loaiVanBan"];
+}
+<style>
+    .display-none {
+        display: none;
+    }
+    .ul-taptin {
+        margin: 0px;
+        padding: 1px;
+    }
+    .ul-taptin li{
+        display:flex;
+    }
+    .tentt{
+        width: calc(100% - 50px);
+    }
+    .thaotactt{
+        text-align:right;
+    }
+</style>
+@*<ul class="breadcrumb">
+    <li><a href="/index.html">TRANG CHỦ</a></li>
+    <li><a>HỆ THỐNG CSDL</a></li>
+    <li><a href="/van-ban.html">VĂN BẢN</a></li>
+    @if (loaivb == null)
+    {
+        <li><a href="/van-ban.html?coQuanBanHanh=@Model.PortalDocument.IdCoQuanBanHanh">@(Model.PortalDocument.CoQuanBanHanh?.TenCoQuan.ToUpper())</a></li>
+    }
+    else
+    {
+        <li><a href="/van-ban.html?coQuanBanHanh=@Model.PortalDocument.IdCoQuanBanHanh&loaiVanBan=@Model.PortalDocument.IdCategory">@(Model.PortalDocument.DocumentCategory?.Name.ToUpper())</a></li>
+    }
+    <li><a>@Model.PortalDocument.Code</a></li>
+
+    <div id="clock" class="ngay-hien-tai"></div>
+</ul>*@
+
+<div class="underMenu">
+    <div class="col-md-9 hidden-sm hidden-xs col-lg-9" style="padding: 0;">
+        <ul class="breadcrumb">
+            <li><a href="/index.html">TRANG CHỦ</a></li>
+            <li><a>HỆ THỐNG CSDL</a></li>
+            <li><a href="/van-ban.html">VĂN BẢN</a></li>
+            @if (loaivb == null)
+            {
+                <li><a href="/van-ban.html?coQuanBanHanh=@Model.PortalDocument.IdCoQuanBanHanh">@(Model.PortalDocument.CoQuanBanHanh?.TenCoQuan.ToUpper())</a></li>
+            }
+            else
+            {
+                <li><a href="/van-ban.html?coQuanBanHanh=@Model.PortalDocument.IdCoQuanBanHanh&loaiVanBan=@Model.PortalDocument.IdCategory">@(Model.PortalDocument.DocumentCategory?.Name.ToUpper())</a></li>
+            }
+            <li><a>@Model.PortalDocument.Code</a></li>
+        </ul>
+    </div>
+    <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3" style="padding: 0;line-height: 32px; padding-right: 16px;">
+        <div id="clock" class="ngay-hien-tai"></div>
+    </div>
+</div>
+<div class="box-tintuc-header">
+    <h4>Văn bản</h4>
+</div>
+<div class="box-van-ban">
+    <h4 class="detail-tieude"><a href="#">@Model.PortalDocument.Name</a></h4>
+    <table class="table table-bordered van-ban-thuc-tinh">
+        <tbody>
+            <tr>
+                <td class="column-name-vanban">Số văn bản</td>
+                <td>@Model.PortalDocument.Code</td>
+            </tr>
+            <tr>
+                <td class="column-name-vanban">Ngày ban hành</td>
+                <td>
+                    @if (Model.PortalDocument.DateIssued != null)
+                    {
+                        @DateTime.Parse(Model.PortalDocument.DateIssued).ToString("dd/MM/yyyy");
+                    }
+                </td>
+            </tr>
+            <tr class="@(Model.isVanBanThayThe? "display-none" : "")">
+                <td class="column-name-vanban">Ngày có hiệu lực</td>
+                <td>
+                    @if (Model.PortalDocument.EffectiveDate != null)
+                    {
+                        @DateTime.Parse(Model.PortalDocument.EffectiveDate).ToString("dd/MM/yyyy");
+                    }
+                </td>
+            </tr>
+            <tr class=" @(Model.isVanBanThayThe? "display-none" : "")">
+                <td class="column-name-vanban">Người ký</td>
+                <td>@Model.PortalDocument.Signer</td>
+            </tr>
+            <tr class="@(Model.isVanBanThayThe? "" : "display-none")">
+                <td class="column-name-vanban">Cơ quan ban hành</td>
+                <td>@(Model.PortalDocument.CoQuanBanHanh == null? "" : @Model.PortalDocument.CoQuanBanHanh.TenCoQuan)</td>
+            </tr>
+            <tr class="@(Model.isVanBanThayThe? "display-none" : "")">
+                <td class="column-name-vanban">Trích yếu</td>
+                <td>@Html.Raw(Model.PortalDocument.Description)</td>
+            </tr>
+            <tr class="@(Model.isVanBanThayThe? "" : "display-none")">
+                <td class="column-name-vanban @(Model.isVanBanThayThe? "" : "display-none")">Trích nội dung</td>
+                <td>@Html.Raw(Model.PortalDocument.Description)</td>
+            </tr>
+            <tr class="@(Model.isVanBanThayThe? "display-none" : "")">
+                <td class="column-name-vanban">Thay thế, sửa đổi/bổ sung</td>
+                @*<td><a href="/van-ban/@(Model.PortalDocument.ThayTheVanban?.Alias).vb-@(Model.PortalDocument.ThayTheVanban?.Id).html"><div style="text-align: justify">@(Model.PortalDocument.ThayTheVanban?.Name)</div></a></td>*@
+                <td>
+                    @if (Model.VanBanThayThe.Count > 0)
+                    {
+                        foreach (var item in Model.VanBanThayThe)
+                        {
+                            <a href="/van-ban/@(item.Alias).vb-@(item.Id).html"><div style="text-align: justify">@item.Name;</div></a>
+                        }
+                    }
+                </td>
+            </tr>
+            <tr class="@(Model.isVanBanThayThe? "display-none" : "")">
+                <td class="column-name-vanban">Được thay thế, sửa đổi/bổ sung</td>
+                <td>
+                    @if (Model.VanBanDuocThayThe.Count > 0)
+                    {
+                        foreach (var item in Model.VanBanDuocThayThe)
+                        {
+                            <a href="/van-ban/@(item.Alias).vb-@(item.Id).html"><div style="text-align: justify">@item.Name;</div></a>
+                        }
+                    }
+                </td>
+            </tr>
+            <tr class="@(Model.isVanBanThayThe? "display-none" : "")">
+                <td class="column-name-vanban">Cơ quan ban hành</td>
+                <td>@(Model.PortalDocument.CoQuanBanHanh?.TenCoQuan)</td>
+            </tr>
+            <tr class="@(Model.isVanBanThayThe? "display-none" : "")">
+                <td class="column-name-vanban">Tình trạng</td>
+                <td>@(Model.PortalDocument.TinhTrang == 0 ? "Còn hiệu lực" : Model.PortalDocument.TinhTrang == 1 ? "Hết hiệu lực" : "Hết hiệu lực 1 phần")</td>
+            </tr>
+            <tr>
+                <td class="column-name-vanban">Tập tin đính kèm</td>
+                <td>
+                    @if (Model.PortalDocumentsTapTin.Count > 0)
+                    {
+                        <ul class="ul-taptin">
+                            @foreach (var item in Model.PortalDocumentsTapTin)
+                            {
+                                <li>
+                                    <div class="tentt">@item.Name</div>
+                                    <div class="thaotactt">
+                                        <a href="@item.FilePath@item.Name" target="_blank" title="Tải tệp tin" download style="margin-right: 10px"><i class="glyphicon glyphicon-save"></i></a>
+
+                                        @if (item.Name.ToLower().IndexOf(".pdf") > -1)
+                                        {
+                                            <a href="@item.FilePath@item.Name" target="_blank" title="Xem tập tin dạnh ảnh chụp, scan trực tiếp"><i class="glyphicon glyphicon-eye-open"></i></a>
+                                        }
+                                        else
+                                        {
+                                            <a href="https://view.officeapps.live.com/op/view.aspx?src=@ViewBag.Hostname@item.FilePath@item.Name" target="_blank" title="Xem tệp tin"><i class="glyphicon glyphicon-eye-open"></i></a>
+                                        }
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="row">
+        <div class="col-lg-6 col-sm-12 tap-tin">
+
+        </div>
+    </div>
+</div>
+<div class="box-tintuc-footer">
+    <h4>Văn bản liên quan</h4>
+    <ul>
+        @foreach (var item in Model.RelatedDocuments)
+        {
+            <li>
+                <a href="/van-ban/@(item.Alias).vb-@(item.Id).html">@item.Name</a>
+                @if (item.DateIssued != null)
+                {
+                    <span class="date-ngay">(@DateTime.Parse(item.DateIssued).ToString("dd/MM/yy"))</span>
+                }
+            </li>
+        }
+    </ul>
+</div>

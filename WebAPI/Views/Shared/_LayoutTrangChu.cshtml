@@ -1,0 +1,15 @@
+﻿@{
+    ViewBag.Title = ViewBag.Title;
+    ViewBag.MetaKeywords = ViewBag.MetaKeywords;
+    ViewBag.MetaDescription = ViewBag.MetaDescription;
+    ViewBag.MetaImage = ViewBag.MetaImage;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section HeaderCss{
+    @RenderSection("HeaderCss", false)
+}
+@{ Html.RenderAction("MenuTrangChu", "Home");}
+@RenderBody()
+@section footerJS{
+    @RenderSection("footerJS", required: false)
+}

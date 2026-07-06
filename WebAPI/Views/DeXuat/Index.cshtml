@@ -1,0 +1,365 @@
+﻿@using Data.Models
+@using Data.Abstract.DeXuat
+@using WebAPI.Models
+
+@model WebAPI.Models.Web.DeXuat.DeXuatViewModel
+@{
+    ViewBag.Title = "Đề xuất đơn giá";
+    Layout = "~/Views/Shared/_LayoutDeXuat.cshtml";
+    var listHieuLuc = ViewBag.ListHieuLuc as List<Portal_DanhMucHieuLucDinhMuc>;
+    var listCoQuan = ViewBag.ListCoQuanBanHanh as List<Dc_dmTinhViewModel>;
+    var TypeDeXuat = Model.LoaiDeXuat;
+    var ListDeXuat = ViewBag.ListDeXuat as IEnumerable<DeXuatBaseModel>;
+}
+@section HeaderCss
+{
+    <link href="~/Content/bootstrap-datepicker.min.css" rel="stylesheet" />
+}
+<div class="file-mau">
+    <div class="box-title"><span>File mẫu</span></div>
+    <div class="box-noi-dung">
+        <div class="row">
+            <div class="col-md-4 col-sm-6">
+                Chọn file mẫu cập nhật mới để tải về:
+            </div>
+            <div class="col-md-8 col-sm-6">
+                <p>Tập tin mẫu: <a id="idTapTin" href="javascript:void(0)">Tải về</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="de-xuat-moi">
+    <div class="box-title"><span>Đơn giá</span></div>
+    <div class="box-noi-dung">
+        <div class="row">
+            <div class="col-md-12">
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">Cơ quan ban hành/công bố</label>
+                        <div class="col-sm-10">
+                            @Html.DropDownListFor(m => m.IdCoQuanBanHanh, new SelectList(listCoQuan, "IdTinh", "Ten"), new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">Ngày tháng văn bản</label>
+                        <div class="col-md-4">
+                            <div class="">
+                                @Html.TextBoxFor(model => model.NgayThangVanBan, new { @class = "form-control datepicker", placeholder = "Ngày tháng văn bản", @type = "date" })
+                            </div>
+                        </div>
+                        <label class="col-md-2 control-label">Số hiệu văn bản</label>
+                        <div class="col-md-4">
+                            @Html.EditorFor(model => model.SoHieuVanBan, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.SoHieuVanBan)
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            @if (TypeDeXuat == Data.Enum.ELoaiDeXuat.DonGia)
+                            {
+                                <span>Tên đơn giá</span>
+                            }
+                            else if (TypeDeXuat == Data.Enum.ELoaiDeXuat.GiaCaMayVaThietBiThiCong)
+                            {
+                                <span>Tên bảng giá</span>
+                            }
+                            else if (TypeDeXuat == Data.Enum.ELoaiDeXuat.ChiSoGia)
+                            {
+                                <span>Tên chỉ số giá</span>
+                            }
+                            else if (TypeDeXuat == Data.Enum.ELoaiDeXuat.GiaNhanCong)
+                            {
+                                <span>Tên bảng giá</span>
+                            }
+                            else if (TypeDeXuat == Data.Enum.ELoaiDeXuat.GiaVatLieu)
+                            {
+                                <span>Tên bảng giá</span>
+                            }
+                            else if (TypeDeXuat == Data.Enum.ELoaiDeXuat.QuanLyHopDongXayDung)
+                            {
+                                <span>Tên</span>
+                            }
+                            else if (TypeDeXuat == Data.Enum.ELoaiDeXuat.SuatVonDauTu)
+                            {
+                                <span>Tên suất vốn đầu tư</span>
+                            }
+                        </label>
+                        <div class="col-md-4">
+                            @Html.EditorFor(model => model.Ten, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Ten)
+                        </div>
+                        <label class="col-md-2 control-label">Hiệu lực</label>
+                        <div class="col-md-4">
+                            <div style="display:none">@Html.DropDownListFor(m => m.IdHieuLucDinhMuc, new SelectList(listHieuLuc, "Id", "TenHieuLuc"), new { @class = "form-control" })</div>
+                            @Html.TextBoxFor(model => model.HieuLuc, new { @class = "form-control datepicker", placeholder = "Hiệu lực", @type = "date" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">Tập tin tải lên</label>
+                        <div class="col-sm-6">
+                            <input type="file" id="FileImport1"/>
+                        </div>
+                    </div>
+                    <div class="wrap-tblCongViec">
+                       @* <div id="tblCongViec"></div>*@
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(ViewBag.Msg))
+                    {
+                        <p class="text-danger">@ViewBag.Msg</p>
+                    }
+
+                    <div class="form-group text-right">
+                        <div class="col-sm-12">
+                            <button id="btnSubmit" type="submit" class="btn btn-primary">Gửi</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="danh-sach-dm">
+    <div class="box-title">
+        @if (TypeDeXuat == Data.Enum.ELoaiDeXuat.ChiSoGia || TypeDeXuat == Data.Enum.ELoaiDeXuat.SuatVonDauTu)
+        {
+            <span>Danh sách đề xuất</span>
+        }
+        else
+        {
+            <span>Danh sách định mức - bảng giá - đơn giá</span>
+        }
+    </div>
+    <div class="box-noi-dung">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th class="column-stt">STT</th>
+                    <th>Tên</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày đăng</th>
+                    @*<th class="column-stt">Tải</th>*@
+                </tr>
+            </thead>
+            @if (ListDeXuat != null && ListDeXuat.Count() > 0)
+            {
+                int index = 1;
+                foreach (var item in ListDeXuat)
+                {
+                    <tr class="@(Model.Id == item.Id ? "active" : "")">
+                        <td class="column-stt">@(index++)</td>
+                        <td>@item.Ten</td>
+                        <td class="text-center">@(item?.Portal_DanhMucTrangThaiDinhMuc?.TenTrangThai ?? string.Empty)</td>
+                        <td>
+                            @if (item.NgayThangVanBan.HasValue)
+                            {
+                                @item.NgayThangVanBan.Value.ToString("dd/MM/yyyy")
+                            }
+                        </td>
+                    </tr>
+                }
+            }            
+        </table>
+    </div>
+</div>
+
+@section footerJS
+{
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.vi.min.js"></script>
+    <script src="~/Scripts/dexuat/dexuatcommon.js"></script>
+    <script src="~/Scripts/dexuat/dexuat.js"></script>
+    <script>
+        $('.date').datepicker({
+            format: "dd/mm/yyyy",
+            clearBtn: true,
+            autoclose: true,
+            language: 'vi'
+        });
+    </script>
+    <script>
+        var itemCongViecRightClick;
+        var lstKeyCongViec = [];
+        var lstType = [];
+        var countColumn;
+        var arrInit = [];
+        var table2;
+        var idLoai = @((int)TypeDeXuat);
+        function init() {
+            arrInit = [];
+            countColumn = lstKeyCongViec.length;
+            for (var count = 0; count < countColumn; count++) {
+                arrInit.push('');
+            }
+        }
+
+        $(document).ready(function () {
+            //lstKeyCongViec = loadProp(idLoai);
+            //lstType = loadType(idLoai);
+            //init();
+            //Download template
+            $('#idTapTin').click(function () {
+                $.ajax({
+                    url: '/DownloadTemplate?idLoai=' + idLoai,
+                    type: "GET",
+                    success: function (result) {
+                        window.open(location.origin + result, '_blank');
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            });
+        });
+
+        function initJExcel() {
+            $('.jexcel_toolbar').remove();
+            $('.jexcel_content').remove();
+            $('.jexcel_pagination').remove();
+            $('.jexcel_contextmenu.jcontextmenu').remove();
+            $('.jexcel_about').remove();
+            var data2 = [
+                arrInit,
+            ];
+            var columns = [];
+            var widthColumns = loadWidthColumn(idLoai);
+            for (var i = 0; i < countColumn; i++) {
+                var item = lstKeyCongViec[i];
+                columns.push({
+                    type: lstType[i], title: columnNameCongViec[item], width: widthColumns[i]
+                });
+            }
+
+            table2 = initExcel('tblCongViec', data2, columns);
+
+            function validate() {
+                var ten = $('#Ten').val().trim();
+                //var soBanHanh = $('#SoHieuVanBan').val().trim();
+                if (!ten) {
+                    alert('Vui lòng nhập tên đề xuất');
+                    return false;
+                }
+                //if (!soBanHanh) {
+                //    alert('Vui lòng nhập số ban hành');
+                //    return false;
+                //}
+                return true;
+            }
+
+            $('#btnSubmit').click(function () {
+                if (!validate()) return;
+                var filePath = '';
+                var tables = table2.getData();
+                var dataCongViec = [];
+                if (tables && tables.length > 0) {
+                    var i, j;
+                    for (i = 0; i < tables.length; i++) {
+                        var item = tables[i];
+                        var obj = {};
+                        for (j = 0; j < countColumn; j++) {
+                            obj[lstKeyCongViec[j]] = item[j]
+                        }
+                        dataCongViec.push(obj);
+                    }
+                };
+
+                dataCongViec = dataCongViec.filter(x => !isEmptyCongViec(x));
+                
+                var data = {
+                    Id:0,
+                    Ten: $('#Ten').val().trim(),
+                    SoHieuVanBan: $('#SoHieuVanBan').val().trim(),
+                    NgayThangVanBan: $('#NgayThangVanBan').val().trim(),
+                    IdCoQuanBanHanh: parseInt($('#IdCoQuanBanHanh').val()),
+                    IdHieuLucDinhMuc: parseInt($('#IdHieuLucDinhMuc').val()),
+                    IdTrangThaiDinhMuc: 0,
+                    DuongDanFile: '',
+                    CongViecDonGias: null,
+                    CongViecVatLieus: null,
+                    CongViecCaMays: null,
+                    CongViecChiSoGias: null,
+                    CongViecSuatVons: null,
+                    CongViecHopDongs:null,
+                    CongViecs: null,
+                    IdLoaiDeXuat: idLoai,
+                    HieuLuc: $('#HieuLuc').val().trim(),
+                };
+                if (idLoai == 1) {
+                    data.CongViecDonGias = dataCongViec;
+                } else if (idLoai == 2) {
+                    data.CongViecVatLieus = dataCongViec;
+                } else if (idLoai == 3) {
+                    data.CongViecs = dataCongViec;
+                } else if (idLoai == 4) {
+                    data.CongViecCaMays = dataCongViec;
+                } else if (idLoai == 5) {
+                    data.CongViecChiSoGias = dataCongViec;
+                } else if (idLoai == 6) {
+                    data.CongViecSuatVons = dataCongViec;
+                } else if (idLoai == 7) {
+                    data.CongViecHopDongs = dataCongViec;
+                }
+
+                var fileUpload = $("#FileImport1").get(0);
+                var files = fileUpload.files;
+                if (files.length > 0) {
+                    var fileData = new FormData();
+                    for (var i = 0; i < files.length; i++) {
+                        fileData.append(files[i].name, files[i]);
+                    }
+                    $.ajax({
+                        url: '/de-xuat/UploadFiles',
+                        type: "POST",
+                        contentType: false,
+                        processData: false,
+                        data: fileData,
+                        success: function (result) {
+                            filePath = result ? result : '';
+                            data.DuongDanFile = filePath;
+                            if (!isRequesting) LuuData(data);
+                        },
+                        error: function (err) {                         
+                            alert(err.statusText);
+                            if (!isRequesting) LuuData(data);
+                        }
+                    });
+                }                                 
+            });
+        }
+
+        isRequesting = false;
+        function LuuData(data) {
+            console.log(data);
+            isRequesting = true;
+            $.ajax({
+                type: "POST",
+                url: '/DeXuat/Index?idLoai=' + idLoai,
+                data: data,
+                success: function (res) {
+                    isRequesting = false;
+                    var url = '/de-xuat/';
+                    if (idLoai == 1) {
+                        url += 'don-gia.html';
+                    } else if (idLoai == 2) {
+                        url += 'gia-vat-lieu.html';
+                    } else if (idLoai == 3) {
+                        url += 'gia-nhan-cong.html';
+                    } else if (idLoai == 4) {
+                        url += 'gia-may-thi-cong.html';
+                    } else if (idLoai == 5) {
+                        url += 'chi-so-gia.html';
+                    } else if (idLoai == 6) {
+                        url += 'suat-von-dau-tu.html';
+                    } else if (idLoai == 7) {
+                        url += 'quan-ly-hop-dong.html';
+                    }
+                    location.href = url;
+                },
+                error: function (res) {
+                    isRequesting = false;
+                    console.log(res);
+                },
+            });
+        }
+    </script>
+}

@@ -1,0 +1,144 @@
+﻿@using Data.Models.DienDan
+@model WebAPI.Models.DienDan.DienDanBaiVietViewModel
+@{
+    ViewBag.Title = "Tạo bài viết";
+    Layout = "~/Views/Shared/_LayoutDienDan.cshtml";
+    var nhomchuDes = ViewBag.NhomChuDe as List<DienDanNhomChuDe>;
+    var chuDes = ViewBag.ChuDes as List<DienDanChuDe>;
+    var IdChuDe = ViewBag.IdChuDe;
+    var IdNhomChuDe = ViewBag.IdNhomChuDe;
+}
+
+
+<ul class="breadcrumb">
+    <li><a href="/index.html">TRANG CHỦ</a></li>
+    <li><a href="/tra-cuu-csdl.html">HỆ THỐNG CSDL</a></li>
+    <li><a href="/diendan/index.html">DIỄN ĐÀN KTXD</a></li>
+    <li><a href="@ViewBag.urlString">@ViewBag.TenChuDe</a></li>
+    <li><a href="#">Tạo bài viết</a></li>
+    <div id="clock" class="ngay-hien-tai"></div>
+</ul>
+<div class="diendan">
+    @using (Html.BeginForm("TaoBaiVietPost", "DienDan", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div class="form-group">
+            <label>Nhóm chủ đề</label>
+            <select class="form-control select2" name="nhomchudes" id="nhomchudes">
+                @if (nhomchuDes.Count() > 0)
+                {
+                    foreach (var item in nhomchuDes)
+                    {
+                    <option value="@item.Id" @(IdNhomChuDe == item.Id ? "selected" : "")>@item.Ten</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Chủ đề</label>
+            <select class="form-control select2" name="chudes" id="chudes">
+                @if (chuDes.Count() > 0)
+                {
+                    foreach (var item in chuDes)
+                    {
+                        <option value="@item.Id" @(IdChuDe == item.Id ? "selected" : "")>@item.Ten</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Tiêu đề bài viết <span class="error">*</span></label>
+            @Html.TextBoxFor(model => model.Ten, new { @class = "form-control", @placeholder = "Nhập tiêu đề bài viết", @required = "true" })
+        </div>
+        <div class="form-group">
+            <label>Nội dung</label>
+            @Html.TextAreaFor(model => model.NoiDung, new { @class = "form-control", @rows = "5", @placeholder = "Nội dung" })
+        </div>
+        if (User.IsInRole("Admin"))
+        {
+            <div class="form-group bv-gim">
+                <div class="col-sm-6">
+                    <label class="checkbox">
+                        Ghim chủ đề
+                        @Html.CheckBoxFor(m => m.Ghim)
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="col-sm-6">
+                    <label class="checkbox">
+                        Ghi trang chủ
+                        @Html.CheckBoxFor(m => m.FlagHome)
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+            </div>
+        }
+        <div class="row">
+            <div class="col-md-6">
+                <label class="custom-file-upload">
+                    @Html.TextBoxFor(m => m.TapTins, new { @type = "file", id = "file-upload", multiple = true, placeholder = "Gắn kèm file" })
+                    <i class="glyphicon glyphicon-paperclip"></i> Gắn kèm file
+                </label>
+                <label id="fileName"></label>
+                @if (TempData["successmessage"] != "OK")
+                {
+                    <label class="text-danger">@TempData["successmessage"]</label>
+                }
+            </div>
+            <div class="col-md-6 text-right">
+                <button type="submit" class="btn btn-primary">Đăng bài</button>
+            </div>
+        </div>
+        <div class="clearfix"> </div>
+    }
+    @{
+        var message = TempData["successmessage"] ?? string.Empty;
+    }
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="saveok">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Thông báo</h4>
+            </div>
+            <div class="modal-body">
+                <p>Bài viết đăng thành công, xin vui lòng chờ kiểm duyệt.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Đóng</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+@section footerJS {
+    <script src="https://cdn.ckeditor.com/4.13.0/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('NoiDung');
+        $('#file-upload').change(function () {
+            var file = $('#file-upload')[0].files[0].name;
+            $("#fileName").text(file);
+        });
+        var message = '@message';
+        if (message == "OK") {
+            $('#saveok').modal('show');
+        }
+
+        $('#nhomchudes').change(function () {
+            $("#chudes").empty();
+            var id = parseInt($(this).children("option:selected").val());
+            $.ajax({
+                url: "/diendan/ChangeNhomChuDe",
+                type: "Post",
+                data: { idNhomChuDe: id },
+                success: function (result) {
+                    $(result).each(function () {
+                        $("#chudes").append($("<option></option>").val(this.Id).html(this.Ten));
+                    });
+                },
+                error: function (data) { }
+            });
+        });
+    </script>
+} 

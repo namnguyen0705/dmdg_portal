@@ -1,0 +1,112 @@
+﻿@model WebAPI.Infrastructure.Core.PaginationSet<WebAPI.Models.DienDan.DienDanBaiVietViewModel>
+@{
+    ViewBag.Title = "Diễn đàn KTXD";
+    Layout = "~/Views/Shared/_LayoutDienDan.cshtml";
+}
+<div class="underMenu">
+    <div class="col-md-9 hidden-sm hidden-xs col-lg-9" style="padding: 0;">
+        <ul class="breadcrumb">
+            <li><a href="/index.html">TRANG CHỦ</a></li>
+            <li><a href="/tra-cuu-csdl.html">HỆ THỐNG CSDL</a></li>
+            <li><a href="/diendan/index.html">DIỄN ĐÀN KTXD</a></li>
+        </ul>
+    </div>
+    <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3" style="padding: 0;line-height: 32px; padding-right: 16px;">
+        <div id="clock" class="ngay-hien-tai"></div>
+    </div>
+</div>
+<div class="row diendan">
+    <div class="box box-primary">
+        <div class="box-header">
+            <h4>Tìm kiếm: @ViewBag.Search</h4>
+        </div>
+        <div class="box-body">
+            @foreach (var item in Model.Items)
+            {
+                <div class="baiviet">
+                    <div class="dd-avatar">
+                        @if (string.IsNullOrWhiteSpace(item.Avatar))
+                        {
+                            <i class="far fa-comments"></i>
+                        }
+                        else
+                        {
+                            <img src="@item.Avatar" />
+                        }
+                    </div>
+                    <div class="bv-tieude">
+                        <p><a href="/diendan/@(item.Alias).bv-@(item.Id).html">@item.Ten</a></p>
+                        <span>@item.TenTaiKhoanTao - @(item.UpdatedDate?.ToString("dd/MM/yyyy"))</span>
+                    </div>
+                    <div class="structItem-cell structItem-cell--meta" title="First message reaction score: 7">
+                        <dl class="pairs pairs--justified">
+                            <dt>Trả lời</dt>
+                            <dd>@item.SoBinhLuan</dd>
+                        </dl>
+                        <dl class="pairs pairs--justified structItem-minor">
+                            <dt>Đọc</dt>
+                            <dd>@item.View</dd>
+                        </dl>
+                    </div>
+                    <div class="dd-binhluan">
+                        <div class="bl-tk text-right">
+                            <p>@(item.BinhLuans.FirstOrDefault()?.UpdatedDate?.ToString("dd/MM/yyyy"))</p>
+                            <p>@(item.BinhLuans.FirstOrDefault()?.TenTaiKhoanTao)</p>
+                        </div>
+                        <div class="bl-avatar">
+                            @if (string.IsNullOrWhiteSpace(item.BinhLuans.FirstOrDefault()?.Avatar))
+                            {
+                                @*<i class="far fa-comments"></i>*@
+                            }
+                            else
+                            {
+                                <img src="@(item.BinhLuans.FirstOrDefault()?.Avatar)" />
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 text-right">
+            <nav aria-label="...">
+                @if (Model.TotalPages > 1)
+                {
+                    var startPageIndex = Math.Max(1, Model.Page - Model.MaxPages / 2);
+                    var endPageIndex = Math.Min(Model.TotalPages, Model.Page + Model.MaxPages / 2);
+                    <ul class="pagination">
+                        @if (Model.Page > 1)
+                        {
+                            <li>
+                                <a href="?page=@(Model.Page-1)" aria-label="Previous">
+                                    &laquo;
+                                </a>
+                            </li>
+                        }
+
+                        @for (int i = startPageIndex; i <= endPageIndex; i++)
+                        {
+                            if (Model.Page == i)
+                            {
+                                <li class="active"><a href="?page=@i" title="Trang @i">@i</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="?page=@i" title="Trang @i">@i</a></li>
+                            }
+                        }
+                        @if (Model.Page < Model.TotalPages)
+                        {
+                            <li>
+                                <a href="?page=@(Model.Page+1)" aria-label="Next">
+                                    &raquo;
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                }
+            </nav>
+        </div>
+    </div>
+</div>

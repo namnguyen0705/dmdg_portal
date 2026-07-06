@@ -1,0 +1,58 @@
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow()" (onHidden)="handler()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Thêm video</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" *ngIf="entity">
+          <div class="box-body">
+            <div class="row">
+              <div class="form-group">
+                <label class="col-sm-2 control-label">Đường dẫn </label>
+                <div class="col-sm-10">
+                  <textarea type="text" [(ngModel)]="entity.Url" name="urlString" class="form-control" required
+                    rows="6"></textarea>
+                </div>
+              </div>
+              <!-- <div class="form-group">
+                <label class="col-sm-2 control-label">Độ rộng </label>
+                <div class="col-sm-4">
+                  <input type="text" [(ngModel)]="entity.Width" name="iframeWidth" class="form-control" />
+                </div>
+                <label class="col-sm-2 control-label">px</label>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label">Độ cao </label>
+                <div class="col-sm-4">
+                  <input type="text" [(ngModel)]="entity.Height" name="iframeHeight" class="form-control" />
+                </div>
+                <label class="col-sm-2 control-label">px</label>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label">Vị trí </label>
+                <div class="col-sm-4">
+                  <ng-select2 *ngIf="aligns?.length > 0" class="select-chon" name="align" [data]="aligns"
+                    [width]="'100%'" [(ngModel)]="entity.Align">
+                  </ng-select2>
+                </div>
+              </div> -->
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right image-page">
+            <button (click)="SaveChaged()" class="btn btn-success btn-sm" [disabled]="!addEditForm.form.valid">Nhúng video</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>

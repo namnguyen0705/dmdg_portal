@@ -1,0 +1,7 @@
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 280px);
+}
+
+.box-chieu-cao>.box-body {
+  height: calc(100vh - 250px);
+}

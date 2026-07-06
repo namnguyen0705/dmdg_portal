@@ -1,0 +1,147 @@
+.thumbnail {
+  margin-bottom: 0px;
+}
+
+.column-image {
+  /* height: 100px; */
+  width: 100px;
+}
+
+.column-function {
+  width: 30px;
+}
+
+.column-function i {
+  font-size: 18px;
+  color: red;
+}
+
+.column-sort {
+  width: 100px;
+}
+
+.table-image {
+  height: 450px;
+}
+.name{
+  min-width: 100px;
+  width: 300px;
+}
+.column-don-gia {
+  width: 100px;
+  text-align: right;
+}
+
+.column-trang-thai {
+  width: 100px;
+}
+
+.sothutu {
+  width: 40px;
+}
+
+.viewcount {
+  width: 100px;
+}
+
+.datetime {
+  width: 100px;
+}
+
+.tendanhmuc {
+  width: 90px;
+}
+.box-chieu-cao-table-fix .table thead tr {
+  width: 100%;
+}
+/* .box-chieu-cao .table tbody {
+  height: calc(100vh - 248px);
+  scrollbar-width: thin;
+} */
+.box-chieu-cao-table-fix .table tbody{
+  position: initial;
+}
+/* .box-chieu-cao>.box-body {
+  height: calc(100vh - 190px);
+} */
+.vi-pham {
+  color: red;
+}
+
+.khong-vi-pham {
+  color: green;
+}
+
+.vipham-content {
+  height: calc(100% - 75px);
+  padding: 10px;
+  margin-bottom: 0;
+  overflow: scroll;
+}
+
+/* .vipham-content ul li {
+  font-size: 16px;
+} */
+.nguoigui,.datetime{
+  width: 120px;
+}
+.box-chieu-cao-table-fix > .box-body-table-fix {
+  height: calc(100vh - 160px);
+}
+.table-freezing{
+  width:1900px; max-width: initial; border-collapse: separate;
+      border-spacing: 0;
+}
+.table-freezing th{
+  top:0;
+  position: -webkit-sticky;
+  position: sticky;
+  background: #FFF;
+  z-index: 801;
+}
+th.stick-col{
+  z-index: 802 !important;
+}
+td.stick-col{
+  z-index: 800;
+}
+.stick-col{
+  position: sticky;
+  background: #FFF;
+}
+.stick-col1{
+  left: 0px;
+}
+.stick-col2{
+  left: 40px;
+}
+.stick-col3{
+  left: 80px;
+}
+.stick-col4{
+  left: 200px;
+}
+.col30{
+  width: 30px;
+}
+.col40{
+  width: 40px;
+}
+.col80{
+  width: 80px;
+}
+.col100{
+  width: 100px;
+}
+.col120{
+  width: 120px;
+}
+.col250{
+  width: 250px;
+}
+.col320{
+  width: 320px;
+}
+.mota{
+  width: auto;
+}

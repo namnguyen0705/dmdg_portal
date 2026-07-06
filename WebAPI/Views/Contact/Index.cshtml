@@ -1,0 +1,118 @@
+﻿@model WebAPI.Models.PortalContactViewModel
+@{
+    ViewBag.Title = "Liên hệ";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+@using BotDetect.Web.Mvc;
+<link href="@BotDetect.Web.CaptchaUrls.Absolute.LayoutStyleSheetUrl"
+      rel="stylesheet" type="text/css" />
+<link href="~/Content/captcha.css" rel="stylesheet" type="text/css" />
+@{
+    MvcCaptcha sampleCaptcha = new MvcCaptcha("sampleCaptcha");
+    sampleCaptcha.UserInputID = "CaptchaCode";
+}
+<style>
+    #map {
+        height: 350px;
+    }
+
+    .google-map-wrapper {
+        margin-top: 10px;
+    }
+
+    text-danger {
+        color: #ff0000c2;
+        font-size: 12px;
+        font-style: italic;
+    }
+    .lien-he-gui-btn {
+        padding-left: 100px;
+    }
+    .khung-lien-he {
+        float: right;
+        width: 46%;
+    }
+</style>
+<input type="hidden" id="hidAddress" value="@Model.ContactDetail.Name<br />Điện thoại:@Model.ContactDetail.Phone <br>Địa chỉ: @Model.ContactDetail.Address" />
+<input type="hidden" id="hidLat" value="@Model.ContactDetail.Lat" />
+<input type="hidden" id="hidLng" value="@Model.ContactDetail.Lng" />
+<input type="hidden" id="hidName" value="@Model.ContactDetail.Name" />
+<div class="box-tintuc-header">
+    <h4>Liên hệ</h4>
+</div>
+<div class="gui-y-kien">
+    @using (Html.BeginForm("SendContact", "Contact", FormMethod.Post, new { enctype = "multipart/form-data", autocomplete = "off", novalidate = true }))
+    {
+        @Html.AntiForgeryToken()
+        if (ViewData["SuccessMsg"] != null)
+        {
+            <div class="alert alert-success text-center" role="alert">
+                <strong>Cảm ơn bạn. </strong> Chúng tôi sẽ liên hệ lại với bạn.
+                <br />Chúng tôi sẽ liên hệ lại sớm nhất có thể.
+            </div>
+        }
+        if (ViewData["CaptchaErr"] != null)
+        {
+            <div class="text-danger showerror" role="alert">
+                @ViewBag.CaptchaErr
+            </div>
+        }
+        @*if (ViewData["SuccessMsg"] != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    <strong>Cảm ơn bạn. </strong> Chúng tôi sẽ liên hệ lại với bạn.
+                    <br />Chúng tôi sẽ liên hệ lại sớm nhất có thể.
+                </div>
+            }*@
+        @*@Html.ValidationSummary(false, "", new { @class = "error" })*@
+        ;
+        <div class="form-group">
+            <label>Họ tên <span class="error">*</span></label>
+            @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @placeholder = "Nhập tên của bạn", @required = "true" })
+            @Html.ValidationMessageFor(model => model.Name, "", "text-danger")
+        </div>
+        <div class="form-group">
+            <label>Điện thoại <span class="error">*</span></label>
+            @Html.TextBoxFor(model => model.Phone, new { @class = "form-control numberValidate", @placeholder = "Nhập số điện thoại", @required = "true" })
+            @Html.ValidationMessageFor(model => model.Phone, "", "text-danger")
+        </div>
+        <div class="form-group">
+            <label>Email <span class="error">*</span></label>
+            @Html.TextBoxFor(model => model.Email, new { @class = "form-control noWhite", @placeholder = "Nhập địa chỉ email", @required = "true" })
+            @Html.ValidationMessageFor(model => model.Email, "", "text-danger")
+        </div>
+        <div class="form-group">
+            <label for="comment">Nội dung:</label>
+            @Html.TextAreaFor(model => model.Message, new { @class = "form-control", @rows = "5", @placeholder = "Nội dung" })
+            @Html.ValidationMessageFor(model => model.Message, "", "text-danger")
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label" style="padding-left: 0;">Mã kiểm tra</label>
+            <div class="col-sm-4 ">
+                @Html.Captcha(sampleCaptcha)
+                @Html.TextBox("CaptchaCode")
+            </div>
+            <div class="col-sm-6 khung-lien-he" >
+                <div class="lien-he-gui-btn">
+                    <button type="submit" class="btn btn-default">Gửi</button>
+                </div>
+                <div class="lien-he-luu-y" style="padding-left: 80px;">
+                    <i> Lưu ý: Các trường có dấu <span class="error"> * </span> bắt buộc phải nhập.</i>
+                </div>
+            </div>
+        </div>
+            <div class="clearfix" style="padding: 5px;"> </div>
+            }
+        </div>
+        <div class="box-tintuc-header">
+            <h4>Bản đồ</h4>
+        </div>
+        <!-- Google Map -->
+        <div class="google-map-wrapper">
+            <div id="map" class="google-map"></div>
+        </div>
+        <!--// Google Map -->
+        @section footerJS{
+            <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAk3Eeu6MXm1Y6qil2hO6j89kckY5nnSTo"></script>
+            <script src="~/Scripts/contactmap.js"></script>
+        }

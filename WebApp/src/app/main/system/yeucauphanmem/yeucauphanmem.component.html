@@ -1,0 +1,323 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-4">
+        <h3 class="box-title">Danh sách yêu cầu phần mềm</h3>
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            name="filter"
+            (keyup.enter)="loadYeuCauPhanMem(1)"
+            [(ngModel)]="filter"
+            placeholder="Từ khóa"
+          />
+          <span class="input-group-btn">
+            <button
+              class="btn btn-info btn-flat btn-sm"
+              type="button"
+              (click)="loadYeuCauPhanMem(1)"
+            >
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <button
+          *ngIf="_authenService.hasPermission('YEUCAUPHANMEM', 'update')"
+          class="btn btn-primary btn-sm"
+          (click)="showEditYeuCauPhanMem()"
+          [disabled]="!flagEdit"
+        >
+          <i class="fa fa-edit"></i> Duyệt
+        </button>
+        <button
+          *ngIf="_authenService.hasPermission('YEUCAUPHANMEM', 'delete')"
+          class="btn btn-danger btn-sm"
+          (click)="deleteYeuCauPhanMem()"
+          [disabled]="!flagDelete"
+        >
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <div class="box-body table-responsive no-padding">
+      <table class="table table-bordered table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="table-checkbox">
+              <label class="custom-checkbox">
+                <input
+                  type="checkbox"
+                  name="all"
+                  [checked]="isAllChecked()"
+                  (change)="checkAll($event)"
+                />
+                <span class="helping-el"></span>
+              </label>
+            </th>
+            <th>Tiêu đề</th>
+            <th>Nội dung</th>
+            <th class="column-trang-thai">Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of listYeuCauPhanMems" (click)="ClickRow(item)">
+            <td class="table-checkbox">
+              <label class="custom-checkbox">
+                <input
+                  type="checkbox"
+                  value="{{ item.Id }}"
+                  [ngModel]="item.Checked"
+                  disabled
+                />
+                <span class="helping-el"></span>
+              </label>
+            </td>
+            <td>{{ item.Ten }}</td>
+            <td>
+              <div [innerHTML]="item.NoiDung"></div>
+            </td>
+            <td class="column-trang-thai">
+              <span
+                [ngClass]="
+                  item.Status ? 'label label-success' : 'label label-danger'
+                "
+                >{{ item.Status ? "Đã duyệt" : "Chưa duyệt" }}</span
+              >
+            </td>
+          </tr>
+          <tr *ngIf="listYeuCauPhanMems?.length == 0">
+            <td colspan="5">Không có bản ghi được tìm thấy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- /.box-body -->
+
+  <div class="box-footer no-padding">
+    <div
+      *ngIf="listYeuCauPhanMems?.length > 0"
+      class="col-md-12 footer-phantrang"
+    >
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination
+              [boundaryLinks]="true"
+              [itemsPerPage]="pageSize"
+              (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow"
+              [maxSize]="maxSize"
+              [(ngModel)]="pageIndex"
+              class="pagination-sm"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- /.box -->
+</div>
+
+<!-- Modal them va sua -->
+<div
+  ngDraggable
+  [handle]="myHandle"
+  bsModal
+  #modalAddEdit="bs-modal"
+  class="modal fade modal-mg-top-80"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+  aria-hidden="true"
+  (onShown)="onShow($event)"
+  [config]="{ backdrop: 'static' }"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Yêu cầu phần mềm</h4>
+        <button
+          type="button"
+          class="close pull-right"
+          (click)="modalAddEdit.hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form
+          class="form-horizontal"
+          novalidate
+          #addEditForm="ngForm"
+          (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entityYeuCauPhanMem"
+        >
+          <div class="box-body">
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tài khoản</label>
+              <div class="col-sm-4">
+                <input
+                  type="text"
+                  value="{{ entityYeuCauPhanMem.AppUser?.UserName }}"
+                  name="UserName"
+                  class="form-control"
+                  placeholder=""
+                  [readonly]="true"
+                />
+              </div>
+              <label class="col-sm-2 control-label">Họ và tên</label>
+              <div class="col-sm-4">
+                <input
+                  type="text"
+                  value="{{ entityYeuCauPhanMem.AppUser?.FullName }}"
+                  name="FullName"
+                  class="form-control"
+                  placeholder=""
+                  [readonly]="true"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Điện thoại</label>
+              <div class="col-sm-4">
+                <input
+                  type="text"
+                  value="{{ entityYeuCauPhanMem.AppUser?.PhoneNumber }}"
+                  name="PhoneNumber"
+                  class="form-control"
+                  placeholder=""
+                  [readonly]="true"
+                />
+              </div>
+              <label class="col-sm-2 control-label">Email</label>
+              <div class="col-sm-4">
+                <input
+                  type="text"
+                  value="{{ entityYeuCauPhanMem.AppUser?.Email }}"
+                  name="Email"
+                  class="form-control"
+                  placeholder=""
+                  [readonly]="true"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Địa chỉ</label>
+              <div class="col-sm-10">
+                <input
+                  type="text"
+                  value="{{ entityYeuCauPhanMem.AppUser?.Address }}"
+                  name="Address"
+                  class="form-control"
+                  placeholder=""
+                  [readonly]="true"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tên yêu cầu</label>
+              <div class="col-sm-10">
+                <input
+                  type="text"
+                  [(ngModel)]="entityYeuCauPhanMem.Ten"
+                  name="Ten"
+                  class="form-control"
+                  placeholder=""
+                  [readonly]="true"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Nội dung</label>
+              <div class="col-sm-10">
+                <div [innerHTML]="entityYeuCauPhanMem.NoiDung"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Phần mềm cũ</label>
+              <div class="col-sm-10">
+                <div class="row">
+                  <div
+                    class="col-sm-6"
+                    *ngFor="let item of entityYeuCauPhanMem.PhanMemCus"
+                  >
+                    <label class="custom-checkbox">
+                      <input
+                        type="checkbox"
+                        [checked]="item.Checked"
+                        name="phanmemcu"
+                        disabled
+                      />
+                      <span class="helping-el"></span> {{ item.Ten }}
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Yêu cầu</label>
+              <div class="col-sm-10">
+                <div class="row">
+                  <div
+                    class="col-sm-6"
+                    *ngFor="let item of entityYeuCauPhanMem.PhanMems"
+                  >
+                    <label class="custom-checkbox">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="item.Checked"
+                        name="yeucau{{ item.Id }}"
+                      />
+                      <span class="helping-el"></span> {{ item.Ten }}
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              [disabled]="!addEditForm.form.valid"
+            >
+              <i class="fa fa-save"></i> Đồng ý
+            </button>
+            <button
+              type="button"
+              (click)="modalAddEdit.hide()"
+              class="btn btn-danger btn-sm"
+            >
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>

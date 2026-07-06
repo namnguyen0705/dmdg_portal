@@ -1,0 +1,11 @@
+.upload-date {
+  width: 150px;
+}
+
+.box-chieu-cao>.box-body {
+  height: calc(100vh - 114px) !important;
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 150px) !important;
+}

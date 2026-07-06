@@ -1,0 +1,31 @@
+.thumbnail {
+  margin-bottom: 0px;
+}
+
+.column-image {
+  width: 80px;
+}
+
+.column-don-gia {
+  width: 50px;
+}
+
+.column-sort {
+  width: 100px;
+}
+
+.column-trang-thai {
+  width: 100px;
+}
+
+.mota {
+  width: 200px;
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 211px);
+}
+
+.column-ten {
+  width: 170px;
+}

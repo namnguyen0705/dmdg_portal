@@ -1,0 +1,71 @@
+﻿
+@*@{
+    ViewBag.Title = "PrintPost";
+    Layout = "~/Views/Shared/_LayoutTraCuu.cshtml";
+}
+
+<h2>PrintPost</h2>*@
+@model WebAPI.Models.Web.PrintViewGTTModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@Model.PostViewModel.Name</title>
+    <link href="~/Content/print.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <div class="header">
+            <div class="logo">
+                <img src="@Model.ContactDetailViewModel.Logo" />
+            </div>
+            <div class="ten-cty">
+                <p>@Model.ContactDetailViewModel.Office</p>
+                <h2>@Model.ContactDetailViewModel.Name</h2>
+                <p>@Model.ContactDetailViewModel.TenTiengAnh</p>
+            </div>
+        </div>
+    </header>
+    <div class="noi-dung-detail">
+        <h2 class="detail-tieude">@Model.PostViewModel.Name</h2>
+        <div>@Model.PostViewModel.CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy - HH:mm")</div>
+        <div class="col-md-12" style="padding:0;">
+            <div class="col-md-4" style="padding:0;">
+                Ngày ban hành:   @if (Model.PostViewModel.NgayBanHanh != null)
+                {
+                    @DateTime.Parse(Model.PostViewModel.NgayBanHanh.ToString()).ToString("dd/MM/yy")
+                }
+            </div>
+            <div class="col-md-8" style="padding:0;">Đơn vị báo giá: @Model.PostViewModel.FullName</div>
+        </div>
+        <div>@Html.Raw(Model.PostViewModel.Content)</div>
+        <div>
+            @if (Model.PostViewModel.FilePath != "")
+            {
+                string url = Request.Url.PathAndQuery.Length > 1 ? Request.Url.AbsoluteUri.Replace(Request.Url.PathAndQuery, string.Empty) : "";
+                string linkPreview = "http://cuckinhtexd.gov.vn" + Model.PostViewModel.FilePath;
+                if (url.Contains("https:"))
+                {
+                    linkPreview = "https://cuckinhtexd.gov.vn" + Model.PostViewModel.FilePath;
+                }
+                <iframe src="https://docs.google.com/viewer?embedded=true&url=@linkPreview" frameborder="0" style="width:100%;height:600px"></iframe>
+
+                <div class="col-md-12" style="padding:0;">
+                    Tập tin đính kèm:
+                    @{
+                        var arr = Model.PostViewModel.FilePath.Split('/');
+                        var tenTapTin = arr[arr.Length - 1];
+                        <a href="@Model.PostViewModel.FilePath" target="_blank">@tenTapTin</a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</body>
+</html>
+

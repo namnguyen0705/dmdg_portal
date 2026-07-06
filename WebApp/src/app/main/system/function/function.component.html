@@ -1,0 +1,518 @@
+<div class="row box-chieu-cao">
+  <div class="col-xs-12 col-sm-12 col-sm-12 box-chuc-nang">
+    <div class="box">
+      <div class="box-header with-border">
+        <div class="row">
+          <div class="col-md-4">
+            <h3 class="box-title">Chức năng</h3>
+          </div>
+          <div class="col-md-3">
+            <ng-select2
+              class="select-chon"
+              name="nhomquyen"
+              [data]="allRoles"
+              [width]="'100%'"
+              [(ngModel)]="IdRole"
+              [placeholder]="'Chức công ty...'"
+              required
+              (valueChanged)="ChangedNhomQuyen($event)"
+            ></ng-select2>
+          </div>
+          <div class="col-md-5 text-right">
+            <button
+              *ngIf="_authenService.hasPermission('FUNCTION', 'read')"
+              class="btn btn-info btn-sm"
+              (click)="showPermission()"
+              [disabled]="
+                IdRole == '' ||
+                !_authenService.hasPermission('FUNCTION', 'create')
+              "
+            >
+              <i class="fa fa-lock" aria-hidden="true"></i> Phân quyền
+            </button>
+            <button
+              *ngIf="_authenService.hasPermission('FUNCTION', 'create')"
+              class="btn btn-success btn-sm"
+              (click)="showAddModal()"
+            >
+              <i class="fa fa-plus" aria-hidden="true"></i> Thêm
+            </button>
+            <button
+              *ngIf="_authenService.hasPermission('FUNCTION', 'update')"
+              class="btn btn-primary btn-sm"
+              (click)="showEditModal()"
+            >
+              <i class="fa fa-edit" aria-hidden="true"></i> Sửa
+            </button>
+            <button
+              *ngIf="_authenService.hasPermission('FUNCTION', 'delete')"
+              class="btn btn-danger btn-sm"
+              (click)="delete()"
+            >
+              <i class="fa fa-trash" aria-hidden="true"></i> Xóa
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- /.box-header -->
+      <div class="box-body">
+        <table class="table table-bordered table-striped table-hover">
+          <thead>
+            <tr>
+              <th class="table-checkbox"></th>
+              <th>Tên chức năng</th>
+              <!-- <th>Đường dẫn</th> -->
+              <th>Sắp xếp</th>
+              <th class="column-trang-thai">Menu</th>
+              <th class="column-so-thu-tu">Thêm</th>
+              <th class="column-so-thu-tu">Sửa</th>
+              <th class="column-so-thu-tu">Xóa</th>
+              <th class="column-so-thu-tu">Xem</th>
+              <th class="column-trang-thai">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let item of _functions"
+              [ngClass]="item.expanded ? '' : 'table-row-an'"
+              (click)="ClickRow(item)"
+            >
+              <td class="table-checkbox">
+                <label class="container-radio">
+                  <input
+                    type="radio"
+                    name="radio"
+                    [checked]="item.Checked"
+                    (click)="chucnang = item"
+                  />
+                  <span class="checkmark"></span>
+                </label>
+              </td>
+              <td style="padding-left: 20px">
+                <div [ngStyle]="{ 'margin-left': item?.level + 'px' }">
+                  <i
+                    *ngIf="item.children"
+                    [ngClass]="
+                      item.parentExpanded
+                        ? 'fa fa-caret-down'
+                        : 'fa fa-caret-right'
+                    "
+                    (click)="Expanded(item)"
+                    style="cursor: pointer"
+                  ></i>
+                  {{ item.Name }}
+                </div>
+              </td>
+              <!-- <td>
+                {{item.URL}}
+              </td> -->
+              <td>
+                {{ item.DisplayOrder }}
+              </td>
+              <td class="column-trang-thai">
+                <span
+                  [class]="
+                    item.Menu
+                      ? 'label label-success cls-status-label'
+                      : 'label label-danger cls-status-label'
+                  "
+                >
+                  {{ item.Menu ? "Kích hoạt" : "Khóa" }}
+                </span>
+              </td>
+              <td class="column-so-thu-tu">
+                <i *ngIf="item.Them" class="fa fa-check-square-o"></i>
+              </td>
+              <td class="column-so-thu-tu">
+                <i *ngIf="item.Sua" class="fa fa-check-square-o"></i>
+              </td>
+              <td class="column-so-thu-tu">
+                <i *ngIf="item.Xoa" class="fa fa-check-square-o"></i>
+              </td>
+              <td class="column-so-thu-tu">
+                <i *ngIf="item.Xem" class="fa fa-check-square-o"></i>
+              </td>
+              <td class="column-trang-thai">
+                <span
+                  [class]="
+                    item.Status
+                      ? 'label label-success cls-status-label'
+                      : 'label label-danger cls-status-label'
+                  "
+                >
+                  {{ item.Status ? "Kích hoạt" : "Khóa" }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- /.box-body -->
+    </div>
+    <!-- /.box -->
+  </div>
+  <!-- /.col -->
+</div>
+
+<!-- Model them va sua -->
+<div
+  ngDraggable
+  [handle]="myHandle1"
+  bsModal
+  #modalAddEdit="bs-modal"
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+  aria-hidden="true"
+  (onShown)="onShow($event)"
+  [config]="{ backdrop: 'static' }"
+>
+  <div class="modal-dialog modal-cl">
+    <div class="modal-content">
+      <div #myHandle1 class="modal-header">
+        <h4 class="modal-title pull-left">Chức năng</h4>
+        <button
+          type="button"
+          class="close pull-right"
+          (click)="modalAddEdit.hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form
+          class="form-horizontal"
+          novalidate
+          #addEditForm="ngForm"
+          (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entity"
+        >
+          <div class="box-body">
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-3 control-label"
+                >Mã chức năng</label
+              >
+              <div class="col-sm-9">
+                <input
+                  type="text"
+                  #id="ngModel"
+                  [disabled]="editFlg"
+                  [(ngModel)]="entity.IdFunction"
+                  required
+                  name="id"
+                  class="form-control"
+                  placeholder="Nhập mã chức năng"
+                  focus
+                />
+                <small
+                  [hidden]="id.valid || (id.pristine && !addEditForm.submitted)"
+                  class="text-danger"
+                >
+                  Bạn phải nhập mã chức năng
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-3 control-label"
+                >Tên chức năng</label
+              >
+              <div class="col-sm-9">
+                <input
+                  type="text"
+                  #name="ngModel"
+                  [(ngModel)]="entity.Name"
+                  required
+                  minlength="3"
+                  name="name"
+                  class="form-control"
+                  placeholder="Nhập tên chức năng"
+                  focus
+                />
+                <small
+                  [hidden]="
+                    name.valid || (name.pristine && !addEditForm.submitted)
+                  "
+                  class="text-danger"
+                >
+                  Bạn phải nhập tên ít nhất 3 ký tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-3 control-label"
+                >Thứ tự</label
+              >
+              <div class="col-sm-9">
+                <input
+                  type="number"
+                  #displayOrder="ngModel"
+                  [(ngModel)]="entity.DisplayOrder"
+                  required
+                  name="displayOrder"
+                  class="form-control"
+                  placeholder="Nhập thứ tự hiển thị"
+                />
+                <small
+                  [hidden]="
+                    displayOrder.valid ||
+                    (displayOrder.pristine && !addEditForm.submitted)
+                  "
+                  class="text-danger"
+                >
+                  Bạn phải nhập đường dẫn
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-3 control-label"
+                >Đường dẫn</label
+              >
+              <div class="col-sm-9">
+                <input
+                  type="text"
+                  #url="ngModel"
+                  [(ngModel)]="entity.Url"
+                  required
+                  name="url"
+                  class="form-control"
+                  placeholder="Nhập đường dẫn"
+                />
+                <small
+                  [hidden]="
+                    url.valid || (url.pristine && !addEditForm.submitted)
+                  "
+                  class="text-danger"
+                >
+                  Bạn phải nhập đường dẫn
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-3 control-label"
+                >Chức năng cha</label
+              >
+              <div class="col-sm-9">
+                <select
+                  class="form-control select2"
+                  name="parentId"
+                  [(ngModel)]="entity.ParentId"
+                >
+                  <option value="">--Chọn chức năng cha--</option>
+                  <option *ngFor="let x of _functions" [value]="x.IdFunction">
+                    {{ x.Name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-3 control-label"
+                >Hiện thị menu</label
+              >
+              <div class="col-sm-9">
+                <label>
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="entity.Menu"
+                    name="menu"
+                  />
+                  Kích hoạt
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-3 control-label"
+                >Icon</label
+              >
+              <div class="col-sm-9">
+                <input
+                  type="text"
+                  #iconCss="ngModel"
+                  [(ngModel)]="entity.IconCss"
+                  name="iconCss"
+                  class="form-control"
+                  placeholder="Nhập biểu tượng hiển thị"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-3 control-label">Màu Icon</label>
+              <div class="col-sm-9">
+                <input
+                  [value]="entity.Color"
+                  [style.background]="entity.Color"
+                  [(colorPicker)]="entity.Color"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-3 control-label"
+                >Trạng thái</label
+              >
+              <div class="col-sm-9">
+                <label>
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="entity.Status"
+                    name="status"
+                    #status="ngModel"
+                  />
+                  Kích hoạt
+                </label>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button
+              type="submit"
+              class="btn btn-success btn-sm"
+              [disabled]="!addEditForm.form.valid"
+            >
+              <i class="fa fa-check" aria-hidden="true"></i> Đồng ý
+            </button>
+            <button
+              type="button"
+              (click)="modalAddEdit.hide()"
+              class="btn btn-danger btn-sm"
+            >
+              <i class="fa fa-times" aria-hidden="true"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Permission popup-->
+
+<div
+  ngDraggable
+  [handle]="myHandle"
+  bsModal
+  #permissionModal="bs-modal"
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-cl">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Phân quyền cho chức năng</h4>
+        <button
+          type="button"
+          class="close pull-right"
+          (click)="permissionModal.hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form
+          class="form-horizontal form-label-left input_mask"
+          novalidate
+          #permissionForm="ngForm"
+          (ngSubmit)="savePermission(permissionForm.valid, _permission)"
+        >
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Chức năng</th>
+                <th>Quyền được làm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let permission of _permission">
+                <td>
+                  {{ chucnang.Name }}
+                </td>
+                <td>
+                  <div class="checkbox">
+                    <label>
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="permission.CanRead"
+                        [name]="permission.id"
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                      Xem
+                    </label>
+                  </div>
+                  <div class="checkbox">
+                    <label>
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="permission.CanCreate"
+                        [name]="permission.id"
+                        name="status"
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                      Thêm
+                    </label>
+                  </div>
+                  <div class="checkbox">
+                    <label>
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="permission.CanUpdate"
+                        [name]="permission.id"
+                        name="status"
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                      Sửa
+                    </label>
+                  </div>
+                  <div class="checkbox">
+                    <label>
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="permission.CanDelete"
+                        [name]="permission.id"
+                        name="status"
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                      Xóa
+                    </label>
+                  </div>
+                  <!-- <div class="checkbox">
+                    <label>
+                      <input type="checkbox" [(ngModel)]="permission.CanGet" [name]="permission.id" name="status" [ngModelOptions]="{standalone: true}"> Get
+                    </label>
+                  </div> -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ln_solid"></div>
+          <div class="form-group">
+            <div class="col-md-12 col-sm-12 col-xs-12 text-center">
+              <button
+                type="submit"
+                class="btn btn-success btn-sm"
+                [disabled]="!permissionForm.form.valid"
+              >
+                Cập nhật
+              </button>
+              <button
+                type="button"
+                (click)="permissionModal.hide()"
+                class="btn btn-primary btn-sm"
+              >
+                Hủy bỏ
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>

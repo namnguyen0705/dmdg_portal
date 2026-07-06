@@ -1,0 +1,125 @@
+﻿@model WebAPI.Models.Web.PostDetailViewModel
+@{
+    ViewBag.Title = Model.Post.Name;
+    ViewBag.MetaKeywords = Model.Post.MetaKeyword;
+    ViewBag.MetaDescription = Model.Post.Description;
+    ViewBag.MetaImage = Model.Post.Image;
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+<div class="box-tintuc-header">
+    <p class="detail-duong-dan">
+        <a href="/index.html">Trang chủ</a> /
+        <a href="/tin-tuc/tin-tuc.html">Tin tức</a> /
+        <a href="/tin-tuc/@(Model.PostCategory.Alias).tt-@(Model.PostCategory.Id).html">@Model.PostCategory.Name</a>
+    </p>
+    @*<h4>@Model.PostCategory.Name</h4>*@
+</div>
+<h4 class="detail-tieude">@Model.Post.Name</h4>
+<div class="row detail-in-view">
+    <div class="col-md-12">
+        <ul class="control-detail-post">
+            <li>@Model.Post.CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy - HH:mm")</li>
+            <li><i class="fa fa-eye"></i><span class="hiddenMobile">Lượt xem: </span>@Model.Post.ViewCount </li>
+            <li class="hiddenAfter"><a href="/tin-tuc/print-@(Model.Post.Id).html" target="_blank"><i class="fa fa-print"></i><span class="hiddenMobile">In bài viết</span></a></li>
+            <li>Cỡ chữ: <a href="javascript:void(0)" id="idtangsize">A+</a> <a href="javascript:void(0)" id="idgiamsize">A-</a></li>
+        </ul>
+    </div>
+</div>
+<div class="noi-dung-detail">
+    @Html.Raw(Model.Post.Content)
+</div>
+<div class="share text-right">
+    <div class="instagram">
+        <a href="https://www.instagram.com/?hl=vi" target="_blank"><i class="fab fa-instagram-square"></i> Instagram</a>
+    </div>
+    <div class="fb-share-button" data-href="@Request.Url.ToString()" data-layout="button" data-size="small" data-mobile-iframe="true">
+        <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fplugins%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Chia sẻ</a>
+    </div>
+    <div class="a2a_kit a2a_default_style">
+        <a class="a2a_button_twitter_tweet"></a>
+    </div>
+</div>
+<div class="row binh-luan">
+    <input id="txtidpost" hidden value="@Model.Post.Id" />
+    <form id="frmbinhluan">
+        <div class="col-lg-4">
+            <div class="form-group">
+                <span class="error">*</span><input type="text" required class="form-control" id="txtfullname" placeholder="Họ tên của bạn">
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="form-group">
+                <span class="error">*</span><input type="email" required class="form-control" id="txtemail" placeholder="Email của bạn">
+            </div>
+        </div>
+        <div class="col-lg-6"></div>
+        <div class="col-lg-12">
+            <div class="form-group">
+                <span class="error">*</span><textarea id="txtcontent" class="form-control" required rows="3" placeholder="Bình luận của bạn"></textarea>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="form-group">
+                <div class="g-recaptcha" data-sitekey="6LeNhb0eAAAAADq2imrF8AP3R7N5oJ_UIp9SJVrI"></div>
+            </div>
+        </div>
+        <div class="col-lg-12 text-left">
+            <button id="btnguibinhluan" type="button" class="btn btn-primary btn-sm">Gửi bình luận</button>
+        </div>
+    </form>
+    <div id="viewcommentss" class="col-lg-12 hidden">
+        <div class="alert alert-success" role="alert">
+            <strong>Cảm ơn bạn đã gửi bình luận!</strong>
+            <br />Chúng tôi sẽ kiểm duyệt nội dung trước khi được hiển thị.
+        </div>
+    </div>
+</div>
+<div class="binh-luan">
+    <div class="binh-luan-header">
+        <span>Có @Model.TotalComment bình luận</span>
+    </div>
+    <ul class="media-list">
+        @foreach (var item in Model.ListComments)
+        {
+            <li class="media">
+                <div class="media-left">
+                    <a href="#">
+                        <img class="media-object" src="/assets/img/no-avt.png" alt="@item.FullName">
+                    </a>
+                </div>
+                <div class="media-body">
+                    <h4 class="media-heading">@item.FullName - <abbr class="timeago" title="@item.CreatedDate"></abbr></h4>
+                    @item.Content
+                </div>
+            </li>
+        }
+    </ul>
+</div>
+<div class="box-tintuc-footer">
+    <h4>Các bài liên quan</h4>
+    <ul>
+        @foreach (var item in Model.RelatedPosts)
+        {
+            <li><a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">@item.Name</a> <span class="date-ngay">(@item.CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy HH:mm"))</span></li>
+        }
+    </ul>
+</div>
+
+@section footerJS
+{
+    <script src='https://www.google.com/recaptcha/api.js' type="text/javascript"></script>
+    <script src="~/Scripts/jquery.validate.js"></script>
+    <script src="~/Scripts/comment.js"></script>
+    <script src="~/Scripts/jquery.timeago.js"></script>
+    <script>
+        jQuery(document).ready(function () {
+            jQuery("abbr.timeago").timeago();
+        });
+    </script>
+    <script src="~/Scripts/resizefont.js"></script>
+    <script src="https://sp.zalo.me/plugins/sdk.js"></script>
+    <script src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v3.2&appId=411700216259024&autoLogAppEvents=1"></script>
+    <script src="~/Scripts/sharedskype.js"></script>
+    <script src="~/Scripts/sharetwitter.js"></script>
+}

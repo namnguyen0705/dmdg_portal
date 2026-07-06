@@ -1,0 +1,7 @@
+tr.active td {
+  background: #c8ecfb;
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 230px);
+}

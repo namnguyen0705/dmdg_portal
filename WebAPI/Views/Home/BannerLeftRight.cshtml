@@ -1,0 +1,22 @@
+﻿@model List<WebAPI.Models.PortalSlideViewModel>
+<div class="ads-left">
+    @{
+        var left = Model.FirstOrDefault(x => x.Type == 4);
+        var right = Model.FirstOrDefault(x => x.Type == 5);
+    }
+    @if (left != null)
+    {
+        <a href="@left.Url">
+            <img src="@left.Image" alt="@left.Name" />
+        </a>
+    }
+</div>
+<div class="container" style="background: none; box-shadow: none;"></div>
+<div class="ads-right">
+    @if (right != null)
+    {
+        <a href="@right.Url">
+            <img src="@right.Image" alt="@right.Name" />
+        </a>
+    }
+</div>

@@ -1,0 +1,153 @@
+﻿@model WebAPI.Models.Web.TraCuuDinhMucViewModel
+@{
+    ViewBag.Title = "Tra cứu định mức";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+<style>
+    .mui-ten {
+    }
+</style>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu định mức</h4>
+    </div>
+    <div class="box-body">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="form-group">
+                <div class="col-sm-5">
+                    <label>Mã hiệu</label>
+                    <input type="text" class="form-control" id="txtMaHieu" placeholder="Nhập mã hiệu" autofocus="autofocus">
+                </div>
+                <div class="col-sm-7">
+                    <label>Tên công việc</label>
+                    <input type="text" class="form-control" id="txtTenCongViec" placeholder="Nhập tên công việc">
+                </div>
+            </div>
+            <input id="idDinhMuc" value="@Model.DmDinhMuc.IDDinhMuc" hidden />
+            <div class="box box-timkiem">
+                <div class="box-header">
+                    @Model.DmDinhMuc.Ten
+                </div>
+                <div class="box-body">
+                    <div class="tk-huongdan">
+                        <p><span class="text-bold">HƯỚNG DẪN: </span>Hãy nhập từ khóa vào ô “Mã hiệu” hoặc “Tên công việc” liên quan tới công việc muốn tra cứu.</p>
+                        <p>Ví dụ: - "AC.21": Tất cả các công việc có mã hiệu là AC.21 trong mã hiệu.</p>
+                        <p style="padding-left: 38px;"> - "bê tông": Tất cả các công việc có tên với từ khóa "bê tông"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group text-right">
+                <div class="col-sm-12">
+
+                    <button type="reset" class="btn btn-default">Làm mới</button>
+                    <button id="btntimkiemdinhmuc" type="submit" class="btn btn-info">Tra cứu</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body">
+        <table class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr>
+                    <th class="col-mahieu">Mã hiệu</th>
+                    <th class="col-ten-cv">Tên công việc</th>
+                    <th class="col-donvi">Đơn vị</th>
+                </tr>
+            </thead>
+            <tbody id="bodynoidung">
+                <tr>
+                    <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-5 excel">
+            @if (ViewBag.IsExcel)
+            {
+                <a id="excelcongviec" href="javascript:void(0);">
+                    <img src="~/assets/img/icon-excel.png" width="30" data-toggle="tooltip" data-placement="left" title="Kết xuất danh sách ra file .xslx" />
+                </a>
+            }
+        </div>
+        <div class="col-sm-7 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang">
+                </select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination">
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+<div id="modalCongViec" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="mySmallModalLabel">Công việc</h4>
+            </div>
+            <div class="modal-body">
+                <ul id="listChuongMuc">
+                    <li></li>
+                </ul>
+                <table class="table table-bordered table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th class="col-mahieu">Mã hiệu</th>
+                            <th>Thành phần hao phí</th>
+                            <th class="col-donvi">Đơn vị</th>
+                            <th class="col-so-luong">Khối lượng</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyhaophi">
+                        <tr>
+                            <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer" style="padding: 0px">
+                <div class="col-md-6 text-left btn-next" id="next-previous">
+                    @*<a href="javascript:void(0);">
+                            <i class="glyphicon glyphicon-menu-left"></i><i class="glyphicon glyphicon-menu-left"></i>
+                        </a>
+                        <a href="javascript:void(0);">
+                            <i class="glyphicon glyphicon-menu-right"></i><i class="glyphicon glyphicon-menu-right"></i>
+                        </a>*@
+                </div>
+                <div class="col-md-6">
+                    @if (ViewBag.IsExcel)
+                    {
+                        <a id="excelcongviechp" href="javascript:void(0);">
+                            @*Kết xuất thông tin công việc ra file xlsx*@
+                            @*<i class="fa fa-file-excel-o fa-2x" aria-hidden="true"></i>*@
+                            <img src="~/assets/img/icon-excel.png" width="30" style="margin: auto" data-toggle="tooltip" data-placement="left" title="Kết xuất danh sách ra file .xslx" />
+                        </a>
+                    }
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section footerJS
+{
+    <script src="~/Scripts/timkiemdinhmuc.js"></script>
+}

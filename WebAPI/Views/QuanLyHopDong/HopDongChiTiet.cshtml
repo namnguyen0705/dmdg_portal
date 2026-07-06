@@ -1,0 +1,150 @@
+﻿@model WebAPI.Models.Hd_CongTrinhViewModel
+@{
+    ViewBag.Title = "Tra cứu hợp đồng xây dựng";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu Dự án ĐTXD và hợp dồng xây dựng</h4>
+    </div>
+    <div class="box-body">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label>Loại hợp đồng</label>
+                    <select class="form-control select2" id="idLoaiHopDong">
+                        <option value="">Tất cả</option>
+                        <option value="Hợp đồng trọn gói">Hợp đồng trọn gói</option>
+                        <option value="Hợp đồng theo đơn giá cố định">Hợp đồng theo đơn giá cố định</option>
+                        <option value="Hợp đồng theo đơn giá điều chỉnh">Hợp đồng theo đơn giá điều chỉnh</option>
+                        <option value="Hợp đồng theo thời gian">Hợp đồng theo thời gian</option>
+                    </select>
+                </div>
+                <div class="col-sm-6">
+                    <label>Thời gian thực hiện hợp đồng</label>
+                    <input type="text" class="form-control" id="txtThoiGian" placeholder="Nhập thời gian thực hiện hợp đồng" autofocus>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label>Lĩnh vực đấu thầu</label>
+                    <select class="form-control select2" id="idLinhVucDauThau">
+                        <option value="">Tất cả</option>
+                        @foreach(var item in Model.ListLinhVucDauThau)
+                        {
+                            <option value="@item.Id">@item.Ten</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-6">
+                    <label>Tính chất hợp đồng</label>
+                    <select class="form-control select2" id="idTinhChatHopDong">
+                        <option value="">Tất cả</option>
+                        @foreach (var item in Model.ListTinhChatHopDong)
+                        {
+                            <option value="@item.Id">@item.Ten</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label>Hình thức lựa chọn nhà thầu</label>
+                    <select class="form-control select2" id="hinhthucluachonnhathau">
+                        <option value="">Tất cả</option>
+                        @foreach (var item in Model.ListHinhThucLuaChonNhaThau)
+                        {
+                            <option value="@item.Ten">@item.Ten</option>
+                        }
+                        </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <label>Tên gói thầu/hợp đồng</label>
+                    <input type="text" class="form-control" id="txtGoiThau" placeholder="Nhập tên gói thầu/hợp đồng" autofocus>
+                </div>
+            </div>
+            <input id="idCongTrinh" value="@Model.IDCongTrinh" hidden />
+            <div class="box box-timkiem">
+                <div class="box-header">
+                    @Model.TenCongTrinh
+                </div>
+                <div class="box-body">
+                    <p><b>Hướng dẫn:</b>
+                        - Nhập tên gói thầu/hợp đồng cần tra cứu
+                    </p>
+                </div>
+            </div>
+            <div class="form-group text-right">
+                <div class="col-sm-12">
+                    <button type="reset" class="btn btn-default">Làm mới</button>
+                    <button id="btntimkiemdongia" type="submit" class="btn btn-info">Tra cứu</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body"  style="overflow-x: auto;">
+        <table class="table table-bordered table-striped table-hover" style="min-width: 1250px;">
+            <thead>
+                <tr>
+                    <th class="col-stt">STT</th>
+                    <th class="col-ten-cv">Tên gói thầu/hợp đồng</th>
+                    <th>Giá gói thầu</th>
+                    <th>Giá trúng thầu</th>
+                    <th>Hình thức lựa chọn nhà thầu</th>
+                    <th>Lĩnh vực đấu thầu</th>
+                    <th>Loại hợp đồng</th>
+                    <th>Giá hợp đồng</th>
+                    <th>Tính chất hợp đồng</th>
+                    <th>Số và ký hiệu hợp đồng</th>
+                    <th>Ngày ký hợp đồng</th>
+                    <th>Thời gian thực hiện hợp đồng</th>
+                    <th>Giá trị quyết toán</th>
+                    <th>Ghi chú</th>
+                </tr>
+            </thead>
+            <tbody id="bodynoidung">
+                <tr>
+                    <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-5 excel">
+            @*<a id="excelcongviec" href="javascript:void(0);">Kết xuất danh sách ra excel</a>*@
+        </div>
+        <div class="col-sm-7 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang">
+                </select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination">
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+@*<div class="tk-huongdan">
+        <p><span class="text-bold">HƯỚNG DẪN: </span>Hãy nhập từ khóa vào ô “Mã hiệu” hoặc “Tên công việc” liên quan tới công việc muốn tra cứu.</p>
+        <p>Ví dụ: - "AC.21": Tất cả các công việc có mã hiệu là AC.21 trong mã hiệu.</p>
+        <p style="padding-left: 38px;"> - "bê tông": Tất cả các công việc có tên với từ khóa "bê tông"</p>
+    </div>*@
+
+
+
+@section footerJS
+{
+    <script src="~/Scripts/banhanh/hopdongchitiet.js"></script>
+}

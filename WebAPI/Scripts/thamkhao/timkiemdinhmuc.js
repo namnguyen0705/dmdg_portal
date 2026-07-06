@@ -1,0 +1,234 @@
+﻿var pageIndex = 1;
+var pageSize = 20;
+var totalRow = 0;
+var pageIndexNext = 0;
+var idCM;
+var idCV;
+GetData(1);
+$('#btntimkiemdinhmuc').on('click', function(e) {
+    e.preventDefault();
+    GetData(1);
+});
+
+$('#idfrmtimkiem').submit(function() {
+    GetData(1);
+});
+
+$('#excelcongviec').on('click',
+    function(e) {
+        e.preventDefault();
+        GetData(1, true);
+    });
+$('#excelcongviechp').on('click',
+    function(e) {
+        e.preventDefault();
+        GetChuongMucCongViec(idCM, idCV, true);
+    });
+
+function PhanTrang(pageIndex) {
+    GetData(pageIndex);
+}
+
+function buildphanTrang(pageIndex, data) {
+    var totalPage = Math.ceil(data.TotalRow / pageSize);
+    var startPage = pageIndex - 2 < 1 ? 1 : pageIndex - 2;
+    var endPage = pageIndex + 2 > totalPage ? totalPage : pageIndex + 2;
+    $('#idTongTrang').empty();
+    $('#idListTrang').empty();
+    $('#phanTrang').empty();
+    $('#viewTonTrang').hide();
+    if (totalPage > 1) {
+        $('#viewTonTrang').show();
+        $('#idTongTrang').append(" / " + totalPage);
+        for (var i = 0; i < totalPage; i++) {
+            $('#idListTrang').append('<option value="' + (i + 1) + '"' + (pageIndex == (i + 1) ?"selected":"") + '>' + (i+1) + '</option>');   
+        }
+
+        $('#phanTrang')
+            .append('<li onclick="PhanTrang(1)"><a href="javascript:void(0);" aria-label="Trang đầu"><span aria-hidden="true">&laquo;</span></a></li>');
+    }
+    for (var p = startPage; p <= endPage; p++) {
+        if (p == pageIndex) {
+            $('#phanTrang').append('<li onclick="PhanTrang(' + p + ')" class="active"><a href="javascript:void(0);">' + p + '</a></li>');
+        } else {
+            $('#phanTrang').append('<li onclick="PhanTrang(' + p + ')"><a href="javascript:void(0);">' + p + '</a></li>');
+        }
+    }
+    if (totalPage > 1) {
+        $('#phanTrang')
+            .append('<li onclick="PhanTrang(' + (totalPage) + ')"><a href="javascript:void(0);" aria-label="Trang cuối"><span aria-hidden="true">&raquo;</span></a></li>');
+    }
+}
+
+$('#idListTrang').change(function () {
+    var page = $('#idListTrang').val();
+    GetData(parseInt(page));
+});
+
+
+function GetData(pageIndex = 1, excel = false) {
+    $('#loadding').show();
+    var idDinhMuc = $('#idDinhMuc').val();
+    var maCongViec = $('#txtMaHieu').val();
+    var tenCongViec = $('#txtTenCongViec').val();
+    $.ajax({
+        url: '/ThamKhaoDinhMuc/SearchDinhMuc?pageIndex=' + pageIndex + '&maCongViec=' + maCongViec + '&tenCongViec=' + tenCongViec + '&idDinhMuc=' + idDinhMuc + '&excel=' + excel,
+        tupe: "GET",
+        dataType: "json",
+        success: function (data) {
+            if (excel) {
+                var link = document.createElement("a");
+                link.download = "danhsachcongviec.xlsx";
+                link.href = data;
+                link.click();
+            } else {
+                pageSize = data.pageSize;
+                totalRow = data.TotalRow;
+                if (data.TotalRow == 0) {
+                    $('#bodynoidung').empty();
+                    $('#idTotalRow').empty();
+                    $('#idTotalRow').append(" 0 kết quả");
+                    $('#bodynoidung').append("<tr><td colspan='100%'>Không có bản ghi nào được tìm thấy</td></tr>");
+                } else {
+                    $('#bodynoidung').empty();
+                    $('#idTotalRow').empty();
+                    $('#idTotalRow').append($.number(data.TotalRow) + " kết quả");
+                    data.Items.forEach((item, index) => {
+                        var temp = '<tr>';
+                        temp = temp + '<td><a href="javascript:void(0);" onclick="showCongViec(' + item.IDChuongMuc + ',' + item.Id + ',\'' + item.Ten + '\',' + ((pageIndex - 1) * pageSize + index + 1) + ')">' + item.Ma + '</a></td>';
+                        temp = temp + '<td class="col-ten-cv text-justify">' + item.Ten + '</td>';
+                        temp = temp + '<td class="col-donvi">' + item.DonVi + '</td>';
+                        temp = temp + '</tr>';
+                        $('#bodynoidung').append(temp);
+                    });
+                }
+                buildphanTrang(pageIndex, data);
+            }
+            $('#loadding').hide();
+        },
+        error: function (error) {
+            console.log(error);
+            $('#loadding').hide();
+        }
+    });
+}
+
+function GetDinhMuc() {
+    $('#loadding').show();
+    var idNhomDinhMuc = $('#idNhomDinhMuc').val();
+    var nam = $('#idNam').val();
+    var idQuyThang = $('#idQuyThang').val();
+    var idTinh = $('#idTinh').val();
+    $.ajax({
+        url: '/ThamKhaoDinhMuc/GetDinhMuc?idNhomDinhMuc=' + idNhomDinhMuc + '&idTinh=' + idTinh + '&nam=' + nam + '&idQuyThang=' + idQuyThang,
+        tupe: "GET",
+        dataType: "json",
+        success: function (data) {
+            $('#idDinhMuc').empty();
+            $('#idDinhMuc').append('<option value="">Chọn định mức</option>');
+            data.forEach(item => {
+                $('#idDinhMuc').append('<option value="' + item.IDDinhMuc + '">' + item.Ten + '</option>');
+            })
+            $('#loadding').hide();
+        },
+        error: function (error) {
+            console.log(error);
+            $('#loadding').hide();
+        }
+    });
+}
+
+function showCongViec(idChuongMuc, idCongViec, tenCongViec, page) {
+    $('#mySmallModalLabel').empty();
+    $('#mySmallModalLabel').append(tenCongViec);
+    GetChuongMucCongViec(idChuongMuc, idCongViec);
+    $('#next-previous').empty();
+    pageIndexNext = page;
+    if (pageIndexNext > 1) {
+        $('#next-previous').append('<a href="javascript:void(0);" onclick=NextPrevious(-1)><i class="glyphicon glyphicon-menu-left"></i><i class="glyphicon glyphicon-menu-left"></i></a>');
+    }
+    if (pageIndexNext < totalRow) {
+        $('#next-previous').append('<a href="javascript:void(0);" onclick=NextPrevious(1)><i class="glyphicon glyphicon-menu-right"></i><i class="glyphicon glyphicon-menu-right"></i></a>');
+    }
+    $('#modalCongViec').modal('show');
+}
+
+function NextPrevious(next) {
+    $('#loadding').show();
+    var idDinhMuc = $('#idDinhMuc').val();
+    var maCongViec = $('#txtMaHieu').val();
+    var tenCongViec = $('#txtTenCongViec').val();
+    pageIndexNext = pageIndexNext + next;
+    $.ajax({
+        url: '/ThamKhaoDinhMuc/SearchDinhMuc?pageIndex=' + pageIndexNext + '&maCongViec=' + maCongViec + '&tenCongViec=' + tenCongViec + '&idDinhMuc=' + idDinhMuc + '&isNext=true',
+        tupe: "GET",
+        dataType: "json",
+        success: function(data) {
+            $('#mySmallModalLabel').empty();
+            $('#mySmallModalLabel').append(data.Items[0].Ten);
+            GetChuongMucCongViec(data.Items[0].IDChuongMuc, data.Items[0].Id);
+            $('#next-previous').empty();
+            if (pageIndexNext > 1) {
+                $('#next-previous').append('<a href="javascript:void(0);" onclick=NextPrevious(-1)><i class="glyphicon glyphicon-menu-left"></i><i class="glyphicon glyphicon-menu-left"></i></a>');
+            }
+            if (pageIndexNext < totalRow) {
+                $('#next-previous').append('<a href="javascript:void(0);" onclick=NextPrevious(1)><i class="glyphicon glyphicon-menu-right"></i><i class="glyphicon glyphicon-menu-right"></i></a>');
+            }
+            $('#loadding').hide();
+        }
+        ,
+        error: function (error) {
+            console.log(error);
+            $('#loadding').hide();
+        }
+    });
+}
+
+function GetChuongMucCongViec(idChuongMuc, idCongViec, excel = false) {
+    idCM = idChuongMuc;
+    idCV = idCongViec;
+    $.ajax({
+        url: '/ThamKhaoDinhMuc/GetChuongMucByCongViec?idChuongMuc=' + idChuongMuc + '&idCongViec=' + idCongViec + '&excel=' + excel,
+        tupe: "GET",
+        dataType: "json",
+        success: function (data) {
+            if (excel) {
+                var link = document.createElement("a");
+                link.download = "congviecdinhmuc.xlsx";
+                link.href = data;
+                link.click();
+            } else {
+                $('#listChuongMuc').empty();
+                $('#bodyhaophi').empty();
+                var listChuongMucs = data.ChuongMucs.reverse();
+                listChuongMucs.forEach((item, index) => {
+                    $('#listChuongMuc').append('<li><a style="padding-left:' + (index * 10) + 'px;">' + item.Ma + ': ' + item.Ten + '</a><a data-html="true" href="javascript:void(0);" title="' + item.Ten + '" data-toggle="popover" data-trigger="focus" data-content=\'' + item.NoiDung + '\' class="chuong-info" ><i class="glyphicon glyphicon-info-sign"></i></a></li>');
+                });
+                data.HaoPhis.forEach(item => {
+                    var temp = '<tr>';
+                    if (item.Nhom === true) {
+                        temp = '<tr class="group">';
+                    }
+                    temp = temp + '<td class="col-mahieu">' + item.MaHieu + '</td>';
+                    temp = temp + '<td>' + item.Ten + '</td>';
+                    temp = temp + '<td class="col-donvi">' + item.DonVi + '</td>';
+                    temp = temp + '<td class="col-so-luong">' + item.KhoiLuong + '</td>';
+                    temp = temp + '</tr>';
+                    $('#bodyhaophi').append(temp);
+                });
+                $('[data-toggle="popover"]').popover({
+                    container: 'body',
+                    trigger: "focus"
+                });
+//                $('.number').number(true, 2);
+            }
+            
+            $('#loadding').hide();
+        },
+        error: function (error) {
+            console.log(error);
+            $('#loadding').hide();
+        }
+    });
+}
+

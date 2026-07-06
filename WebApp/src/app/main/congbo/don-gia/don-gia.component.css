@@ -1,0 +1,9 @@
+tr.active td {
+  background: #c8ecfb;
+}
+
+.multi-delete {
+  float: right;
+  color: red;
+  cursor: pointer;
+}

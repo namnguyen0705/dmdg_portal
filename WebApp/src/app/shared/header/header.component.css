@@ -1,0 +1,98 @@
+.menu-header > ul > li > a {
+  padding: 10px 5px;
+  background: none;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  color: #fff;
+}
+.menu-header {
+  float: left;
+}
+.menu-header > ul {
+  margin-top: 16px;
+}
+.menu-header .active {
+  background: #ffa026a3 !important;
+}
+
+.logo-lg > b {
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.noti-list {
+  max-height: 400px !important;
+  padding: 6px !important;
+}
+.noti-list > li {
+  background: #ededef;
+  border: 1px solid #ddd7d7;
+  padding: 4px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+}
+.noti-header,
+.noti-footer {
+  background: #c7c7c7c4;
+  background: #c7c7c7c4;
+  padding: 4px;
+  text-align: center;
+  font-weight: bold;
+}
+.noti-User,
+.noti-bottom,
+.noti-Body {
+  padding: 2px;
+}
+.noti-User {
+  font-style: italic;
+  border-bottom: 1px solid #ddd7d78f;
+}
+.noti-bottom {
+  display: flex;
+  padding: 4px 4px 0 4px;
+  position: relative;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.noti-date {
+  font-style: italic;
+  font-size: 12px;
+  line-height: 24px;
+  margin: 0px;
+}
+.noti-daxem {
+  background: #00a65a;
+  font-size: 11px;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin: 3px 0;
+  cursor: pointer;
+  height: 22px;
+}
+.noti-Body {
+  border-bottom: 1px solid #ddd7d78f;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+.noti-Body h4 {
+  margin: 0 !important;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 4px;
+}
+
+.noti-Body p {
+  padding: 4px;
+  margin: 0;
+}
+.noti-xemtatca {
+  color: #3c8dbc;
+}
+.dadoc {
+  font-weight: normal;
+}
+.chuadoc {
+  font-weight: bold;
+}

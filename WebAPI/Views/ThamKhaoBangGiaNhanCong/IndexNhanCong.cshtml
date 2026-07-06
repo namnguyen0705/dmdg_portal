@@ -1,0 +1,186 @@
+﻿@model WebAPI.Models.Web.TraCuuBangGiaViewModel
+@{
+    ViewBag.Title = "Tra cứu bảng giá nhân công";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+@section HeaderCss
+    {
+    <link href="~/Content/bootstrap-datepicker.min.css" rel="stylesheet" />
+}
+
+<style>
+    .box-body {
+        overflow-x: unset;
+    }
+</style>
+
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu giá nhân công</h4>
+    </div>
+    <div class="box-body">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label>Tỉnh/thành phố</label>
+                    <select class="form-control select2" id="idTinh">
+                        <option value="">Tất cả</option>
+                        @foreach (var item in Model.DcDmTinhs)
+                        {
+                            <option value="@item.IDTinh" @(item.Ma == "01-HN" ? "selected" : "")>@item.Ten</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-6">
+                    <label>Năm ban hành</label>
+                    <select class="form-control select2" id="idNam">
+                        <option value="">Tất cả</option>
+                        @foreach (var item in Model.Nams)
+                        {
+                            <option value="@item">@item</option>
+                        }
+                        @*@{
+            var namHienTai = DateTime.Now.Year;
+        }
+        @for (int i = 0; i < 20; i++)
+        {
+            <option value="@(namHienTai-i)">@(namHienTai - i)</option>
+        }*@
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label>Số văn bản</label>
+                    <input type="text" class="form-control" id="txtSoVanBan" placeholder="Nhập số văn bản" autofocus>
+                </div>
+                <div class="col-sm-6">
+                    <label>Tên bảng giá</label>
+                    <input type="text" class="form-control" id="txtTenBangGia" placeholder="Nhập tên bảng giá">
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-6" id="the-basics">
+                    <label>Đơn vị đề xuất</label>
+                    <input type="text" class="form-control typeahead" id="donvidexuat" placeholder="Nhập tên đơn vị" data-provide="typeahead">
+                </div>
+                <div class="col-sm-3">
+                    <label>Từ ngày</label>
+                    <div class="input-group date">
+                        <input type="text" class="form-control" id="txtTuNgay" placeholder="Ngày ban hành"><span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <label>Đến ngày</label>
+                    <div class="input-group date">
+                        <input type="text" class="form-control" id="txtDenNgay" placeholder="Ngày ban hành"><span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-group text-right">
+                @*<div class="col-sm-6" style="text-align: left;">
+                        <label>Hiệu lực</label>
+                        <select class="form-control select2" id="hieuluc">
+                            <option value="">Tất cả</option>
+                            <option value="1">Còn hiệu lực</option>
+                            <option value="0">Hết hiệu lực</option>
+                        </select>
+                    </div>*@
+                <div class="col-sm-12 tracuu">
+                    <button type="reset" class="btn btn-default">Làm mới</button>
+                    <button id="btntimkiembanggia" type="submit" class="btn btn-info">Tra cứu</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body">
+        <table class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr>
+                    <th class="col-stt">STT</th>
+                    <th class="col-mahieu">Số văn bản</th>
+                    <th class="col-ngay">Ngày ban hành</th>
+                    <th>Tên bảng giá</th>
+                    <th class="col-chuc-nang"></th>
+                </tr>
+            </thead>
+            <tbody id="bodynoidung">
+                <tr>
+                    <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-12 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang"></select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination"></ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+@section footerJS
+{
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.vi.min.js"></script>
+    <script>
+        $('.date').datepicker({
+            format: "dd/mm/yyyy",
+            clearBtn: true,
+            autoclose: true,
+            language: 'vi'
+        });
+    </script>
+    <script>
+            var substringMatcher = function (strs) {
+                return function findMatches(q, cb) {
+                    var matches, substringRegex;
+
+                    // an array that will be populated with substring matches
+                    matches = [];
+
+                    // regex used to determine if a string contains the substring `q`
+                    substrRegex = new RegExp(q, 'i');
+
+                    // iterate through the pool of strings and for any string that
+                    // contains the substring `q`, add it to the `matches` array
+                    $.each(strs, function (i, str) {
+                        if (substrRegex.test(str)) {
+                            matches.push(str);
+                        }
+                    });
+
+                    cb(matches);
+                };
+            };
+
+            var data = decodeURIComponent("@Model.Lst").split("+").join(" ");
+            var states = data.split(", ")
+
+            $('#the-basics .typeahead').typeahead({
+                hint: true,
+                highlight: true,
+                minLength: 1
+            },
+                {
+                    name: 'states',
+                    limit:5,
+                    source: substringMatcher(states)
+                });
+    </script>
+    <script src="~/Scripts/thamkhao/tkbanggianhancong.js"></script>
+}

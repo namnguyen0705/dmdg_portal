@@ -1,0 +1,45 @@
+﻿@using WebAPI.Infrastructure.Extensions
+@model WebAPI.Models.Web.HeaderViewModel
+<div class="row custom-footer" style="@Model.BGFooter">
+    <div class="col-md-7 col-sm-12 col-lg-7">
+            @Html.Raw(Model.ContactDetail.Other)
+    </div>
+    <div class="col-md-5 col-sm-12 col-lg-5">
+        <div class="menu1">
+            <ul class="nav navbar-nav navbar-right">
+
+                <li class="@Html.IsSelected(actions: "Index", controllers: "Home")"><a href="/index.html">TRANG CHỦ</a></li>
+                <li class="@Html.IsSelected(actions: "Index", controllers: "Contact")"><a href="/lien-he.html">LIÊN HỆ</a></li>
+                <li class="@Html.IsSelected(actions: "Index", controllers: "SiteMap")"><a href="/so-do-web.html">SƠ ĐỒ CỔNG</a></li>
+                <li class="@Html.IsSelected(actions: "Rss", controllers: "Rss")"><a href="/rss/rss.html">RSS</a></li>
+            </ul>
+        </div>
+        <div class="mang-xh text-right" style="float: right; width: 100%;">
+            @if (!string.IsNullOrEmpty(Model.ContactDetail.Facebook))
+            {
+                <a href="@Model.ContactDetail.Facebook" ><img class="hinh-anh-footer" src="@Model.ContactDetail.facebookImg" /></a>
+            }
+            @if (!string.IsNullOrEmpty(Model.ContactDetail.Twitter))
+            {
+                <a href="@Model.ContactDetail.Twitter"><img class="hinh-anh-footer" src="@Model.ContactDetail.twitterImg" /></a>
+            }
+            @if (!string.IsNullOrEmpty(Model.ContactDetail.Google))
+            {
+                <a href="@Model.ContactDetail.Google"><img class="hinh-anh-footer" src="@Model.ContactDetail.googleImg" /></a>
+            }
+            @if (!string.IsNullOrEmpty(Model.ContactDetail.Linkedin))
+            {
+                <a href="@Model.ContactDetail.Linkedin"><img class="hinh-anh-footer" src="@Model.ContactDetail.instagramImg" /></a>
+            }
+            @if (!string.IsNullOrEmpty(Model.ContactDetail.Youtube))
+            {
+                <a href="@Model.ContactDetail.Youtube"><img class="hinh-anh-footer" src="@Model.ContactDetail.youtubeImg" /></a>
+            }
+        </div>
+    </div>
+</div>
+<style>
+    .menu1 .navbar-nav li > a:hover {
+        color: orange;
+    }
+</style>

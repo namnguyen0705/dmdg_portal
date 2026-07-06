@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Data.Models
+{
+    [Table("Cpqh_LoaiChiPhi")]
+    public class Cpqh_LoaiChiPhi
+    {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int IDLoaiChiPhi { get; set; }
+
+        public string Ma { get; set; }
+
+        public string Ten { get; set; }
+
+        public int? IDParent { get; set; }
+    }
+}

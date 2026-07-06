@@ -1,0 +1,27 @@
+﻿@{
+    ViewBag.Title = ViewBag.Title;
+    ViewBag.MetaKeywords = ViewBag.MetaKeywords;
+    ViewBag.MetaDescription = ViewBag.MetaDescription;
+    ViewBag.MetaImage = ViewBag.MetaImage;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section HeaderCss{
+    <link href="~/Content/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/diendan.css" rel="stylesheet" />
+    @RenderSection("HeaderCss", false)
+}
+@{ Html.RenderAction("MenuTraCuu", "Home");}
+@{ Html.RenderAction("DuongDanMenu", "Home", new { url = Request.Url.AbsolutePath, isMenuTraCuu = true });}
+
+@RenderBody()
+
+@section footerJS{
+    <script src="~/Scripts/select2.min.js"></script>
+    <script>
+        $('.select2').select2();
+        function HuongDan() {
+            $('#modalHuongDan').modal('show');
+        }
+    </script>
+    @RenderSection("footerJS", required: false)
+}

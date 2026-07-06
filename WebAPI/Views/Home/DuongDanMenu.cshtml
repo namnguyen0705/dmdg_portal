@@ -1,0 +1,26 @@
+﻿@model List<WebAPI.Models.PortalMenuViewModel>
+<div class="underMenu">
+    <div class="col-md-9 hidden-sm hidden-xs col-lg-9" style="padding: 0;" >
+        @if (Model != null && Model.AsEnumerable().Reverse().Count() > 0)
+        {
+            <ul class="breadcrumb">
+                @foreach (var item in Model.AsEnumerable().Reverse())
+                {
+                    if (item.Url != "/de-xuat/dinh-muc.html")
+                    {
+                    <li><a href="@item.Url">@item.Name</a></li>
+                    }
+                }
+            </ul>
+        }
+    </div>
+    <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3" style="padding: 0;line-height: 32px; padding-right: 16px;">
+        <div id="clock" class="ngay-hien-tai"></div>
+    </div>
+</div>
+
+<style>
+    .underMenu .breadcrumb li > a:hover {
+        color: orange;
+    }
+</style>

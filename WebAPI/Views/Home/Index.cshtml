@@ -1,0 +1,160 @@
+@model WebAPI.Models.Web.HomeViewModel
+@{
+    Layout = "~/Views/Shared/_LayoutTrangChu.cshtml";
+}
+@section HeaderCss
+{
+    <link href="~/Content/magic/magic.min.css" rel="stylesheet" />
+    <link href="~/Content/animate/animate.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery.desoslide.min.css" rel="stylesheet" />
+    <link href="~/Content/owl.carousel.min.css" rel="stylesheet" />
+}
+<div class="home-modern">
+    <div class="row home-hero-row">
+        <div class="col-md-8 col-sm-12 slide-anh">
+            <div class="slide">
+                <div class="show-anh">
+                    <a id="slideshow3" href="#"></a>
+                </div>
+                <div class="show-list-anh text-center">
+                    <ul id="slideshow3_thumbs" class="desoslide-thumbs-vertical list-inline">
+                        @foreach (var item in Model.HotPosts)
+                        {
+                            var urlFullImage = "";
+                            if (item.Image != null)
+                            {
+                                var arr = item.Image.Split('/');
+                                arr[arr.Length - 1] = arr[arr.Length - 1].Substring(6);
+                                urlFullImage = string.Join("/", arr);
+                            }
+                            <li>
+                                <a href="@urlFullImage">
+                                    <img src="@item.Image" alt="@item.Name" data-desoslide-caption-title="@item.Name" data-desoslide-caption-link="/tin-tuc/@(item.Alias).t-@(item.Id).html" data-de>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12 tin-home-hot">
+            <h4>Tin t&#7913;c m&#7899;i <a class="home-view-all" href="/tin-tuc.html">Xem t&#7845;t c&#7843;</a></h4>
+            <div class="tin-home">
+                <ul>
+                    @foreach (var item in Model.HomePots)
+                    {
+                        <li class="home-hot-item">
+                            <a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">
+                                @if (!string.IsNullOrEmpty(item.Image))
+                                {
+                                    <img src="@item.Image" alt="@item.Name" />
+                                }
+                                <span class="home-hot-title">@item.Name</span>
+                                <span class="home-hot-date">@item.CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy")</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-csdl">
+        <div class="home-section-title">H&#7879; th&#7889;ng c&#417; s&#7903; d&#7919; li&#7879;u</div>
+        <div class="home-csdl-grid">
+            <a href="/ban-hanh-cong-bo/dinh-muc.html"><i class="fas fa-file-alt"></i><span>&#272;&#7883;nh m&#7913;c</span></a>
+            <a href="/tra-cuu-csdl/ban-hanh-cong-bo/don-gia.html"><i class="fas fa-tag"></i><span>&#272;&#417;n gi&#225;</span></a>
+            <a href="/tra-cuu-csdl/ban-hanh-cong-bo/gia-vat-lieu.html"><i class="fas fa-chart-bar"></i><span>Gi&#225; v&#7853;t li&#7879;u</span></a>
+            <a href="/tra-cuu-csdl/ban-hanh-cong-bo/don-gia-nhan-cong.html"><i class="fas fa-user"></i><span>&#272;&#417;n gi&#225; nh&#226;n c&#244;ng</span></a>
+            <a href="/tra-cuu-csdl/ban-hanh-cong-bo/gia-ca-may-va-thiet-bi-thi-cong.html"><i class="fas fa-truck"></i><span>Gi&#225; ca m&#225;y</span></a>
+            <a href="/tra-cuu-csdl/ban-hanh-cong-bo/chi-so-gia.html"><i class="fas fa-chart-pie"></i><span>Ch&#7881; s&#7889; gi&#225;</span></a>
+            <a href="/tra-cuu-csdl/ban-hanh-cong-bo/suat-von-dau-tu.html"><i class="fas fa-coins"></i><span>Su&#7845;t v&#7889;n &#273;&#7847;u t&#432;</span></a>
+            <a href="/tra-cuu-csdl.html"><i class="fas fa-th-large"></i><span>T&#7845;t c&#7843; CSDL</span></a>
+        </div>
+    </div>
+
+    <div class="row trang-chu home-news-grid">
+        @foreach (var item in Model.PostCategories)
+        {
+            var url = "/tin-tuc/" + item.Alias + ".tt-" + item.Id + ".html";
+            <div class="col-md-6 col-sm-12 home-news-col">
+                <div class="box-tintuc">
+                    <div class="box-tintuc-header">
+                        <a href="@url"><h4>@item.Name <span class="xem-them">Xem t&#7845;t c&#7843;</span></h4></a>
+                    </div>
+                    @if (item.Posts.Count > 0)
+                    {
+                        <div class="hinh-anh">
+                            <a href="/tin-tuc/@(item.Posts[0].Alias).t-@(item.Posts[0].Id).html">
+                                <img class="media-object" src="@item.Posts[0].Image" alt="@item.Posts[0].Name">
+                            </a>
+                        </div>
+                        <div class="description">
+                            <h4 class="media-heading"><a href="/tin-tuc/@(item.Posts[0].Alias).t-@(item.Posts[0].Id).html">@item.Posts[0].Name</a></h4>
+                            <span class="date-ngay">@item.Posts[0].CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy HH:mm")</span>
+                            @Html.Raw("<div class='home-summary'>" + item.Posts[0].Description + "</div>")
+                        </div>
+                    }
+                    <ul>
+                        @for (int i = 1; i < item.Posts.Count; i++)
+                        {
+                            <li>
+                                <a href="/tin-tuc/@(item.Posts[i].Alias).t-@(item.Posts[i].Id).html">@item.Posts[i].Name</a>
+                                <span class="date-ngay">@item.Posts[i].CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy HH:mm")</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+
+        <div class="col-md-6 col-sm-12 home-news-col">
+            <div class="box-tintuc home-market">
+                <div class="box-tintuc-header">
+                    <a href="/tham-khao/gia-thi-truong.html"><h4>Gi&#225; th&#7883; tr&#432;&#7901;ng <span class="xem-them">Xem t&#7845;t c&#7843;</span></h4></a>
+                </div>
+                <div class="row">
+                    @{ int stt = 1; }
+                    @foreach (var item in Model.ListGiaThiTruongs)
+                    {
+                        <div class="col-md-6 col-sm-6">
+                            <a href="/tham-khao/gia-thi-truong.html?danhmuc=@item.IdUrl"><img class="imgHomeGiaTT blink-image-@stt" src="@item.Image" /></a>
+                            <a href="/tham-khao/gia-thi-truong.html?danhmuc=@item.IdUrl"><h3 class="titleHomeGTT">@item.Name</h3></a>
+                        </div>
+                        stt++;
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-12 home-news-col">
+            <div class="box-tintuc home-documents">
+                <div class="box-tintuc-header">
+                    <a href="/van-ban.html"><h4>V&#259;n b&#7843;n m&#7899;i <span class="xem-them">Xem t&#7845;t c&#7843;</span></h4></a>
+                </div>
+                <ul>
+                    @foreach (var item in Model.ListDocuments)
+                    {
+                        <li>
+                            <a href="/van-ban/@(item.Alias).vb-@(item.Id).html">
+                                @item.Name
+                                @if (item.DateIssued != null)
+                                {
+                                    <span class="date-ngay">@Convert.ToDateTime(item.DateIssued).ToString("dd/MM/yyyy")</span>
+                                }
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+@{ Html.RenderAction("QuangBa", "Home");}
+
+@section footerJS{
+    <script src="~/Scripts/highlight/highlight.pack.js"></script>
+    <script src="~/Scripts/jquery.desoslide.js"></script>
+    <script src="~/Scripts/slide.js"></script>
+    <script src="~/Scripts/owl.carousel.min.js"></script>
+    <script src='https://www.google.com/recaptcha/api.js' type="text/javascript"></script>
+}

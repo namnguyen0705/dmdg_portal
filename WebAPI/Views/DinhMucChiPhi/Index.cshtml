@@ -1,0 +1,218 @@
+﻿@using Newtonsoft.Json
+@model WebAPI.Models.Web.TraCuuDinhMucViewModel
+@{
+    ViewBag.Title = "Tra cứu định mức chi phí";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+<style>
+    #listChuongMuc li{
+        display:flex;
+    }
+    #listChuongMuc li a:first-child {
+        padding-left: 10px;
+        /* white-space: pre-wrap; */
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
+</style>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu định mức chi phí</h4>
+    </div>
+    <div class="box-body">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="col-sm-12">
+                <label>Tên chi phí</label>
+                <select class="form-control select2" id="idChiPhi">
+                    @foreach (var item in Model.DmChuongMucDinhMucViewModels)
+                    {
+                        if (item.children != null && item.children.Count > 0)
+                        {
+                            <optgroup label="@item.text" class="optgroup1"></optgroup>
+                            foreach (var item1 in item.children)
+                            {
+                                if (item1.children != null && item1.children.Count > 0)
+                                {
+                                    <optgroup label="@item1.text" class="optgroup2"></optgroup>
+                                    foreach (var item2 in item1.children)
+                                    {
+                                        if (item2.children != null && item2.children.Count > 0)
+                                        {
+                                            <optgroup label="@item2.text" class="optgroup3"></optgroup>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item2.id" class="option3">@item2.text</option>
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    <option value="@item1.id" class="option2">@item1.text</option>
+                                }
+                            }
+                        }
+                        else
+                        {
+                            <option value="@item.id" class="option1">@item.text</option>
+                        }
+                    }
+                </select>
+            </div>
+            @if (Model.DmDinhMuc.Loai == 1)
+            {
+                <div class="col-sm-12">
+                    <label>Loại chi phí</label>
+                    <select class="form-control select2" id="idLoaiChiPhi">
+                    </select>
+                </div>
+            }
+            <input id="idDinhMuc" value="@Model.DmDinhMuc.IDDinhMuc" hidden />
+            <input id="loai" value="@Model.Loai" hidden />
+
+            <div class="box box-timkiem">
+                <div class="box-header">
+                    <span style="padding-left: 10px;">@Model.DmDinhMuc.Ten</span>
+                    <ul id="listChuongMuc">
+                        <li></li>
+                    </ul>
+                </div>
+                <div class="box-body">
+                    <p><span class="text-bold">HƯỚNG DẪN: </span>Chọn tên định mức chi phí để tra cứu</p>
+                </div>
+            </div>
+            <div class="form-group text-right">
+                <div class="col-sm-12">
+                    <button type="reset" class="btn btn-default">Làm mới</button>
+                    <button id="btntimkiemdinhmuc" type="submit" class="btn btn-info">Tra cứu</button>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body" style="overflow-x: scroll">
+        <table class="table table-bordered table-striped table-hover">
+            @if (Model.DmDinhMuc.Loai == 1)
+            {
+                <thead>
+                    <tr>
+                        <th class="tencongtrinh">Loại công trình</th>
+                        <th class="capcongtrinh">Cấp công trình</th>
+                        <th id="tenloaichiphi"></th>
+                        <th>Định mức chi phí %</th>
+                        <th>Giá trị tuyệt đối</th>
+                        <th class="heso">Hệ số điều chỉnh</th>
+                    </tr>
+                </thead>
+            }
+            else
+            {
+                <thead>
+                    <tr>
+                        <th>Loại chi phí</th>
+                        <th>Quy mô</th>
+                        <th>Đơn vị tính</th>
+                        <th>Giá trị</th>
+                        <th>Giá trị tuyệt đối</th>
+                        <th>Hệ số điều chỉnh</th>
+                    </tr>
+                </thead>
+            }
+            <tbody id="bodynoidung">
+                <tr>
+                    <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-5 excel">
+            @if (ViewBag.IsExcel)
+            {
+                <a id="excelcongviec" href="javascript:void(0);">
+                    <img src="~/assets/img/icon-excel.png" width="30" data-toggle="tooltip" data-placement="right" title="Kết xuất danh sách ra file .xslx" />
+                </a>
+            }
+        </div>
+        <div class="col-sm-7 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang"></select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination"></ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+<div id="modalCongViec" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="mySmallModalLabel">Công việc</h4>
+            </div>
+            <div class="modal-body">
+                <ul id="listChuongMuc">
+                    <li></li>
+                </ul>
+                <table class="table table-bordered table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th class="col-mahieu">Mã hiệu</th>
+                            <th>Thành phần hao phí</th>
+                            <th class="col-donvi">Đơn vị</th>
+                            <th class="col-so-luong">Khối lượng</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyhaophi">
+                        <tr>
+                            <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-6 text-left btn-next" id="next-previous">
+                    <a href="javascript:void(0);"><i class="glyphicon glyphicon-menu-left"></i><i class="glyphicon glyphicon-menu-left"></i></a>
+                    <a href="javascript:void(0);"><i class="glyphicon glyphicon-menu-right"></i><i class="glyphicon glyphicon-menu-right"></i></a>
+                </div>
+                <div class="col-md-6">
+                    @if (ViewBag.IsExcel)
+                    {
+                        <a id="excelcongviechp" href="javascript:void(0);">Kết xuất thông tin công việc ra file xlsx</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section footerJS
+{
+    @*<script>
+            var list = @Html.Raw(JsonConvert.SerializeObject(Model.DmChuongMucDinhMucViewModels, Formatting.Indented, new JsonSerializerSettings(){NullValueHandling = NullValueHandling.Ignore}));
+            $(function() {
+                $("#idChiPhi").select2({
+                    placeholder: "Chọn chi phí",
+                    data: list
+                });
+            });
+        </script>*@
+    <script src="~/Scripts/dinhmucchiphi.js"></script>
+}

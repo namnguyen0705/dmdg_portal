@@ -1,0 +1,203 @@
+﻿@model WebAPI.Models.csgf_DataPageViewModel
+@{
+    ViewBag.Title = "Tra cứu chỉ số giá";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+<style>
+    /*.table-bordered > thead > tr > th, .table-bordered > thead > tr > td {
+        border-bottom-width: inherit;
+    }
+    .box-body-sticky {
+        overflow: auto;
+        height: calc(100vh - 100px);
+        padding: 0px !important;
+    }
+    .table-sticky th {
+        position: sticky;
+        background: #FFF;
+    }
+    .table-sticky th.tdstc
+    {
+        z-index: 1;
+    }
+    .table-sticky .stc0 th {
+        top: 0;
+    }
+    .table-sticky th::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        border-bottom: 1px solid #ddd;
+    }
+    .table-sticky .stc1 th {
+        top: 29px;
+        min-width: 110px;
+    }
+    .table-sticky .tdstc {
+        position: sticky;
+    }
+
+    .table-sticky .tdstc0 {
+        left: 0pc;
+    }
+    .table-sticky .tdstc1 {
+        left: 40px;
+        width: 150px;
+    }
+        
+    .table-sticky .tdstc2 {
+        left: 190px;
+        width: 150px;
+    }
+        .table-sticky .tdstc0::after, .table-sticky .tdstc1::after, .table-sticky .tdstc2::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            border-right: 1px solid #ddd;
+        }
+    .table-striped > tbody > tr > td {
+        background-color: #fff;
+    }
+    .table-striped > tbody > tr:nth-of-type(odd) > td{
+        background-color: #f9f9f9;
+    }*/
+
+</style>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu chỉ số giá</h4>
+    </div>
+    <div class="box-body" style="overflow: hidden;">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="form-group">
+                <div class="col-sm-8">
+                    <label>Loại chỉ số giá</label>
+                    <select class="form-control select2" id="loaiChiSoGia" onchange="changeLoaiChiSoGia()">
+                        <option value="1">Chỉ số giá xây dựng công trình</option>
+                        <option value="2">Chỉ số giá phần xây dựng</option>
+                        <option value="3">Chỉ số giá vật liệu, nhân công, máy thi công</option>
+                        <option value="4">Chỉ số giá vật liệu xây dựng</option>
+                        <option value="5">Chỉ số cơ cấu chi phí</option>
+                        <option value="6">Chỉ số giá xây dựng vùng, quốc gia</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label>Tháng/Quý</label>
+                    <select class="form-control select2" id="thangquy" onchange="changeLoaiChiSoGia()">
+                        @foreach (var op in Model.ThangQuys)
+                        {
+                            <option value="@op">@op</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-4">
+                    <label>Loại công trình</label>
+                    <input type="hidden" id="txtLoaiCongTrinh" placeholder="Nhập loại công trình" autofocus>
+                    <select class="form-control select2" id="loaiCongTrinh" onchange="changeLoaiChiSoGia()">
+                        <option value="">Loại công trình</option>
+                        @foreach (var op in Model.LoaiCongTrinhs)
+                        {
+                            <option value="@op">@op</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-4">
+                    <label>Khu vực</label>
+                    <select class="form-control select2" id="khuvuc" onchange="changeLoaiChiSoGia()">
+                        @foreach (var op in Model.KhuVucs)
+                        {
+                            <option value="@op">@op</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-4">
+                    <label></label>
+                    <div style="line-height: 40px;">
+                        <label>Năm công bố: @Model.NamCongBo</label>
+                    </div>
+                    @*<select class="form-control select2" id="namcongbo" onchange="changeLoaiChiSoGia()">
+                        <option value="0">Năm công bố</option>
+                        @foreach (var op in Model.NamCongBos)
+                        {
+                            <option value="@op">@op</option>
+                        }
+                    </select>*@
+                </div>
+            </div>
+                <input id="chiSoGia" value="@Model.ChiSoGiaChiTiet.IDChiSoGia" hidden />
+                <input id="namGoc" value="@Model.ChiSoGiaChiTiet.NamGoc" hidden />
+                <div class="box box-timkiem">
+                    <div class="box-header">
+                        @Model.ChiSoGiaChiTiet.TenChiSoGia
+                    </div>
+                    <div class="box-body">
+                        <b>Hướng dẫn:</b>
+                        <br />
+                        - Mặc định sẽ trả ra tất cả.
+                        <br />
+                        - Nếu chọn theo bộ lọc thì kết quả tra cứu sẽ trả theo điều kiện lọc.
+                    </div>
+                </div>
+                <div class="form-group text-right">
+                    <div class="col-sm-12">
+                        <button type="reset" class="btn btn-default">Làm mới</button>
+                        <button id="btntimkiemdongia" type="submit" class="btn btn-info">Tra cứu</button>
+                    </div>
+                </div>
+</form>
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body" style="overflow-x: auto" id="box">
+        <table class="table table-bordered table-striped table-hover" style="min-width: 783px;max-width: 1200px;">
+            <thead id="tbheader">
+                
+            </thead>
+            <tbody id="bodynoidung">
+                <tr>
+                    <td >Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-5 excel">
+            @*<a id="excelcongviec" href="javascript:void(0);">
+                <img src="~/assets/img/icon-excel.png" width="30" data-toggle="tooltip" data-placement="right" title="Kết xuất danh sách ra file .xslx" />
+            </a>*@
+        </div>
+        <div class="col-sm-7 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang">
+                </select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination">
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+@*<div class="tk-huongdan">
+    <p><span class="text-bold">HƯỚNG DẪN: </span>Hãy nhập từ khóa vào ô “Mã hiệu” hoặc “Tên công việc” liên quan tới công việc muốn tra cứu.</p>
+    <p>Ví dụ: - "AC.21": Tất cả các công việc có mã hiệu là AC.21 trong mã hiệu.</p>
+    <p style="padding-left: 38px;"> - "bê tông": Tất cả các công việc có tên với từ khóa "bê tông"</p>
+</div>*@
+
+
+@section footerJS
+{
+    <script src="~/Scripts/banhanh/chisogiachitiet.js"></script>
+}

@@ -1,0 +1,3 @@
+.box-chieu-cao .table tbody {
+  width: calc(100% - 2px);
+}

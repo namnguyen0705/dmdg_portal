@@ -1,0 +1,117 @@
+﻿@model WebAPI.Models.PortalFeedbackViewModel
+@{
+    ViewBag.Title = "Đóng góp ý kiến";
+    Layout = "~/Views/Shared/_LayoutTraCuu.cshtml";
+}
+@using BotDetect.Web.Mvc;
+<link href="@BotDetect.Web.CaptchaUrls.Absolute.LayoutStyleSheetUrl"
+      rel="stylesheet" type="text/css" />
+@{
+    MvcCaptcha sampleCaptcha = new MvcCaptcha("sampleCaptcha");
+    sampleCaptcha.UserInputID = "CaptchaCode";
+}
+<div class="gui-y-kien">
+    <style>
+        text-danger {
+            color: #ff0000c2;
+            font-size: 12px;
+            font-style: italic;
+        }
+    </style>
+    @using (Html.BeginForm("SendFeedback", "Feedback", FormMethod.Post, new { enctype = "multipart/form-data", autocomplete = "off", novalidate = true }))
+    {
+        @Html.AntiForgeryToken()
+        if (ViewData["SuccessMsg"] != null)
+        {
+            <div class="alert alert-success text-center" role="alert">
+                Cảm ơn bạn đã đóng góp ý kiến cho chúng tôi.
+            </div>
+        }
+        if(ViewData["CaptchaErr"] != null)
+        {
+            <div class="text-danger" role="alert">
+                @ViewBag.CaptchaErr
+            </div>
+        }
+        @*if (ViewData["SuccessMsg"] != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    Cảm ơn bạn đã đóng góp ý kiến cho chúng tôi.
+                </div>
+            }*@
+        @*@Html.ValidationSummary(false, "", new { @class = "error" })*@
+        ;
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label>Họ tên <span class="error">*</span></label>
+            @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @placeholder = "Nhập tên của bạn", required = "true" })
+            @Html.ValidationMessageFor(model => model.Name, "", "text-danger")
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label>Email <span class="error">*</span></label>
+            @Html.TextBoxFor(model => model.Email, new { @type = "email", @class = "form-control noWhite", @placeholder = "Nhập địa chỉ email", required = "true" })
+            @Html.ValidationMessageFor(model => model.Email, "", "text-danger")
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label>Điện thoại</label>
+            @Html.TextBoxFor(model => model.Phone, new { @type = "phone", @class = "form-control numberValidate", @placeholder = "Nhập số điện thoại", @maxLength = "11", @minLength = "10"})
+            @Html.ValidationMessageFor(model => model.Email, "", "text-danger")
+        </div>
+    </div>
+</div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Tiêu đề <span class="error">*</span></label>
+                    @Html.TextBoxFor(model => model.Subject, new { @class = "form-control", @placeholder = "Nhập tiêu đề", @required = "true" })
+                    @Html.ValidationMessageFor(model => model.Subject, "", "text-danger")
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Mục đóng góp</label>
+                    <select class="form-control select2" name="MucDongGop">
+                        <option value="0">Định mức</option>
+                        <option value="1">Đơn giá</option>
+                        <option value="2">Giá vật liệu</option>
+                        <option value="3">Đơn giá nhân công</option>
+                        <option value="4">Giá ca máy và thiết bị thi công</option>
+                        <option value="5">Chỉ số giá</option>
+                        <option value="6">Suất vốn đầu tư</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="comment">Nội dung: <span class="error">*</span></label>
+            @Html.TextAreaFor(model => model.Message, new { @class = "form-control", @rows = "5", @placeholder = "Nội dung", required = "true" })
+            @Html.ValidationMessageFor(model => model.Message, "", "text-danger")
+        </div>
+        <div class="gop-y-captcha form-group">
+            <label class="col-sm-2 control-label" style="padding-left: 0;">Mã kiểm tra</label>
+            <div class="col-sm-4 ">
+                @Html.Captcha(sampleCaptcha)
+                @Html.TextBox("CaptchaCode")
+            </div>
+            <div class="col-sm-6">
+                <button type="submit" class="btn btn-default">Gửi ý kiến</button>
+                <div class="clearfix"> </div>
+                <div>
+                    <i> Lưu ý: Các trường có dấu <span class="error"> * </span> bắt buộc phải nhập.</i>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+        @section footerJS {
+            <script src="https://cdn.ckeditor.com/4.13.0/standard/ckeditor.js"></script>
+            @*<script>
+                CKEDITOR.replace('Message');
+            </script>*@
+            <script src="~/Scripts/Feedback.js"></script>
+        }

@@ -1,0 +1,253 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-2">
+        <h3 class="box-title">Tên loại công trình</h3>
+      </div>
+      <div class="col-md-3"></div>
+      <div class="col-md-3">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            name="filter"
+            (keyup.enter)="loadTenCongTrinh(1)"
+            [(ngModel)]="filter"
+            placeholder="Từ khóa"
+          />
+          <span class="input-group-btn">
+            <button
+              class="btn btn-info btn-flat btn-sm"
+              type="button"
+              (click)="loadTenCongTrinh(1)"
+              title="Tìm kiếm"
+            >
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <button
+          class="btn btn-success btn-sm"
+          (click)="showAddCongViec()"
+          title="Thêm"
+        >
+          <i class="fa fa-plus"></i>
+        </button>
+        <button
+          class="btn btn-primary btn-sm"
+          (click)="showEditCongViec(false)"
+          [disabled]="!flagEdit"
+          title="Sửa"
+        >
+          <i class="fa fa-edit"></i>
+        </button>
+        <button
+          class="btn btn-danger btn-sm"
+          (click)="deleteCongViec()"
+          [disabled]="!flagDelete"
+          title="Xóa"
+        >
+          <i class="fa fa-trash"></i>
+        </button>
+        <button
+          class="btn btn-info btn-sm"
+          (click)="showEditCongViec(true)"
+          [disabled]="!flagEdit"
+          title="Xem"
+        >
+          <i class="fa fa-eye"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body table-responsive no-padding">
+    <table class="table table-bordered table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="table-checkbox">
+            <label class="custom-checkbox">
+              <input
+                type="checkbox"
+                name="all"
+                [checked]="isAllChecked()"
+                (change)="checkAll($event)"
+              />
+              <span class="helping-el"></span>
+            </label>
+          </th>
+          <th>Tên công trình</th>
+          <th>Tên loại công trình</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of listTenCongTrinh" (click)="ClickRow(item)">
+          <td class="table-checkbox">
+            <label class="custom-checkbox">
+              <input
+                type="checkbox"
+                value="{{ item.Id }}"
+                [checked]="item.Checked"
+                disabled
+              />
+              <span class="helping-el"></span>
+            </label>
+          </td>
+          <td>{{ item.TenHangMuc }}</td>
+          <td>{{ getNameLoaiCongTrinh(item.IdLoaiCongTrinh) }}</td>
+        </tr>
+        <tr *ngIf="listTenCongTrinh?.length == 0">
+          <td colspan="100%">Không có bản nghi được tìm thấy!</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- /.box-body -->
+  <div class="box-footer no-padding">
+    <div
+      *ngIf="listTenCongTrinh?.length > 0"
+      class="col-md-12 footer-phantrang"
+    >
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination
+              [boundaryLinks]="true"
+              [itemsPerPage]="pageSize"
+              (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow"
+              [maxSize]="maxSize"
+              [(ngModel)]="pageIndex"
+              class="pagination-sm"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /.box -->
+</div>
+
+<!-- Modal them va sua -->
+<div
+  ngDraggable
+  [handle]="myHandle"
+  bsModal
+  #modalAddEdit="bs-modal"
+  class="modal fade modal-mg-top-80"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+  aria-hidden="true"
+  (onShown)="onShow()"
+  [config]="{ backdrop: 'static' }"
+  (onHidden)="OnHidden()"
+>
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Tên loại công trình</h4>
+        <button
+          type="button"
+          class="close pull-right"
+          (click)="modalAddEdit.hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form
+          class="form-horizontal"
+          novalidate
+          #addEditForm="ngForm"
+          (ngSubmit)="saveChange(addEditForm, false)"
+          *ngIf="entity"
+        >
+          <div class="box-body">
+            <div class="form-group">
+              <label class="col-sm-3 control-label"
+                >Tên công trình
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-9">
+                <input
+                  type="text"
+                  #tencongtrinh="ngModel"
+                  [(ngModel)]="entity.TenHangMuc"
+                  required
+                  maxlength="255"
+                  name="tencongtrinh"
+                  class="form-control"
+                  placeholder="Nhập tên"
+                  [readonly]="flagXem"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-3 control-label">Loại công trình</label>
+              <div class="col-sm-6">
+                <ng-select2
+                  class="select-chon"
+                  name="loaicongtrinh"
+                  #loaicongtrinh="ngModel"
+                  [data]="loaiCongTrinhs"
+                  [width]="'100%'"
+                  [(ngModel)]="entity.IdLoaiCongTrinh"
+                  [placeholder]="'Vui lòng chọn ...'"
+                  [disabled]="flagXem"
+                >
+                </ng-select2>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button
+              *ngIf="!flagXem"
+              type="submit"
+              class="btn btn-success btn-sm"
+              [disabled]="!addEditForm.form.valid || flagSave"
+            >
+              <i class="fa fa-save"></i> Lưu và đóng
+            </button>
+            <button
+              *ngIf="!flagXem && !entity.Id"
+              type="button"
+              class="btn btn-success btn-sm"
+              [disabled]="!addEditForm.form.valid || flagSave"
+              (click)="saveChange(addEditForm, true)"
+            >
+              <i class="fa fa-save"></i> Lưu và thêm mới
+            </button>
+            <button
+              type="button"
+              (click)="modalAddEdit.hide()"
+              class="btn btn-danger btn-sm"
+            >
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>

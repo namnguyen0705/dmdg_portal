@@ -1,0 +1,156 @@
+﻿@model IEnumerable<WebAPI.Models.PortalLinkWebViewModel>
+@*<div class="row quang-ba">
+        @foreach (var item in Model)
+        {
+        <div class="col-md-3">
+            <a href="@item.Url" class="thumbnail">
+                <img src="@item.Image" alt="@item.Name">
+            </a>
+        </div>
+        }
+    </div>*@
+
+@*<div class="row quang-ba">
+        <div class="owl-carousel owl-theme">
+            @foreach (var item in Model)
+            {
+                <div class="item">
+                    <a href="@item.Url" target="_blank">
+                        <img src="@item.Image" alt="@item.Name"/>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>*@
+<style>
+    @*.marquee-item {
+        width: 222px;
+    }
+    .marquee-inner {
+        display: block;
+        width: calc(222px * @Model.Count() * 2);
+    }
+        .marquee-inner span {
+            width: calc(222px * @Model.Count());
+        }*@
+
+    /* Container DIV - automatically generated */
+    .simply-scroll-container {
+        position: relative;
+    }
+
+    /* Clip DIV - automatically generated */
+    .simply-scroll-clip {
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* UL/OL/DIV - the element that simplyScroll is inited on
+Class name automatically added to element */
+    .simply-scroll-list {
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+        .simply-scroll-list li {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+            .simply-scroll-list li img {
+                border: none;
+                display: block;
+            }
+
+    /* Custom class modifications - adds to / overrides above
+
+.simply-scroll is default base class */
+
+    /* Container DIV */
+    .simply-scroll {
+        width: 100% !important;
+        height: 120px;
+        margin-bottom: 1em;
+    }
+
+        /* Clip DIV */
+        .simply-scroll .simply-scroll-clip {
+            width: 100% !important;
+            height: 120px;
+        }
+
+        /* Explicitly set height/width of each list item */
+        .simply-scroll .simply-scroll-list li {
+            float: left; /* Horizontal scroll only */
+            width: 220px;
+            height: 120px;
+        }
+</style>
+
+<div class="marquee-wrapper">
+    @*<div class="">
+            <div class="marquee-block">
+                <div class="marquee-inner to-left">
+                    <span>
+                        @foreach (var item in Model)
+                        {
+                            <div class="marquee-item">
+                                <a href="@item.Url" target="_blank">
+                                    <img src="@item.Image" alt="@item.Name" />
+                                </a>
+                            </div>
+                        }
+                    </span>
+                    <span>
+                        @foreach (var item in Model)
+                        {
+                            <div class="marquee-item">
+                                <a href="@item.Url" target="_blank">
+                                    <img src="@item.Image" alt="@item.Name" />
+                                </a>
+                            </div>
+                        }
+                    </span>
+                </div>
+            </div>
+        </div>*@
+
+    <ul id="scroller">
+        @foreach (var item in Model)
+        {
+            <li><a href="@item.Url" target="_blank"><img src="@item.Image" width="220" height="120"></a></li>
+        }
+    </ul>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.6/jquery.min.js"></script>
+<script type="text/javascript" src="~/Scripts/jquery.simplyscroll.js"></script>
+<link rel="stylesheet" href="~/Scripts/jquery.simplyscroll.css" media="all" type="text/css">
+
+<script type="text/javascript">
+    (function ($) {
+        $(function () { //on DOM ready
+            $("#scroller").simplyScroll();
+        });
+    })(jQuery);
+</script>
+
+@*<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var owl = $('.owl-carousel');
+        owl.owlCarousel({
+            items: @Model.Count(),
+            loop: true,
+            margin: 10,
+            autoplay: true,
+            slideTransition: 'linear',
+            autoplayTimeout: 3000,
+            autoplaySpeed: 3000,
+            autoplayHoverPause: true
+        })
+    });
+</script>*@

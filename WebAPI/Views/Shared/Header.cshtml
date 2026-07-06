@@ -1,0 +1,132 @@
+﻿@using WebAPI.Infrastructure.Extensions
+@model WebAPI.Models.Web.HeaderViewModel
+<div class="jumbotron" style="background-image: url(@(Model.Slide == null? "/assets/img.benner.jpg": Model.Slide.Image)">
+    <div class="navbar-header">
+        <div class="logo">
+            <a href="/index.html"><img src="@Model.ContactDetail.Logo" /></a>
+        </div>
+        <div class="ten-web">
+            <p><a style="color: white" href="/index.html">@Model.ContactDetail.Office</a></p>
+            <a href="/index.html">@Model.ContactDetail.Name</a>
+            <p>@(Model.ContactDetail.TenTiengAnh)</p>
+        </div>
+    </div>
+
+    @if (ViewBag.TrangChu)
+    {
+        <form class="tim-kiem" action="/tin-tuc/tim-kiem.html">
+            <div class="input-group">
+                <input name="search" type="text" class="form-control" placeholder="Tìm kiếm..." value="@Request.QueryString["search"]">
+                <span class="input-group-btn">
+                    <button class="btn btn-default" type="submit"><i class="glyphicon glyphicon-search"></i></button>
+                </span>
+            </div>
+        </form>
+    }
+</div>
+<div class="row-menu-mobile">
+    <div class="col-xs-12 col-md-12 col-sm-12">
+        <div class="fixed-action-btn menu-mobile">
+            <a class="btn-floating btn-lg turquoise" id="openNav">
+                <i class="fas fa-bars"></i>
+            </a>
+        </div>
+        @if (ViewBag.TrangChu)
+        {
+            <form class="tim-kiem tim-kiem-mobile" action="/tin-tuc/tim-kiem.html">
+                <div class="input-group">
+                    <input name="search" type="text" class="form-control" placeholder="Tìm kiếm..." value="@Request.QueryString["search"]">
+                    <span class="input-group-btn">
+                        <button class="btn btn-default" type="submit"><i class="glyphicon glyphicon-search"></i></button>
+                    </span>
+                </div>
+            </form>
+        }
+    </div>
+</div>
+<div id="myNav" class="overlay">
+    <div class="mnamesite">
+        <div class="mlogo">
+            <img src="~/assets/img/mquochuy.png" />
+        </div>
+        <div class="mtenweb">
+            <a class="mtenweb1" href="/index.html">BỘ XÂY DỰNG</a>
+            <a class="mtenweb2" href="/index.html">CỤC KINH TẾ XÂY DỰNG</a>
+            <a class="mtenweb3" href="/index.html">STATE AUTHORITY OF CONSTRUCTION ECONOMICS</a>
+        </div>
+    </div>
+    <a href="javascript:void(0)" class="closebtn" id="closeNav">&times;</a>
+    <div class="overlay-content">
+        @foreach (var item in Model.Menus)
+        {
+            if (item.Childrens?.Count > 0)
+            {
+                <div class="parmenu">
+                    <a href="@item.Url">@item.Name</a>
+                </div>
+                foreach (var child in item.Childrens)
+                {
+                    if (child.Name != "ĐỀ XUẤT THÔNG TIN")
+                    {
+                        if (child.Childrens?.Count > 0)
+                        {
+                            <div class="msubmenu">
+                                <a href="@child.Url"><i class="fas fa-bullseye" aria-hidden="true"></i>@child.Name</a>
+                            </div>
+                            foreach (var c in child.Childrens)
+                            {
+                                <div class="msubmenu">
+                                    <a class="@(c.Url == Request.Url.AbsolutePath ? "active" : "")" href="@c.Url">
+                                        <i class="fas fa-bullseye" aria-hidden="true"></i><i class="fas fa-bullseye" aria-hidden="true"></i>@c.Name
+                                    </a>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="msubmenu">
+                                <a class="@(item.Url == Request.Url.AbsolutePath?"active":"")" href="@child.Url">
+                                    <i class="fas fa-bullseye" aria-hidden="true"></i>@child.Name
+                                </a>
+                            </div>
+                        }
+                    }
+                }
+            }
+            else
+            {
+                <div class="parmenu">
+                    <a class="@(item.Url == Request.Url.AbsolutePath?"active":"")" href="@item.Url">@item.Name</a>
+                </div>
+            }
+        }
+        @if (Request.IsAuthenticated)
+        {
+            <div class="parmenu">
+                <a href="/de-xuat-dinh-muc.html">Đề xuất ĐM-ĐG-BG</a>
+            </div>
+            <div class="parmenu">
+                <a href="/admin">Trang quản trị</a>
+            </div>
+            <div class="parmenu">
+                <a href="/thong-tin-tai-khoan.html">Tài khoản</a>
+            </div>
+            using (Html.BeginForm("DangXuat", "Account", FormMethod.Post, new { @id = "frmLogoutMobile", @class = "navbar-form navbar-right" }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="parmenu">
+                    <a href="#" id="btnLogoutMobile">Đăng xuất</a>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="parmenu">
+                <a href="/dang-nhap.html">Đăng nhập</a>
+            </div>
+        }
+    </div>
+    @*<div class="maddress">
+        @Html.Raw(Model.ContactDetail.Other)
+    </div>*@
+</div>

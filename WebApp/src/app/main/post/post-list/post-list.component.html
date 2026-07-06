@@ -1,0 +1,514 @@
+<div class="box box-primary box-chieu-cao-table-fix">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-1">
+        <h3 class="box-title">Tin tức</h3>
+      </div>
+      <div class="col-md-7">
+        <div style="display: flex;">
+          <div class="col-md-4">
+            <dropdowntree [listItem]="listCategories" [selectValue]="CategoryId"
+              (changeSelectValue)="changeSelectValueTimKiem($event)" [ReadOnly]="flagView"></dropdowntree>
+          </div>
+          <div class="col-md-4">
+            <ng-select2 class="select-chon" name="congbosearch" [data]="lstTrangThaiKichHoat" [width]="'100%'"
+              [(ngModel)]="idTrangThaiKichHoat" [placeholder]="" (valueChanged)="onChangeTrangThaiKichHoat($event)">
+            </ng-select2>
+          </div>
+          <div class="col-md-4">
+            <div class="input-group">
+              <input type="text" class="form-control" name="filter" (keyup.enter)="loadPost(1)" [(ngModel)]="filter"
+                placeholder="Từ khóa" />
+              <span class="input-group-btn">
+                <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadPost(1)" title="Tìm kiếm">
+                  <i class="fa fa-search"></i>
+                </button>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex;">
+          <div class="col-md-4" style="margin-top: 4px">
+            <datetime name="tuNgay" [(ngModel)]="TuNgay" [timepicker]="false" [datepicker]="datepickerTuNgay"
+              class="date-ngay"></datetime>
+          </div>
+          <div class="col-md-4" style="margin-top: 4px">
+            <datetime name="denNgay" [(ngModel)]="DenNgay" [timepicker]="false" [datepicker]="datepickerDenNgay"
+              class="date-ngay"></datetime>
+          </div>
+          <div class="col-md-4" style="margin-top: 4px">
+            <ng-select2 *ngIf="searchLoaiThoiGian != undefined" class="select-chon" name="searchLoaiThoiGian"
+              [data]="searchLoaiThoiGian" [width]="'100%'" [(ngModel)]="idLoaThoiGian" [placeholder]=""
+              (valueChanged)="onChangeLoaiThoiGian($event)">
+            </ng-select2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <div class="btn-group" dropdown>
+          <button id="button-basic" dropdownToggle type="button" class="btn btn-primary dropdown-toggle btn-sm"
+            aria-controls="dropdown-basic" [title]="'Xuất file'">
+            <i class="fa fa-file-o" aria-hidden="true"></i>
+          </button>
+          <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="button-basic">
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="showModalPdf()"
+                [title]="'Xuất PDF'">
+                <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+              </button>
+            </li>
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="exportExcel()"
+                [title]="'Xuất Excel'">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i> Xuất Excel
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-warning btn-sm" (click)="checkTuNhayCam()"
+          [disabled]="listPost?.length == 0" title="Kiểm tra từ nhạy cảm">
+          Kiểm tra
+        </button>
+        <button *ngIf="POSTLIST_ADD" class="btn btn-success btn-sm" (click)="showAddPost()" title="Thêm">
+          <i class="fa fa-plus"></i> Thêm
+        </button>
+        <button *ngIf="POSTLIST_EDIT && (Post.Status == false || isQuanTri)" class="btn btn-primary btn-sm"
+          (click)="showEditPost(false)" [disabled]="!Post.Id" title="Sửa">
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <button *ngIf="POSTLIST_DELETE && (Post.Status == false || isQuanTri)" class="btn btn-danger btn-sm"
+          (click)="deletePost()" [disabled]="!Post.Id" title="Xóa">
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+        <button class="btn btn-info btn-sm" (click)="viewPost(true)" [disabled]="!Post.Id" title="Xem">
+          <i class="fa fa-eye"></i> Xem
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body-table-fix" style="overflow: auto;height: calc(100vh - 180px);">
+    <table *ngIf="listPost?.length > 0" class="table table-bordered table-stripped table-hover table-freezing">
+      <thead>
+        <tr>
+          <th class="table-checkbox col40 stick-col stick-col1"></th>
+          <th class="sothutu col40 stick-col stick-col2">#</th>
+          <th class="column-image col120 stick-col stick-col3">Hình ảnh</th>
+          <th class="name col320 stick-col stick-col4">Tên tin tức</th>
+          <th class="mota">Mô tả</th>
+          <!-- <th>Mô tả</th> -->
+          <th class="viewcount col80">Số lượng người đọc</th>
+          <th class="nguoigui col120">Người gửi</th>
+          <th class="datetime col120">Ngày gửi</th>
+          <th class="nguoigui col120">Người duyệt</th>
+          <th class="datetime col120">Ngày duyệt</th>
+          <th class="tendanhmuc col120">Danh mục tin tức</th>
+          <!-- <th class="teptin">Tệp tin</th> -->
+          <th class="column-trang-thai col120">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of listPost; let i = index" (click)="ClickRow(item)"
+          [ngClass]="item.isViPham == true ? 'vi-pham' : ''">
+          <td class="table-checkbox col40 stick-col stick-col1">
+            <label class="container-radio">
+              <input type="radio" name="radio" [checked]="item.Checked" />
+              <span class="checkmark"></span>
+            </label>
+          </td>
+          <td class="sothutu col40 stick-col stick-col2">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td class="column-image col100 stick-col stick-col3">
+            <div class="thumbnail">
+              <img [src]="baseFolder + item.Image" (click)="showAnhGoc(item)" style="cursor: pointer" />
+            </div>
+          </td>
+          <td class="name col250 stick-col stick-col4">{{ item.Name }}</td>
+          <td class="mota">
+            <div [innerHTML]="item.Description"></div>
+          </td>
+          <td class="viewcount col80" style="text-align: right">
+            {{ item.ViewCount != null ? item.ViewCount : "0" }}
+          </td>
+          <td class="nguoigui text-overflow col120">
+            {{ item.NguoiTao}}
+          </td>
+          <td class="datetime col100" style="text-align: center">
+            {{ item.CreatedDate | date: "dd/MM/yyyy" }}
+          </td>
+          <td class="nguoigui text-overflow col120">
+            {{ item.NguoiDuyet}}
+          </td>
+          <td class="datetime col100" style="text-align: center">
+            {{ item.PublicDate | date: "dd/MM/yyyy" }}
+          </td>
+          <td class="tendanhmuc col120">{{ item.TenDanhMuc }}</td>
+          <!-- <td class="teptin">
+            <i (click)="showAnhGoc(item)" class="fa fa-image"> </i>
+          </td> -->
+          <td class="column-trang-thai col80">
+            <span *ngIf="item.Status" class="label label-success cls-status-label">Kích hoạt</span>
+            <span *ngIf="!item.Status" class="label label-danger cls-status-label">Khoá</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="listPost?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <div class="box-footer no-padding">
+    <div *ngIf="listPost?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow()" (onHidden)="handler()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Tin tức</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entityPost">
+          <div class="box-body">
+            <tabset #staticTabs>
+              <tab heading="Thông tin cơ bản">
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tên tin tức
+                    <span class="error">*</span>
+                  </label>
+                  <div class="col-sm-10">
+                    <input type="text" #tensanpham="ngModel" [(ngModel)]="entityPost.Name" required maxlength="255"
+                      name="name" class="form-control" placeholder="Nhập tên tin tức" focus [readonly]="flagView"
+                      (input)="ChangeAlias()" />
+                    <small [hidden]="
+                        tensanpham.valid ||
+                        (tensanpham.pristine && !addEditForm.submitted)
+                      " class="text-danger">
+                      Tên tin tức không được để trống và không vượt quá 255 kí
+                      tự
+                    </small>
+                  </div>
+                </div>
+                <div class="form-group hidden">
+                  <label class="col-sm-2 control-label">Đường dẫn
+                    <span class="error">*</span>
+                  </label>
+                  <div class="col-sm-10">
+                    <input type="text" [(ngModel)]="entityPost.Alias" required maxlength="255" name="Alias"
+                      class="form-control" placeholder="Đường dẫn" [readonly]="flagView" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Danh mục <span class="error">*</span>
+                  </label>
+                  <div class="col-sm-10">
+                    <dropdowntree [listItem]="listCategories" [selectValue]="entityPost.CategoryId"
+                      (changeSelectValue)="changeSelectValue($event)" [ReadOnly]="flagView" required></dropdowntree>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Mô tả</label>
+                  <div class="col-sm-10">
+                    <ckeditor name="Description" [(ngModel)]="entityPost.Description" [config]="ckConfig"
+                      [readonly]="flagView" debounce="500">
+                    </ckeditor>
+                    <!-- <textarea class="form-control textrea-size" [(ngModel)]="entityPost.Description" name="Description"
+                  rows="5" placeholder="Nhập mô tả" [readonly]="flagView"></textarea> -->
+                  </div>
+                </div>
+                <!-- <div class="form-group">
+                  <label class="col-sm-2 control-label">Hiển thị </label>
+                  <div class="col-sm-10">
+                    <ng-select2 class="select-chon" name="hienthi" [data]="listHienThis" [width]="'100%'"
+                      [(ngModel)]="entityPost.HienThi" [placeholder]="'Vui lòng chọn khách hàng...'"
+                      [disabled]="flagView"></ng-select2>
+                  </div>
+                </div> -->
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Hình ảnh</label>
+                  <div class="col-md-2 col-sm-2 col-xs-12" style="display: flex">
+                    <div class="thumbnail" (click)="
+                        openImageExplorerNew($event, 1, entityPost.Image)
+                      ">
+                      <img [src]="baseFolder + entityPost.Image" />
+                    </div>
+                    <div (click)="deleteFile(entityPost)" *ngIf="entityPost.Image == '' ? false : true"
+                      style="cursor: pointer" title="Xóa">
+                      <i class="fa fa-trash"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group" *ngIf="isQuanTri">
+                  <label class="col-sm-2 control-label">Trạng thái </label>
+                  <div class="col-sm-4">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" [(ngModel)]="entityPost.Status" name="Status" [disabled]="flagView" />
+                      <span class="helping-el"></span>
+                      Kích hoạt
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group" *ngIf="isQuanTri">
+                  <label class="col-sm-2 control-label">Hiển thị trang chủ </label>
+                  <div class="col-sm-4">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" [(ngModel)]="entityPost.HomeFlag" name="HomeFlag" [disabled]="flagView" />
+                      <span class="helping-el"></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group" *ngIf="isQuanTri">
+                  <label class="col-sm-2 control-label">Tin tức nổi bật</label>
+                  <div class="col-sm-4">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" [(ngModel)]="entityPost.HotFlag" name="HotFlag" [disabled]="flagView" />
+                      <span class="helping-el"></span>
+                    </label>
+                  </div>
+                </div>
+              </tab>
+              <tab heading="Nội dung">
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Nội dung</label>
+                  <div class="col-sm-10">
+                    <ckeditor #ckeditor name="Content" [(ngModel)]="entityPost.Content" [config]="ckConfigFull"
+                      [readonly]="flagView" debounce="500">
+                      <ckbutton [name]="'imageExplorer'" [command]="'openImageExplorer'"
+                        (click)="openImageExplorer($event, 2)" [icon]="'/assets/img/icon_image.png'"
+                        [label]="'Mở quản lý ảnh'">
+                      </ckbutton>
+                      <ckbutton [name]="'videoUrl'" [command]="'addVideoUrl'" (click)="addVideoUrl($event)"
+                        [icon]="'/assets/img/icon_video.png'" [label]="'Thêm video'">
+                      </ckbutton>
+                      <ckbutton [name]="'saveButton'" [command]="'saveCmd'" (click)="saveChange(addEditForm)"
+                        [icon]="'/assets/img/save-icon-9.png'" [label]="'Lưu'">
+                      </ckbutton>
+                    </ckeditor>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Từ khóa </label>
+                  <div class="col-sm-10">
+                    <input type="text" [(ngModel)]="entityPost.MetaKeyword" maxlength="255" name="MetaKeyword"
+                      class="form-control" placeholder="Nhập từ khóa SEO" [readonly]="flagView" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Mô tả SEO</label>
+                  <div class="col-sm-10">
+                    <textarea class="form-control textrea-size" [(ngModel)]="entityPost.MetaDescription"
+                      name="MetaDescription" rows="2" placeholder="Nhập mô tả seo" [readonly]="flagView"></textarea>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Tag </label>
+                  <div class="col-sm-10">
+                    <input type="text" [(ngModel)]="entityPost.Tags" maxlength="255" name="Tags" class="form-control"
+                      placeholder="Tags" [readonly]="flagView" />
+                  </div>
+                </div>
+              </tab>
+            </tabset>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button *ngIf="!flagView" type="submit" class="btn btn-primary btn-sm" [disabled]="
+                !addEditForm.form.valid || flagSave || !entityPost.CategoryId
+              ">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pdf -->
+<div bsModal #modalShowPDF="bs-modal" class="modal fade modal-mg-top-80 modalPdf" tabindex="-1" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Xuất PDF</h4>
+        <button type="button" class="close pull-right" (click)="modalShowPDF.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <!-- Body -->
+      <div>
+        <div class="box-body" id="content" #content>
+          <h3 class="box-title" style="text-align: center">Tin tức</h3>
+          <table *ngIf="postFilter?.length > 0" class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th class="sothutu">#</th>
+                <th>Tên tin tức</th>
+                <th class="viewcount">Số lượng người đọc</th>
+                <th class="">Người gửi</th>
+                <th class="datetime">Ngày gửi</th>
+                <th class="">Người duyệt</th>
+                <th class="datetime">Ngày duyệt</th>
+                <th class="tendanhmuc">Danh mục tin tức</th>
+                <th class="column-trang-thai">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of postFilter; let i = index">
+                <td class="sothutu">
+                  {{ (pageIndex - 1) * pageSize + i + 1 }}
+                </td>
+                <td>{{ item.Name }}</td>
+                <td class="viewcount" style="text-align: right">
+                  {{ item.ViewCount != null ? item.ViewCount : "0" }}
+                </td>
+                <td class="">
+                  {{ item.CreatedBy}}
+                </td>
+                <td class="datetime" style="text-align: center">
+                  {{ item.CreatedDate | date: "dd/MM/yyyy" }}
+                </td>
+                <td class="" style="text-align: center">
+                  {{ item.CreatedDate | date: "dd/MM/yyyy" }}
+                </td>
+                <td class="datetime" style="text-align: center">
+                  {{ item.CreatedDate | date: "dd/MM/yyyy" }}
+                </td>
+                <td class="tendanhmuc">{{ loadTenDanhMuc(item) }}</td>
+                <td class="column-trang-thai">
+                  <span *ngIf="item.Status" class="label label-success cls-status-label">Kích hoạt</span>
+                  <span *ngIf="!item.Status" class="label label-danger cls-status-label">Khoá</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="postFilter?.length > 0" class="col-md-12 footer-phantrang">
+        <div class="row">
+          <div class="col-md-5">
+            <div class="dataTables_info">
+              <span>Tổng số bản ghi: {{ postFilter.length }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div class="box-footer text-right">
+        <button *ngIf="!flagView" type="submit" class="btn btn-primary btn-sm" (click)="exportPDF()">
+          <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+        </button>
+
+        <button type="button" (click)="modalShowPDF.hide()" class="btn btn-danger btn-sm">
+          <i class="fa fa-close"></i> Hủy
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Pdf -->
+
+<modalimage (SaveCompolete)="SaveCompolete($event)"></modalimage>
+
+<modalvideo (SaveCompoleteVideo)="SaveCompoleteVideo($event)"></modalvideo>
+
+<div [ngBusy]="busy"></div>
+
+<!-- Modal Ảnh -->
+<div ngDraggable [handle]="myHandle" bsModal #modalShowAnhGoc="bs-modal" class="modal fade modal-mg-top-80"
+  tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShowAnh()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-md" style="width: 80%">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Ảnh gốc</h4>
+        <button type="button" class="close pull-right" (click)="modalShowAnhGoc.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="box-body" style="text-align: center">
+        <img [src]="this.anhGoc" style="max-width: 80%" />
+      </div>
+      <div class="box-footer text-right">
+        <button type="button" (click)="modalShowAnhGoc.hide()" class="btn btn-danger btn-sm">
+          <i class="fa fa-close"></i> Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal vi phạm -->
+<div ngDraggable [handle]="myHandle" bsModal #modalShowViPham="bs-modal" class="modal fade modal-mg-top-80"
+  tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShowAnh()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content" style="width: 800px; height: 700px">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Nội dung kiểm tra từ nhạy cảm</h4>
+        <button type="button" class="close pull-right" (click)="modalShowViPham.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div *ngIf="lstCheckedTuNhayCam?.length > 0" class="table table-hover vipham-content">
+        <div *ngFor="let item of lstCheckedTuNhayCam; let i = index">
+          <b>
+            {{ (pageIndex - 1) * pageSize + i + 1 }}. {{ item.TenTinTuc }}
+          </b>
+          <ul style="list-style-type: none">
+            <li *ngIf="item.Name.length > 0 ? true : false">
+              - Tên tin tức có từ: {{ item.Name }}
+            </li>
+            <li *ngIf="item.Description.length > 0 ? true : false">
+              - Mô tả có từ: {{ item.Description }}
+            </li>
+            <li *ngIf="item.Content.length > 0 ? true : false">
+              - Nội dung có từ: {{ item.Content }}
+            </li>
+          </ul>
+          <hr />
+        </div>
+      </div>
+      <div *ngIf="lstCheckedTuNhayCam?.length == 0" class="col-md-12" style="height: 620px">
+        <div class="alert alert-info">
+          <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm
+          thấy!
+        </div>
+      </div>
+      <div class="box-footer text-right">
+        <button type="button" (click)="modalShowViPham.hide()" class="btn btn-danger btn-sm">
+          <i class="fa fa-close"></i> Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

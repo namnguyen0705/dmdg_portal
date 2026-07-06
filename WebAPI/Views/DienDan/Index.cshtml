@@ -1,0 +1,81 @@
+﻿@model List<WebAPI.Models.DienDan.DienDanNhomChuDeViewModel>
+@{
+    ViewBag.Title = "Diễn đàn KTXD";
+    Layout = "~/Views/Shared/_LayoutDienDan.cshtml";
+}
+<div class="underMenu">
+    <div class="col-md-9 hidden-sm hidden-xs col-lg-9" style="padding: 0;">
+        <ul class="breadcrumb">
+            <li><a href="/index.html">TRANG CHỦ</a></li>
+            <li><a href="/tra-cuu-csdl.html">HỆ THỐNG CSDL</a></li>
+            <li><a href="/diendan/index.html">DIỄN ĐÀN KTXD</a></li>
+        </ul>
+    </div>
+    <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3" style="padding: 0;line-height: 32px; padding-right: 16px;">
+        <div id="clock" class="ngay-hien-tai"></div>
+    </div>
+</div>
+<div class="diendan">
+    <div class="row">
+        <div class="col-md-12">
+            <form action="/diendan/tim-kiem.html">
+                <div class="input-group">
+                    <input name="search" type="text" class="form-control" placeholder="Tìm kiếm..." value="@Request.QueryString["search"]">
+                    <span class="input-group-btn">
+                        <button class="btn btn-default" type="submit">Tìm kiếm</button>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="row header-dd">
+        @{ Html.RenderAction("HeaderDienDan", "DienDan");}
+    </div>
+    @foreach (var nhomChuDe in Model)
+    {
+        <div class="row">
+            <div class="box box-primary">
+                <div class="box-header">
+                    <h4>@nhomChuDe.Ten</h4>
+                </div>
+                <div class="box-body">
+                    @foreach (var chuDe in nhomChuDe.ChuDes)
+                    {
+                        <div class="chude col-sm-12">
+                            <div class="dd-icon col-sm-12">
+                                <i class="@(string.IsNullOrWhiteSpace(chuDe.Icon)?"far fa-comments":chuDe.Icon)"></i>
+                            </div>
+                            <div class="dd-chude col-sm-12">
+                                <a href="/diendan/@(chuDe.Alias).cd-@(chuDe.Id).html">@chuDe.Ten</a>
+                            </div>
+                            <div class="dd-sochude">
+                                @* Chủ đề @chuDe.SoChuDe*@
+                            </div>
+                            <div class="dd-sobaiviet">
+                                Bài viết @chuDe.SoBaiViet
+                            </div>
+                            <div class="dd-binhluan">
+                                <div class="cd-avatar">
+                                    @if (string.IsNullOrWhiteSpace(chuDe?.BaiViets?.FirstOrDefault()?.Avatar))
+                                    {
+                                        @*<i class="far fa-comments"></i>*@
+                                    }
+                                    else
+                                    {
+                                        <img src="@(chuDe?.BaiViets?.FirstOrDefault()?.Avatar)" />
+                                    }
+                                </div>
+                                <div class="cd-baiviet">
+                                    <p><a href="/diendan/@(chuDe?.BaiViets?.FirstOrDefault()?.Alias).bv-@(chuDe?.BaiViets?.FirstOrDefault()?.Id).html">@(chuDe?.BaiViets?.FirstOrDefault()?.Ten)</a></p>
+                                    <span>@(chuDe?.BaiViets?.FirstOrDefault()?.TenTaiKhoanTao)  @(chuDe?.BaiViets?.FirstOrDefault()?.UpdatedDate?.ToString("dd/MM/yyyy"))</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

@@ -1,0 +1,276 @@
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow()" (onHidden)="handler()"
+  [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Quản lý tệp tin</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="box-body">
+          <div class="row">
+            <div class="col-md-4">
+              <button type="button" (click)="showAddFolder()" class="btn btn-success btn-sm">
+                Thêm
+              </button>
+              <button type="button" [disabled]="!Folder.Id" (click)="showEditFolder()" class="btn btn-primary btn-sm">
+                Sửa
+              </button>
+              <button type="button" [disabled]="!Folder.Id" (click)="DeleteFolder()" class="btn btn-danger btn-sm">
+                Xóa
+              </button>
+            </div>
+            <div class="col-md-3">
+              <div class="row">
+                <button type="button" [disabled]="!Folder.Id" (click)="showUploadFile()" class="btn btn-success btn-sm">
+                  Tải lên+
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" [disabled]="listFileSelects?.length == 0"
+                  (click)="DeleteImage()">
+                  Xóa
+                </button>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="input-group">
+                <input type="text" class="form-control" name="filter" (keyup.enter)="loadFile()" [(ngModel)]="filter"
+                  placeholder="Từ khóa" />
+                <span class="input-group-btn">
+                  <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadFile()">
+                    <i class="fa fa-search"></i>
+                  </button>
+                </span>
+              </div>
+            </div>
+            <div class="col-md-2 text-right">
+              <button type="button" class="btn btn-primary btn-sm" [disabled]="listFileSelects?.length == 0"
+                (click)="SaveChaged()">
+                <i class="fa fa-inbox"></i> Chèn
+              </button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="thu-muc">
+                <tree-root *ngIf="listFolders" #treeFolder [nodes]="listFolders" (nodeActivate)="SelectFolder($event)"
+                  (deactivate)="UnSelectFolder($event)" (initialized)="onInitialized(treeFolder)"
+                  [options]="treeOptions">
+                  <ng-template #treeNodeTemplate let-node let-index="index">
+                    <span class="tree">
+                      <img src="assets/img/folder.png" class="img-folder" />{{
+                      node.data.Name
+                      }}</span>
+                  </ng-template>
+                </tree-root>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <div class="row hinh-anh">
+                <div *ngFor="let item of listFileImage" class="col-xs-6 col-md-3" (click)="SelectImage($event, item)"
+                  (dblclick)="DbClickImage(item)">
+                  <div class="thumbnail" [ngClass]="item.Checked ? 'image-select' : ''">
+                    <div class="icon-tap-tin text-center">
+                      <img *ngIf="item.IsImage" [src]="baseFolder + item.Path + item.NameThumb"
+                        title="{{ item.Name }}" />
+                      <i *ngIf="!item.IsImage" class="fa {{ item.NameFullSize | FileName }}"
+                        title="{{ item.Name }}"></i>
+                    </div>
+                    <span title="{{ item.Name }}">{{ item.Name }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /.box-body -->
+        <div class="box-footer text-right image-page">
+          <pagination *ngIf="listFileImage?.length > 0" [boundaryLinks]="true" [itemsPerPage]="pageSize"
+            (pageChanged)="pageChanged($event)" [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex"
+            class="pagination-sm" previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;">
+          </pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Model them va sua thư mục -->
+<div bsModal #modalFolder="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel"
+  aria-hidden="true" (onShown)="onShowFolder()" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">Thư mục</h4>
+        <button type="button" class="close pull-right" (click)="modalFolder.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditFolder="ngForm" (ngSubmit)="saveChangeFolder(addEditFolder)"
+          *ngIf="entityFolder">
+          <div class="box-body">
+            <div class="form-group" *ngIf="!(entityFolder.Id > 0)">
+              <label class="col-sm-3 control-label">Thư mục cha</label>
+              <div class="col-sm-9">
+                <input type="text" name="tenthumuc" class="form-control" value="{{ Folder?.Name }}" disabled />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-3 control-label">Tên thư mục
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-9">
+                <input type="text" #nameFolder="ngModel" [(ngModel)]="entityFolder.Name" required minlength="3"
+                  name="nameFolder" class="form-control" placeholder="Nhập tên thư mục" focus />
+                <small [hidden]="
+                    nameFolder.valid ||
+                    (nameFolder.pristine && !addEditFolder.submitted)
+                  " class="text-danger">
+                  Bạn phải nhập tên ít nhất 3 ký tự
+                </small>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button type="submit" class="btn btn-primary btn-sm" [disabled]="!addEditFolder.form.valid">
+              <i class="fa fa-edit"></i> Đồng ý
+            </button>
+            <button type="button" (click)="modalFolder.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Model them file -->
+<div bsModal #modalFile="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel"
+  aria-hidden="true" [config]="{ backdrop: 'static' }" (onHidden)="loadFile()">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">Tệp tin</h4>
+        <button type="button" class="close pull-right" (click)="modalFile.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditFile="ngForm" (ngSubmit)="saveChangeFile(addEditFile)">
+          <div class="box-body">
+            <div class="form-group">
+              <div class="col-md-12">
+                <div class="row">
+                  <div class="col-md-3">
+                    <div ng2FileDrop [ngClass]="{ 'nv-file-over': hasBaseDropZoneOver }"
+                      (fileOver)="fileOverBase($event)" [uploader]="uploader" class="well my-drop-zone">
+                      Kéo thả vào đây
+                    </div>
+                    <input type="file" ng2FileSelect [uploader]="uploader" multiple title="&nbsp;" />
+                  </div>
+                  <div class="col-md-9">
+                    <div class="box-body table-responsive no-padding">
+                      <table class="table table-condensed">
+                        <thead>
+                          <tr>
+                            <th width="50%">Tên tệp tin</th>
+                            <th>Tải lên</th>
+                            <th class="column-chuc-nang"></th>
+                            <th class="column-so-thu-tu"></th>
+                            <th class="column-chuc-nang"></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of listFileEdit; let i = index">
+                            <td>
+                              <strong>{{ item.FileName }}</strong>
+                            </td>
+                            <td>
+                              <div class="progress" style="margin-bottom: 0">
+                                <div class="progress-bar progress-bar-success" role="progressbar"
+                                  [ngStyle]="{ width: '100%' }"></div>
+                              </div>
+                            </td>
+                            <td>
+                              <span>
+                                <i class="glyphicon glyphicon-ok"></i>
+                              </span>
+                            </td>
+                            <td class="column-so-thu-tu">
+                              <span class="fa fa-download"></span>
+                            </td>
+                            <td class="column-chuc-nang">
+                              <span *ngIf="!flagXem" class="fa fa-trash" (click)="removeFileEdit(item.Id)"></span>
+                            </td>
+                          </tr>
+                          <tr *ngFor="let item of uploader.queue">
+                            <td>
+                              <strong>{{ item?.file?.name }}</strong>
+                              <span><strong>
+                                  {{ item?.file?.size / 1024 / 1024 | number }}
+                                  MB</strong></span>
+                            </td>
+                            <td *ngIf="uploader.options.isHTML5">
+                              <div class="progress" style="margin-bottom: 0">
+                                <div class="progress-bar progress-bar-green" role="progressbar"
+                                  [ngStyle]="{ width: item.progress + '%' }"></div>
+                              </div>
+                            </td>
+                            <td class="text-center">
+                              <span *ngIf="item.isSuccess">
+                                <i class="glyphicon glyphicon-ok"></i>
+                              </span>
+                              <span *ngIf="item.isCancel">
+                                <i class="glyphicon glyphicon-ban-circle"></i>
+                              </span>
+                              <span *ngIf="item.isError">
+                                <i class="glyphicon glyphicon-remove"></i>
+                              </span>
+                            </td>
+                            <td class="column-so-thu-tu">
+                              <span *ngIf="!item.isUploading" (click)="item.cancel()"
+                                class="glyphicon glyphicon-ban-circle"></span>
+                            </td>
+                            <td class="column-chuc-nang">
+                              <span *ngIf="!flagXem" class="fa fa-trash" (click)="removeFile(item)"></span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div>
+                      Tải lên toàn bộ
+                      <div class="progress progress-xs">
+                        <div class="progress-bar progress-bar-aqua" role="progressbar"
+                          [ngStyle]="{ width: uploader.progress + '%' }"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button *ngIf="!flagXem" type="submit" class="btn btn-primary btn-sm" [disabled]="!addEditFile.form.valid">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button type="button" (click)="modalFile.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>

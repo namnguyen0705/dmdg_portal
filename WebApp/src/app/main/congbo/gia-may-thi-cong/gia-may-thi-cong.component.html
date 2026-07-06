@@ -1,0 +1,547 @@
+<div class="box box-primary box-chieu-cao box-chieu-cao-230">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-9">
+      <div class="col-md-3">
+        <ng-select2 *ngIf="tinhs?.length > 0" class="select-chon" name="tinhfilter" [data]="tinhs"
+          [width]="'100%'" [(ngModel)]="idTinh" [placeholder]="" (valueChanged)="onChangeTinh($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-3">
+        <ng-select2 *ngIf="loaibanggias?.length > 0" class="select-chon" name="categorysearch" [data]="loaibanggias"
+          [width]="'100%'" [(ngModel)]="idloaibanggia" [placeholder]="" (valueChanged)="onChangeLoai($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-3">
+        <ng-select2 class="select-chon" name="congbosearch" [data]="lstTrangThaiCongBo" [width]="'100%'"
+          [(ngModel)]="idTrangThaiCongBo" [placeholder]="" (valueChanged)="onChangeTrangThaiCongBo($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-3">
+        <ng-select2 *ngIf="searchDonViBanHanh != undefined" class="select-chon" name="searchDonViBanHanh" [data]="searchDonViBanHanh" [width]="'100%'"
+        [(ngModel)]="idDonViBanHanh" [placeholder]="" (valueChanged)="onChangeDonViBanHanh($event)">
+      </ng-select2>
+      </div>
+      <div class="col-md-2" style="margin-top: 4px">
+        <ng-select2 class="select-chon" name="lstHieuLuc" [data]="searchHieuLuc" [width]="'100%'"
+        [(ngModel)]="idHieuLuc" [placeholder]="" (valueChanged)="onChangeHieuLuc($event)">
+      </ng-select2>
+      </div>
+      <div class="col-md-2" style="margin-top: 4px">
+        <datetime name="tuNgay" [(ngModel)]="TuNgay" [timepicker]="false" [datepicker]="datepickerTuNgay"
+        class="date-ngay"></datetime>
+      </div>
+      <div class="col-md-2" style="margin-top: 4px">
+        <datetime name="denNgay" [(ngModel)]="DenNgay" [timepicker]="false" [datepicker]="datepickerDenNgay" 
+            class="date-ngay"></datetime>
+      </div>
+      <div class="col-md-2" style="margin-top: 4px">
+        <ng-select2 *ngIf="searchLoaiThoiGian != undefined" class="select-chon" name="searchLoaiThoiGian" [data]="searchLoaiThoiGian" [width]="'100%'"
+        [(ngModel)]="idLoaThoiGian" [placeholder]="" (valueChanged)="onChangeLoaiThoiGian($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-4" style="margin-top: 4px">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="loadBangGiaMay(1)" [(ngModel)]="filter"
+            placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadBangGiaMay(1)">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      </div>
+      <div class="col-md-3 text-right">
+        <div class="btn-group" dropdown>
+          <button id="button-basic" dropdownToggle type="button" class="btn btn-primary dropdown-toggle btn-sm"
+            aria-controls="dropdown-basic" [title]="'Xuất file'">
+            <i class="fa fa-file-o" aria-hidden="true"></i>
+          </button>
+          <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="button-basic">
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="showModalPdf()"
+                [title]="'Xuất PDF'">
+                <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+              </button>
+            </li>
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="exportExcel()"
+                [title]="'Xuất Excel'">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i> Xuất Excel
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button class="btn btn-primary btn-sm" (click)="CongBoBangGiaMay(selectedid)" [disabled]="flagDelete"
+          *ngIf="_authenService.hasPermission('CBGCMTBTC', 'push')">
+          Xuất bản
+        </button>
+        <button class="btn btn-primary btn-sm" (click)="showEditDinhMuc(false)" [disabled]="flagEdit"
+          *ngIf="_authenService.hasPermission('CBGCMTBTC', 'update')">
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <button class="btn btn-danger btn-sm" (click)="deleteBangGiaMay(selectedid)" [disabled]="flagDelete"
+          *ngIf="_authenService.hasPermission('CBGCMTBTC', 'delete')">
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+        <button class="btn btn-info btn-sm" (click)="showEditDinhMuc(true)" [disabled]="flagEdit">
+          <i class="fa fa-eye"></i> Xem
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <table class="table table-bordered table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="table-checkbox">
+            <label class="custom-checkbox">
+              <input type="checkbox" name="all" [checked]="isAllChecked()" (change)="checkAll($event)" />
+              <span class="helping-el"></span>
+            </label>
+          </th>
+          <th class="sothutu">#</th>
+          <th class="sovanban">Số văn bản</th>
+          <th class="td-ngay">Ngày ban hành</th>
+          <th class="tenvanban">Tên văn bản</th>
+          <th>Tỉnh/ Thành phố</th>
+          <th>Loại giá ca máy</th>
+          <th>Người gửi</th>
+          <th class="td-ngay">Ngày gửi</th>
+          <th>Người duyệt</th>
+          <th class="td-ngay">Ngày duyệt</th>
+          <th>Người xuất bản</th>
+          <th class="td-ngay">Ngày xuất bản</th>
+          <th class="teptin td-taptin">Tệp tin</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of lsBangGiaMay; let i = index" (click)="clickRow(item)"
+          [ngClass]="{ active: selectedid === item.IDBangGia }">
+          <td class="table-checkbox">
+            <label class="custom-checkbox">
+              <input type="checkbox" name="chkCheck" value="{{ item.IDBangGia }}" [(ngModel)]="item.Checked"
+                (click)="clickItem(item); $event.stopPropagation()" />
+              <span class="helping-el"></span>
+            </label>
+          </td>
+          <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td class="sovanban text-break-word" [title]="item.SoQD">
+            {{ item.SoQD }}
+          </td>
+          <td class="td-ngay">
+            {{ item.NgayBanHanh | date: "dd/MM/yyyy" }}
+          </td>
+          <td class="tenvanban">{{ item.Ten }}</td>
+          <td>{{ item.TinhThanh }}</td>
+          <td>{{ item.LoaiBangGia }}</td>
+          <td class="text-break-word" [title]="item.CompletedName">{{ item.CompletedName }}</td>
+          <td class="td-ngay text-break-word" [title]="item.CompletedDate | date: 'dd/MM/yyyy'">{{ item.CompletedDate | date: "dd/MM/yyyy" }}</td>
+          <td class="text-break-word" [title]="item.NguoiTao">{{ item.NguoiTao }}</td>
+          <td class="td-ngay text-break-word" [title]="item.CreatedDate | date: 'dd/MM/yyyy'">{{ item.CreatedDate | date: "dd/MM/yyyy" }}</td>
+          <td class="text-break-word" [title]="item.PublicName">{{ item.PublicName }}</td>
+          <td class="td-ngay text-break-word" [title]="item.PublicDate | date: 'dd/MM/yyyy'">{{ item.PublicDate | date: "dd/MM/yyyy" }}</td>
+          <td class="teptin td-taptin">
+            <!-- <div *ngIf="item.TapTin == '' ? false : true" [title]="item.TapTin">
+              <i [class]="getIconTepTin(item.TapTin)" style="cursor: pointer" (click)="getFile(item.TapTin)"></i>
+            </div> -->
+            <!-- {{item.TongFile}} -->
+            <ng-container *ngIf="taptins[item.IDBangGia] != undefined">
+              <!-- <div class="div-TapTinHidden"> -->
+              <ul class="ul-TapTinHidden">
+                <li *ngFor="let tt of taptins[item.IDBangGia]" (click)="download(tt.TapTin, tt.TenTapTin)"
+                  title="{{ tt.TenTapTin }}">
+                  <span>{{ tt.TenTapTin }}</span>
+                </li>
+              </ul>
+              <!-- </div> -->
+            </ng-container>
+          </td>
+          <td>
+            <ng-container *ngIf="item.IsPublic; else elseTemplate">
+              Đã xuất bản
+            </ng-container>
+            <ng-template #elseTemplate> Chưa xuất bản </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="lsBangGiaMay?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <div class="box-footer no-padding">
+    <div class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;">
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Bảng giá vật liệu</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange()" *ngIf="showpopup">
+          <div class="box-body">
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tên văn bản
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-10">
+                <input type="text" #tendinhmuc="ngModel" [(ngModel)]="ModelBangGia.Ten" required maxlength="256"
+                  [readonly]="flagXem" name="TenDinhMuc" class="form-control" placeholder="Nhập Tên văn bản" />
+                <small [hidden]="
+                    tendinhmuc.valid ||
+                    (tendinhmuc.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Tên văn bản không được để trống và không vượt quá 256 kí tự
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Đơn vị ban hành</label>
+              <div class="col-sm-4">
+                <ng-select2 *ngIf="donvibanhanhs?.length > 0" class="select-chon" name="donvibanhanh"
+                  [disabled]="flagXem" [data]="donvibanhanhs" [width]="'100%'"
+                  [(ngModel)]="ModelBangGia.IdDonViBanHanh">
+                </ng-select2>
+              </div>
+              <label class="col-sm-2 control-label">Tỉnh/Thành phố</label>
+              <div class="col-sm-4">
+                <ng-select2 *ngIf="tinhs?.length > 0" class="select-chon" name="tinhthanhpho" [disabled]="flagXem"
+                  [data]="tinhs" [width]="'100%'" [(ngModel)]="ModelBangGia.IDTinh">
+                </ng-select2>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Số văn bản
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-4">
+                <input type="text" #SoBanHanh="ngModel" [(ngModel)]="ModelBangGia.SoQD" required maxlength="255"
+                  [readonly]="flagXem" name="SoBanHanh" class="form-control" placeholder="Nhập số văn bản" focus />
+                <small [hidden]="
+                    SoBanHanh.valid ||
+                    (SoBanHanh.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Số văn bản không được để trống và không vượt quá 256 kí
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Ngày ban hành</label>
+              <div class="col-sm-4 date-ngay">
+                <datetime name="ngaycap" [(ngModel)]="NgayBanHanh" [timepicker]="false" [datepicker]="datepickerNgay"
+                  [disabled]="flagXem" class="date-ngay"></datetime>
+              </div>
+              <label class="col-sm-2 control-label">Ngày hiệu lực</label>
+              <div class="col-sm-4 date-ngay">
+                <datetime name="ngayhieuluc" [(ngModel)]="NgayHieuLuc" [timepicker]="false"
+                  [datepicker]="datepickerNgay" [disabled]="flagXem" class="date-ngay"></datetime>
+              </div>
+            </div>
+            <div class="form-group">
+              <!-- <label class="col-sm-2 control-label">Tệp tin tải lên </label>
+              <div class="col-sm-4">
+                <div class="inputWrapper">
+                  <input class="fileInput" type="file" (change)="onUpload($event)" name="file1" #inputFile
+                    *ngIf="!flagXem" />
+                </div>
+                <div style="max-height: 400px; overflow: auto">
+                  <p class="lstDuongDanAnh" *ngIf="ModelBangGia.TapTin != ''" style="display: flex">
+                    <span class="fileName">{{ ModelBangGia.TenTapTin }} -
+                      {{ ModelBangGia.DungLuongTapTin / 1024 / 1024 | number }}
+                      MB</span>
+                    <span *ngIf="!flagXem">
+                      <i style="cursor: pointer" (click)="deleteFile(ModelBangGia.IDBangGia)" class="fa fa-trash"
+                        title="Xóa"></i>
+                    </span>
+                  </p>
+                </div>
+                <div>
+                  <small>File không quá {{fileSize}}mb</small>
+                </div>
+              </div> -->
+
+              <label class="col-sm-2 control-label">Loại giá ca máy</label>
+              <div class="col-sm-4">
+                <ng-select2 class="select-chon" name="loaibanggia" [data]="loaibanggias" [width]="'100%'"
+                  [disabled]="flagXem" [(ngModel)]="ModelBangGia.IDLoaiBangGia">
+                </ng-select2>
+              </div>
+              <label class="col-sm-2 control-label">Trạng thái</label>
+              <div class="col-sm-4">
+                <ng-select2 *ngIf="lsconbos?.length > 0" class="select-chon" name="congbo" [data]="lsconbos"
+                  [disabled]="flagXem" [width]="'100%'" [(ngModel)]="ModelBangGia.congbo">
+                </ng-select2>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Thuyết minh </label>
+              <div class="col-sm-10">
+                <!-- <textarea rows="5" [(ngModel)]="ModelBangGia.MoTa" name="MoTa" class="form-control" [readonly]="flagXem"
+                  placeholder="Nhập thuyết minh">
+                </textarea> -->
+                <ckeditor
+                #ckeditor
+                name="MoTa"
+                [(ngModel)]="ModelBangGia.MoTa"
+                [config]="ckConfig"
+                [readonly]="flagXem"
+                debounce="500"
+              >
+              </ckeditor>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Trích yếu </label>
+              <div class="col-sm-10">
+                <!-- <textarea rows="5" [(ngModel)]="ModelBangGia.TrichYeu" maxlength="255" name="TrichYeu"
+                  [readonly]="flagXem" class="form-control" placeholder="Nhập trích yếu">
+                </textarea> -->
+                <ckeditor
+                #ckeditor
+                name="TrichYeu"
+                [(ngModel)]="ModelBangGia.TrichYeu"
+                [config]="ckConfig"
+                [readonly]="flagXem"
+                debounce="500"
+              >
+              </ckeditor>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Người ký </label>
+              <div class="col-sm-10">
+                <input type="text" [(ngModel)]="ModelBangGia.NguoiKy" maxlength="255" name="NguoiKy"
+                  [readonly]="flagXem" class="form-control" placeholder="Nhập người ký" focus />
+              </div>
+            </div>
+            <!-- <div class="form-group">
+              <label class="col-sm-2 control-label" style="padding-top: 0px"
+                >Còn hiệu lực
+              </label>
+              <div class="col-sm-10">
+                <label class="custom-checkbox">
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="conHieuLuc"
+                    name="ConHieuLuc"
+                    [readonly]="flagXem"
+                  />
+                  <span class="helping-el"></span>
+                </label>
+              </div>
+            </div> -->
+            <div class="form-group">
+              <label class="col-sm-2 control-label" style="padding-top: 0px">Còn hiệu lực</label>
+              <div class="col-sm-4">
+                <ng-select2 class="select-chon" name="HieuLucNew" [data]="listTinhTrangs" [width]="'100%'"
+                  [(ngModel)]="ModelBangGia.HieuLucNew" (valueChanged)="changedHieuLuc($event)">
+                </ng-select2>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tệp tin tải lên</label>
+              <div class="col-sm-2" *ngIf="!flagXem">
+                <div class="div-file">
+                  <input type="file" id="file" name="taptin" class="form-control hidden" multiple
+                    (change)="ChangedFile($event)" (click)="$event.target.value = null" [disabled]="flagXem" />
+                  <label class="btn btn-default btn-xs" for="file">
+                    <i class="fa fa-upload"></i> Chọn tệp tin
+                  </label>
+                </div>
+                <div>
+                  <small>File không quá {{ fileSize }}mb</small>
+                </div>
+              </div>
+              <div class="col-sm-8 div-filelist">
+                <ul class="ul-files">
+                  <li *ngFor="let file of selectedFiles; let i = index">
+                    <span class="control-label"><small>{{ file.name }} -
+                        {{ file.size / 1024 / 1024 | number }} MB</small></span>
+                    <span class="xoa" (click)="XoaSelectedFile(i)"><i class="fa fa-trash" aria-hidden="true"
+                        title="Xóa"></i></span>
+                  </li>
+                </ul>
+                <ul *ngIf="entityFile != undefined" class="ul-files">
+                  <li *ngFor="let file of entityFile; let i = index">
+                    <span class="control-label"><a (click)="download(file.TapTin, file.TenTapTin)"><small
+                          class="control-label">{{ file.TenTapTin }} -
+                          {{ file.DungLuongTapTin / 1024 / 1024 | number }}
+                          MB</small></a></span>
+                    <span *ngIf="!flagXem" class="xoa" (click)="XoaTapTin(file)"><i class="fa fa-trash"
+                        aria-hidden="true" title="Xóa"></i></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button type="submit" class="btn btn-primary btn-sm" *ngIf="!flagXem" [disabled]="!addEditForm.form.valid">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div ngDraggable [handle]="myHandle" bsModal #modalImport="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg modal-dialog-centered" style="width: 500px">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Import Excel</h4>
+        <button type="button" class="close pull-right" (click)="modalImport.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <!-- <div class="modal-body" *ngIf="dinhMucImport?.ListFile.length > 0">
+              <div *ngFor="let item of dinhMucImport.ListFile" style="display: flex;justify-content: space-between;">
+                  <div title="{{getFileName(item.TenFile)}}" class="fileName">{{item.TenFile}}</div>
+                  <div *ngIf="item.IsExcel && !item.DaImport">
+                      <button class="btn btn-sm btn-info" style="cursor: pointer;" (click)="ImportExcel(item)">Import File</button>
+                  </div>
+              </div>
+          </div> -->
+    </div>
+  </div>
+</div>
+
+<div [ngBusy]="busy"></div>
+
+<!-- Modal Pdf -->
+<div bsModal #modalShowPDF="bs-modal" class="modal fade modal-mg-top-80 modalPdf" tabindex="-1" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Xuất PDF</h4>
+        <button type="button" class="close pull-right" (click)="modalShowPDF.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <!-- Body -->
+      <div>
+        <div class="box-body body-max-height-450" id="content" #content>
+          <h3 class="box-title" style="text-align: center">Giá máy thi công</h3>
+          <table *ngIf="lstBangGiaMayFilter?.length > 0" class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th class="sothutu">#</th>
+
+                <th class="sovanban">Số văn bản</th>
+                <th>Ngày ban hành</th>
+                <th class="tenvanban">Tên văn bản</th>
+                <th>Đơn vị báo giá</th>
+                <th>Loại giá ca máy</th>
+                <th>Ngày gửi</th>
+                <th>Người gửi</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lstBangGiaMayFilter; let i = index">
+                <td class="sothutu">
+                  {{ (pageIndex - 1) * pageSize + i + 1 }}
+                </td>
+
+                <td>
+                  {{ item.SoQD }}
+                </td>
+                <td>
+                  {{ item.NgayBanHanh | date: "dd/MM/yyyy" }}
+                </td>
+                <td>{{ item.Ten }}</td>
+                <td>{{ item.TinhThanh }}</td>
+                <td>{{ item.LoaiBangGia }}</td>
+                <td>
+                  {{ item.CreatedDate }}
+                </td>
+                <td>{{ item.NguoiTao }}</td>
+                <td>
+                  <ng-container *ngIf="item.IsPublic; else elseTemplate">
+                    Đã xuất bản
+                  </ng-container>
+                  <ng-template #elseTemplate> Chưa xuất bản </ng-template>
+
+                  <!-- <span *ngIf="item.IsPublic">Đã xuất bản</span>
+                      <span *ngIf="!item.IsPublic">c</span> -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="box-footer no-padding">
+        <div *ngIf="lstBangGiaMayFilter?.length > 0" class="col-md-12 footer-phantrang">
+          <div class="row">
+            <div class="col-md-5">
+              <div class="dataTables_info">
+                <span>Tổng số bản ghi: {{ totalRow }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div class="box-footer text-right">
+        <div class="col-md-7"></div>
+        <div class="col-md-2" style="text-align: center">
+          <ng-select2 class="select-chon" name="chonkieupdf" [data]="lstKieuPdf" [width]="'100%'"
+            [(ngModel)]="idKieuPdf" [placeholder]="" (valueChanged)="selectKieuExport($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary btn-sm" (click)="exportPDF()">
+            <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+          </button>
+
+          <button type="button" (click)="modalShowPDF.hide()" class="btn btn-danger btn-sm">
+            <i class="fa fa-close"></i> Hủy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Pdf -->

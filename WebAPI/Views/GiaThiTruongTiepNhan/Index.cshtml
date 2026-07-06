@@ -1,0 +1,237 @@
+﻿@model WebAPI.Models.Web.PortalPageTiepNhanNewViewModel
+@{
+    ViewBag.Title = "Doanh nghiệp gửi báo giá";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+@using BotDetect.Web.Mvc;
+<link href="@BotDetect.Web.CaptchaUrls.Absolute.LayoutStyleSheetUrl"
+      rel="stylesheet" type="text/css" />
+@{
+    MvcCaptcha sampleCaptcha = new MvcCaptcha("sampleCaptcha");
+    sampleCaptcha.UserInputID = "CaptchaCode";
+}
+
+@section HeaderCss
+    {
+    <link href="~/Content/bootstrap-datepicker.min.css" rel="stylesheet" />
+    <style>
+        .ul-gtt-0 {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 4px;
+        }
+
+            .ul-gtt-0 > li > span {
+                background: #206891;
+                width: 100%;
+                display: block;
+                padding: 4px;
+                color: #FFF;
+                text-align: center;
+            }
+
+        .ul-gtt-1 {
+            list-style: none;
+            padding-left: 0;
+            max-height: 289px;
+            overflow: auto;
+            padding: 0 8px 4px;
+            margin-top: 4px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .custom-file-upload {
+            cursor: pointer;
+        }
+
+        text-danger {
+            color: #ff0000c2;
+            font-size: 12px;
+            font-style: italic;
+        }
+    </style>
+}
+
+@*<p class="detail-duong-dan">
+        <a href="/index.html">Trang chủ</a> /
+        <a>Giá thị trường</a> /
+        <a href="/tiep-nhan-gia-thi-truong.html">Tiếp nhận giá thị trường</a>
+    </p>*@
+<div class="row">
+    <div class="col-md-12">
+        <div class="box box-primary">
+            <div class="box-header">
+                <h4>Doanh nghiệp gửi báo giá</h4>
+            </div>
+            <div class="box-body">
+                <div class="gui-y-kien">
+                    @using (Html.BeginForm("Index", "GiaThiTruongTiepNhan", FormMethod.Post, new { enctype = "multipart/form-data", autocomplete = "off", novalidate = true }))
+                    {
+                        if (ViewData["SuccessMsg"] != null)
+                        {
+                            <div class="alert alert-success" role="alert">
+                                @ViewData["SuccessMsg"]
+                            </div>
+                        }
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Tiêu đề <span class="error">*</span></label>
+                                @Html.TextBoxFor(model => model.TiepNhan.Name, new { @class = "form-control", title = "Thông tin không được để trống", required = "true" })
+                                @Html.ValidationMessageFor(model => model.TiepNhan.Name, "", "text-danger")
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                                <div class="form-group">
+                                    <label>Đơn vị báo giá <span class="error">*</span></label>
+                                    @Html.TextBoxFor(model => model.TiepNhan.TenDonViBaoGia, new { @class = "form-control", title = "Thông tin không được để trống", required = "true" })
+                                    @Html.ValidationMessageFor(model => model.TiepNhan.TenDonViBaoGia, "", "text-danger")
+                                </div>
+                        </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Báo giá tại <span class="error">*</span></label>
+                                    @Html.DropDownListFor(model => model.TiepNhan.DiaDiemBaoGia, new SelectList(Model.TinhThanhs, "IdTinh", "Ten"), "Chọn báo giá tại", new { @class = "form-control select2", required = "true" })
+                                    @Html.ValidationMessageFor(model => model.TiepNhan.DiaDiemBaoGia, "", "text-danger")
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <label>Từ ngày</label>
+                                <div class="input-group date">
+                                    @Html.TextBoxFor(model => model.TiepNhan.ThoiDiemBaoGia, "{0:d}", new { @placeholder = "", @class = "form-control datepicker" })<span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <label>Đến ngày</label>
+                                <div class="input-group date">
+                                    @Html.TextBoxFor(model => model.TiepNhan.ThoiHanBaoGia, "{0:d}", new { @placeholder = "", @class = "form-control datepicker" })<span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label>
+                                        Danh mục
+                                    </label>
+                                    <div class="col-sm-12" style="border: 1px solid #d2d6de; padding-right: 0px">
+                                        @for (var i = 0; i < Model?.TreePostCategory?.Count; i++)
+                                        {
+                                            <ul class="col-sm-4 col-md-4 ul-gtt-0">
+                                                <li>
+                                                    <span>@Model.TreePostCategory[i].PostCategory.Name</span>
+                                                    @if (Model.TreePostCategory[i].Childrens.Count() > 0)
+                                                    {
+                                                        <ul class="ul-gtt-1">
+                                                            @for (var j = 0; j < Model.TreePostCategory[i].Childrens.Count; j++)
+                                                            {
+                                                                <li>
+                                                                    @Html.HiddenFor(m => m.TreePostCategory[i].Childrens[j].Id)
+                                                                    @Html.HiddenFor(m => m.TreePostCategory[i].Childrens[j].Name)
+                                                                    @Html.CheckBoxFor(m => m.TreePostCategory[i].Childrens[j].IsSelected)
+                                                                    @Model.TreePostCategory[i].Childrens[j].Name
+                                                                </li>
+                                                            }
+                                                        </ul>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        }
+                                    </div>
+                                    <div style="clear:both"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="comment">Nội dung <span class="error">*</span></label>
+                                    @Html.TextAreaFor(model => model.TiepNhan.Content, new { @class = "form-control", @rows = "5", @placeholder = "Nội dung", @required = "true" })
+                                    @Html.ValidationMessageFor(model => model.TiepNhan.Content, "", "text-danger")
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="custom-file-upload">
+                                    @Html.TextBoxFor(model => model.TiepNhan.TapTins, new { @type = "file", id = "file-upload", multiple = false, placeholder = "Gắn kèm file", @required = "true" })
+                                    <i class="glyphicon glyphicon-paperclip"></i> File báo giá <span class="error">*</span>
+                                    <span id="file-name" style="font-weight:normal;color:#007acc;"></span>
+                                    @Html.ValidationMessageFor(model => model.TiepNhan.TapTins, "", "text-danger")
+                                </label>
+                                <label class="custom-file-upload" style="display:block">
+                                    @Html.TextBoxFor(model => model.TiepNhan.TapTinsAvatar, new { @type = "file", id = "file-upload-avatar", multiple = false, placeholder = "Gắn kèm file", accept = "image/*" })
+                                    <i class="glyphicon glyphicon-paperclip"></i> Ảnh đại diện (100px x 100px)
+                                    <span id="avatar-name" style="font-weight:normal;color:#007acc;"></span>
+                                </label>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="comment">Mã kiểm tra</label>
+                                @Html.Captcha(sampleCaptcha)
+                                @Html.TextBox("CaptchaCode")
+                                @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-7"><button type="submit" class="btn btn-default" style="background: #007acc;width: 150px;float: right;margin: 16px 0px;">Gửi báo giá</button></div>
+                            <div class="clearfix"> </div>
+                            <div>
+                                <i> Lưu ý: Các trường có dấu <span class="error"> * </span> bắt buộc phải nhập.</i>
+                            </div>
+                            }
+
+
+                        </div>
+                    </div>
+        </div>
+    </div>
+</div>
+@section footerJS
+{
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.vi.min.js"></script>
+    <script>
+        $('#btnSubmit').click(function () {
+            if (!validate()) return;
+        });
+        function validate() {
+            var files = $("#file-upload").get(0).files;
+            if (files.length == 0) {
+                alert('Vui lòng chọn tập tin File báo giá');
+                return false;
+            }
+            return true;
+        }
+        $('.date').datepicker({
+            format: "dd/mm/yyyy",
+            clearBtn: true,
+            autoclose: true,
+            language: 'vi'
+        });
+        $("#file-upload").change(function () {
+            var file_name = this.files[0].name;
+            var file_ext = file_name.substring(file_name.lastIndexOf('.') + 1);
+            if (file_name.length > 20) {
+                file_name = file_name.substring(0, 16) + '...' + file_ext;
+            }
+            $("#file-name").text(": " + file_name);
+        });
+        $("#file-upload-avatar").change(function () {
+            var file_name = this.files[0].name;
+            var file_ext = file_name.substring(file_name.lastIndexOf('.') + 1);
+            if (file_name.length > 20) {
+                file_name = file_name.substring(0, 16) + '...' + file_ext;
+            }
+            $("#avatar-name").text(": " + file_name);
+        });
+        $("#image-upload").change(function () {
+            var file_name = this.files[0].name;
+            var file_ext = file_name.substring(file_name.lastIndexOf('.') + 1);
+            if (file_name.length > 15) {
+                file_name = file_name.substring(0, 10) + '...' + file_ext;
+            }
+            $("#image-name").text(": " + file_name);
+        });
+        $(document).ready(function () {
+            $("a[title ~= 'BotDetect']").removeAttr("style");
+            $("a[title ~= 'BotDetect']").removeAttr("href");
+            $("a[title ~= 'BotDetect']").css('visibility', 'hidden');
+        });
+    </script>
+}

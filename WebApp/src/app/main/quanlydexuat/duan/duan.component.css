@@ -1,0 +1,87 @@
+.w136 {
+  width: 136px;
+}
+
+.w65 {
+  width: 65px;
+}
+
+.w40 {
+  width: 40px;
+  text-align: center;
+}
+
+.w140 {
+  width: 140px;
+}
+
+.w120 {
+  width: 120px;
+}
+
+.trTotal th:first-child {
+  text-align: left;
+  padding-left: 44px;
+}
+
+.th-controlError {
+  position: relative;
+}
+
+.error-incontrol {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+}
+
+.lbFile {
+  font-weight: normal;
+  width: 100%;
+  color: #aaa;
+  background-color: #fff;
+  background-image: none;
+  border: 1px solid #d2d6de;
+  padding: 1px 12px;
+}
+
+.lbFile i {
+  color: #5e5c5c;
+  font-size: 15px;
+  padding: 0;
+  width: auto;
+  float: left;
+  line-height: 26px;
+}
+
+.lbFile p {
+  margin: 0;
+  line-height: 26px;
+  padding-left: 24px;
+}
+
+.tabDuAn .tab-content {
+  height: 440px !important;
+}
+
+.table-cp {
+  position: relative;
+}
+
+.table-body-cp {
+  overflow: auto;
+  position: absolute;
+  height: calc(100% - -400px);
+  width: 100%;
+}
+
+.noidungchiphi {
+  width: 320px
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 219px);
+}
+
+.box-chieu-cao>.box-body {
+  height: calc(100vh - 189px);
+}

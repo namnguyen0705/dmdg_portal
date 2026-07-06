@@ -1,0 +1,113 @@
+﻿@model WebAPI.Models.Web.PageLibraryDetailViewModel
+@{
+    ViewBag.Title = Model.PortalLibrary.Name;
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+@section HeaderCss{
+    <link href="~/Content/pgwslideshow.css" rel="stylesheet" />
+}
+
+<div class="box-tintuc-header">
+    <h4>@Model.PortalLibrary.Name</h4>
+</div>
+<div class="slide-anh">
+    @if (Model.PortalLibrary.Type == 0)
+    {
+        <div class="wrapper">
+            <ul class="pgwSlideshow">
+                @foreach (var item in Model.PortalLibraryDetails)
+                {
+                    <li><img src="@item.ThumbnailImage" alt="@Model.PortalLibrary.Name" data-large-src="@item.Path" data-description="@item.Caption"></li>
+                }
+            </ul>
+        </div>
+    }
+    else
+    {
+        <div class="embed-responsive embed-responsive-16by9">
+            <iframe class="embed-responsive-item" src="@Model.PortalLibrary.Url"></iframe>
+        </div>
+    }
+    @Html.Raw(Model.PortalLibrary.Description)
+</div>
+<div class="row binh-luan">
+    <input id="txtidlibrary" hidden value="@Model.PortalLibrary.Id" />
+    <form id="frmbinhluan">
+        <div class="col-lg-4">
+            <div class="form-group">
+                <span class="error">*</span><input type="text" required class="form-control" id="txtfullname" placeholder="Họ tên của bạn">
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="form-group">
+                <span class="error">*</span><input type="email" required class="form-control" id="txtemail" placeholder="Email của bạn">
+            </div>
+        </div>
+        <div class="col-lg-6"></div>
+        <div class="col-lg-12">
+            <div class="form-group">
+                <span class="error">*</span><textarea id="txtcontent" class="form-control" required rows="3" placeholder="Bình luận của bạn"></textarea>
+            </div>
+        </div>
+        <div class="col-lg-12 text-left">
+            <button id="btnguibinhluan" type="button" class="btn btn-primary btn-sm">Gửi bình luận</button>
+        </div>
+    </form>
+    <div id="viewcommentss" class="col-lg-12 hidden">
+        <div class="alert alert-success" role="alert">
+            <strong>Cảm ơn bạn đã gửi bình luận!</strong>
+            <br />Chúng tôi sẽ kiểm duyệt nội dung trước khi được hiển thị.
+        </div>
+    </div>
+</div>
+<div class="binh-luan">
+    <div class="binh-luan-header">
+        <span>Có @Model.TotalComment bình luận</span>
+    </div>
+    <ul class="media-list">
+        @foreach (var item in Model.ListComments)
+        {
+            <li class="media">
+                <div class="media-left">
+                    <a href="#">
+                        <img class="media-object" src="/assets/img/no-avt.png" alt="@item.FullName">
+                    </a>
+                </div>
+                <div class="media-body">
+                    <h4 class="media-heading">@item.FullName - <abbr class="timeago" title="@item.CreatedDate"></abbr></h4>
+                    @item.Content
+                </div>
+            </li>
+        }
+    </ul>
+</div>
+<div class="box-thuvien-footer">
+    <h4>Các thu viện liên quan</h4>
+    <div class="row">
+        <div class="row thu-vien">
+            @foreach (var item in Model.RelatedPosts)
+            {
+                <div class="col-lg-3 col-xs-6">
+                    <a href="/thu-vien/@(item.Alias).tv-@(item.Id).html" class="thumbnail">
+                        <img src="@item.ThumbnailImage" alt="@item.Name">
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+@section footerJS
+{
+    <script src="~/Scripts/pgwslideshow.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.pgwSlideshow').pgwSlideshow(
+                {
+                    autoSlide: true,
+                    maxHeight: 600
+                });
+        });
+    </script>
+}

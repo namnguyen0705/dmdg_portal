@@ -1,0 +1,100 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-2">
+        <h3 class="box-title">Phần mềm</h3>
+      </div>
+      <div class="col-md-3"></div>
+      <div class="col-md-3">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="loadPhanMem(1)" [(ngModel)]="filter"
+            placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadPhanMem(1)" title="Tìm kiếm">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <button *ngIf="PHANMEM_ADD" class="btn btn-success btn-sm" (click)="showAddPhanMem()" title="Thêm">
+          <i class="fa fa-plus"></i>
+        </button>
+        <button *ngIf="PHANMEM_UPDATE" class="btn btn-primary btn-sm" (click)="showEditPhanMem(false)"
+          [disabled]="!flagEdit" title="Sửa">
+          <i class="fa fa-edit"></i>
+        </button>
+        <button *ngIf="PHANMEM_DEL" class="btn btn-danger btn-sm" (click)="deletePhanMem()" [disabled]="!flagDelete"
+          title="Xóa">
+          <i class="fa fa-trash"></i>
+        </button>
+        <button class="btn btn-info btn-sm" (click)="showEditPhanMem(true)" [disabled]="!flagEdit" title="Xem">
+          <i class="fa fa-eye"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body table-responsive no-padding">
+    <table class="table table-bordered table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="table-checkbox">
+            <label class="custom-checkbox">
+              <input type="checkbox" name="all" [checked]="isAllChecked()" (change)="checkAll($event)" />
+              <span class="helping-el"></span>
+            </label>
+          </th>
+          <th style="width: 150px">Mã</th>
+          <th>Tên phần mềm</th>
+          <th class="trang-thai">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of listPhanMems" (click)="ClickRow(item)">
+          <td class="table-checkbox">
+            <label class="custom-checkbox">
+              <input type="checkbox" value="{{ item.Id }}" [checked]="item.Checked" disabled />
+              <span class="helping-el"></span>
+            </label>
+          </td>
+          <td class="text-wrap" style="width: 150px">{{ item.Ma }}</td>
+          <td>{{ item.Ten }}</td>
+          <td class="trang-thai">
+            <span [ngClass]="
+                item.Status ? 'label label-success' : 'label label-danger'
+              ">{{ item.Status | Status }}</span>
+          </td>
+        </tr>
+        <tr *ngIf="listPhanMems?.length == 0">
+          <td colspan="100%">Không có bản nghi được tìm thấy!</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- /.box-body -->
+  <div class="box-footer no-padding">
+    <div *ngIf="listPhanMems?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /.box -->
+</div>
+
+<modal-phan-mem *ngIf="viewModal" (SaveSuccess)="SaveSuccess()" (CloseModal)="CloseModal()"></modal-phan-mem>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>

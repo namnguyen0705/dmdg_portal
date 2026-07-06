@@ -1,0 +1,16 @@
+﻿@model WebAPI.Models.PortalSlideViewModel
+@if (Model == null)
+{
+    <div class="banner-tracuu">
+        <div class="tit-tracuu">Tra cứu định mức, đơn giá, bảng giá, chính xác, nhanh chóng <a href="/tra-cuu-dinh-muc.html">Tra cứu</a></div>
+    </div>
+}
+else
+{
+    <a href="@Model.Url">
+        <div class="banner-tracuu" style="background-image: url(@Model.Image)">
+            <div class="tit-tracuu"><span class="blink_me">@Model.Description</span></div>
+        </div>
+    </a>
+}
+

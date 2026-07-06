@@ -1,0 +1,28 @@
+.email-hidden {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ngaybinhluan {
+  width: 105px;
+}
+
+.trangthai {
+  width: 80px;
+}
+
+.vi-pham {
+  color: red;
+}
+
+.khong-vi-pham {
+  color: green;
+}
+
+.vipham-content {
+  height: calc(100% - 75px);
+  padding: 10px;
+  margin-bottom: 0;
+  overflow: scroll;
+}

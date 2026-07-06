@@ -1,0 +1,27 @@
+﻿
+@model IEnumerable<WebAPI.Models.PortalDanhMucHuongDanViewModel>
+@using WebAPI.Infrastructure.Extensions
+<div class="menu-left">
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li class="sub">
+
+                @if (item.HuongDans.Count > 0)
+                {
+                    <a href="#">@item.Ten</a>
+                    <ul class="submenu">
+                        @foreach (var child in item.HuongDans)
+                        {
+                            <li><a class="@(child.Id.ToString() == Request.Params["id"]?"active":"")" href="/huong-dan.html?id=@child.Id">@child.TenHuongDan</a></li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <a class="" href="#">@item.Ten</a>
+                }
+            </li>
+        }
+    </ul>
+</div>

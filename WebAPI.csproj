@@ -1,0 +1,1101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A1BDFFB5-863E-4406-A285-5CEC852D8764}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebAPI</RootNamespace>
+    <AssemblyName>WebAPI</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44382</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autofac, Version=4.6.2.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.4.6.2\lib\net45\Autofac.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac.Integration.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.Mvc5.4.0.2\lib\net45\Autofac.Integration.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac.Integration.WebApi, Version=4.1.0.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.WebApi2.4.1.0\lib\net45\Autofac.Integration.WebApi.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper, Version=6.2.2.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.6.2.2\lib\net45\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper, Version=1.50.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Dapper.1.50.2\lib\net45\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.10.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.2.10.1\lib\net40\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=5.1.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.5.1.2\lib\net45\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageResizer, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ImageResizer.4.2.5\lib\net45\ImageResizer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Cors, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Cors.4.0.1\lib\net45\Microsoft.Owin.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Web.Cors, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.0.0\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.7\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.7\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.2\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.2\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.1.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.1.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.3.1.0\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.1.0\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.3.1.0\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.3.1.0\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.3.1.0\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.1.0\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Owin">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Owin.5.2.7\lib\net45\System.Web.Http.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Areas\HelpPage\ApiDescriptionExtensions.cs" />
+    <Compile Include="Areas\HelpPage\App_Start\HelpPageConfig.cs" />
+    <Compile Include="Areas\HelpPage\Controllers\HelpController.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageAreaRegistration.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageConfigurationExtensions.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\CollectionModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ComplexTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\DictionaryModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\EnumTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\EnumValueDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\IModelDocumentationProvider.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\KeyValuePairModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelDescriptionGenerator.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelNameAttribute.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelNameHelper.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ParameterAnnotation.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ParameterDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\SimpleTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\Models\HelpPageApiModel.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleKey.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ImageSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\InvalidSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ObjectGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\SampleDirection.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
+    <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
+    <Compile Include="Common\DeXuatDinhMuc\CongViecDinhMucHelper.cs" />
+    <Compile Include="Common\DeXuatDinhMuc\StringUtil.cs" />
+    <Compile Include="Controllers\Api\CongBoCSDLApiController.cs" />
+    <Compile Include="Controllers\Api\ContactDetailController.cs" />
+    <Compile Include="Controllers\Api\DeXuatApiController.cs" />
+    <Compile Include="Controllers\Api\DeXuatDinhMucApiController.cs" />
+    <Compile Include="Controllers\Api\FeedbackController.cs" />
+    <Compile Include="Controllers\Api\PortalCommentController.cs" />
+    <Compile Include="Controllers\Api\PortalContactController.cs" />
+    <Compile Include="Controllers\Api\PortalCoQuanBanHanhController.cs" />
+    <Compile Include="Controllers\Api\PortalDanhMucHuongDanController.cs" />
+    <Compile Include="Controllers\Api\PortalDocumentCategoryController.cs" />
+    <Compile Include="Controllers\Api\PortalDocumentController.cs" />
+    <Compile Include="Controllers\Api\PortalHuongDanController.cs" />
+    <Compile Include="Controllers\Api\PortalLibraryController.cs" />
+    <Compile Include="Controllers\Api\PageController.cs" />
+    <Compile Include="Controllers\Api\PortalLinkWebController.cs" />
+    <Compile Include="Controllers\Api\PortalMenuController.cs" />
+    <Compile Include="Controllers\Api\PortalPagePhanMemController.cs" />
+    <Compile Include="Controllers\Api\PortalPostCategoryController.cs" />
+    <Compile Include="Controllers\Api\PortalPostController.cs" />
+    <Compile Include="Controllers\Api\PortalReceiveNewController.cs" />
+    <Compile Include="Controllers\Api\PortalSlideController.cs" />
+    <Compile Include="Controllers\Api\SystemLogController.cs" />
+    <Compile Include="Controllers\Web\AccountController.cs" />
+    <Compile Include="Controllers\Api\AppRoleController.cs" />
+    <Compile Include="Controllers\Api\AppUserController.cs" />
+    <Compile Include="Controllers\Api\PortalFileController.cs" />
+    <Compile Include="Controllers\Api\PortalFolderController.cs" />
+    <Compile Include="Controllers\Api\FunctionController.cs" />
+    <Compile Include="Controllers\Api\UploadController.cs" />
+    <Compile Include="Controllers\Web\BangGiaMayThiCongController.cs" />
+    <Compile Include="Controllers\Web\BangGiaNhanCongController.cs" />
+    <Compile Include="Controllers\Web\BangGiaVatLieuController.cs" />
+    <Compile Include="Controllers\Web\ChiSoGiaController.cs" />
+    <Compile Include="Controllers\Web\ContactController.cs" />
+    <Compile Include="Controllers\Web\DeXuatChiSoGiaController.cs" />
+    <Compile Include="Controllers\Web\DeXuatDinhMucController.cs" />
+    <Compile Include="Controllers\Web\DeXuatController.cs" />
+    <Compile Include="Controllers\Web\DeXuatGiaMayThiCongController.cs" />
+    <Compile Include="Controllers\Web\DeXuatGiaNhanCongController.cs" />
+    <Compile Include="Controllers\Web\DeXuatGiaVatLieuController.cs" />
+    <Compile Include="Controllers\Web\DeXuatQuanLyHopDongController.cs" />
+    <Compile Include="Controllers\Web\DeXuatSuatVonDauTuController.cs" />
+    <Compile Include="Controllers\Web\DinhMucChiPhiController.cs" />
+    <Compile Include="Controllers\Web\DocumentController.cs" />
+    <Compile Include="Controllers\Web\DonGiaController.cs" />
+    <Compile Include="Controllers\Web\FeedbackController.cs" />
+    <Compile Include="Controllers\Web\HomeController.cs" />
+    <Compile Include="Controllers\Web\HuongDanController.cs" />
+    <Compile Include="Controllers\Web\LibraryController.cs" />
+    <Compile Include="Controllers\Web\PageController.cs" />
+    <Compile Include="Controllers\Web\PagePhanMemController.cs" />
+    <Compile Include="Controllers\Web\PostController.cs" />
+    <Compile Include="Controllers\Web\QuanLyHopDongController.cs" />
+    <Compile Include="Controllers\Web\RssController.cs" />
+    <Compile Include="Controllers\Web\SearchDinhMucController.cs" />
+    <Compile Include="Controllers\Web\SiteMapController.cs" />
+    <Compile Include="Controllers\Web\SuatVonDauTuController.cs" />
+    <Compile Include="Controllers\Web\ThamKhaoBangGiaMayThiCongController.cs" />
+    <Compile Include="Controllers\Web\ThamKhaoBangGiaNhanCongController.cs" />
+    <Compile Include="Controllers\Web\ThamKhaoBangGiaVatLieuController.cs" />
+    <Compile Include="Controllers\Web\ThamKhaoChiSoGiaController.cs" />
+    <Compile Include="Controllers\Web\ThamKhaoDinhMucChiPhiController.cs" />
+    <Compile Include="Controllers\Web\ThamKhaoDinhMucController.cs" />
+    <Compile Include="Controllers\Web\ThamKhaoDonGiaController.cs" />
+    <Compile Include="Controllers\Web\ThamKhaoQuanLyHopDongController.cs" />
+    <Compile Include="Controllers\Web\ThamKhaoSuatVonDauTuController.cs" />
+    <Compile Include="Controllers\Web\TraCuuController.cs" />
+    <Compile Include="Controllers\Web\ValuesController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\Core\ApiControllerBase.cs" />
+    <Compile Include="Infrastructure\Core\ControllerWeb.cs" />
+    <Compile Include="Infrastructure\Core\PaginationSet.cs" />
+    <Compile Include="Infrastructure\Core\ServiceFactory.cs" />
+    <Compile Include="Infrastructure\Extensions\EntityExtensions.cs" />
+    <Compile Include="Infrastructure\Extensions\MenuHelper.cs" />
+    <Compile Include="Mappings\AutoMapperConfiguration.cs" />
+    <Compile Include="Models\AccountBindingModels.cs" />
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\Api\DeXuatDinhMuc\FileFileDeXuat.cs" />
+    <Compile Include="Models\Api\PortalCommentStatusViewModel.cs" />
+    <Compile Include="Models\BgBangGiaViewModel.cs" />
+    <Compile Include="Models\Common\NhanVienViewModel.cs" />
+    <Compile Include="Models\Csgf_ChiSoGiaChiTietViewModel.cs" />
+    <Compile Include="Models\csgf_ChiSoGiaViewModel.cs" />
+    <Compile Include="Models\DataContracts\SavePermissionRequest.cs" />
+    <Compile Include="Models\Dc_dmTinhViewModel.cs" />
+    <Compile Include="Models\Dg_dmLoaiDonGiaViewModel.cs" />
+    <Compile Include="Models\Dg_DonGiaViewModel.cs" />
+    <Compile Include="Models\Dm_ChuongMucDinhMucViewModel.cs" />
+    <Compile Include="Models\Dm_DinhMucViewModel.cs" />
+    <Compile Include="Models\Dm_dmCongViecViewModel.cs" />
+    <Compile Include="Models\Dm_dmNhomDinhMucViewModel.cs" />
+    <Compile Include="Models\DonGiaCongViecViewModel.cs" />
+    <Compile Include="Models\HaoPhiDinhMucViewModel.cs" />
+    <Compile Include="Models\HaoPhiViewModel.cs" />
+    <Compile Include="Models\Hd_CongTrinhViewModel.cs" />
+    <Compile Include="Models\Hd_HopDongChiTietViewModel.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\PortalCommentViewModel.cs" />
+    <Compile Include="Models\PortalContactDetailViewModel.cs" />
+    <Compile Include="Models\PortalContactViewModel.cs" />
+    <Compile Include="Models\PortalCoQuanBanHanhViewModel.cs" />
+    <Compile Include="Models\PortalDanhMucHuongDanViewModel.cs" />
+    <Compile Include="Models\PortalDocumentCategoryViewModel.cs" />
+    <Compile Include="Models\PortalDocumentViewModel.cs" />
+    <Compile Include="Models\PortalFeedbackViewModel.cs" />
+    <Compile Include="Models\PortalHuongDanViewModel.cs" />
+    <Compile Include="Models\PortalLibraryDetailViewModel.cs" />
+    <Compile Include="Models\PortalLibraryViewModel.cs" />
+    <Compile Include="Models\PortalLinkWebViewModel.cs" />
+    <Compile Include="Models\PortalMenuViewModel.cs" />
+    <Compile Include="Models\PortalPagePhanMemViewModel.cs" />
+    <Compile Include="Models\PortalPageViewModel.cs" />
+    <Compile Include="Models\PortalPostCategoryViewModel.cs" />
+    <Compile Include="Models\PortalPostTagViewModel.cs" />
+    <Compile Include="Models\PortalPostViewModel.cs" />
+    <Compile Include="Models\PortalReceiveNewViewModel.cs" />
+    <Compile Include="Models\PortalSlideViewModel.cs" />
+    <Compile Include="Models\PortalTagViewModel.cs" />
+    <Compile Include="Models\Portal_CongViecDinhMucViewModel.cs" />
+    <Compile Include="Models\Portal_DinhMucViewModel.cs" />
+    <Compile Include="Models\Svdt_SuatVonDauTuBPKCCongTrinhViewModel.cs" />
+    <Compile Include="Models\Svdt_SuatVonDauTuViewModel.cs" />
+    <Compile Include="Models\Systems\ApplicationRoleViewModel.cs" />
+    <Compile Include="Models\Systems\ApplicationUserViewModel.cs" />
+    <Compile Include="Models\Systems\ChangePasswordViewModel.cs" />
+    <Compile Include="Models\Systems\PortalFileViewModel.cs" />
+    <Compile Include="Models\Systems\PortalFolderViewModel.cs" />
+    <Compile Include="Models\Systems\FunctionViewModel.cs" />
+    <Compile Include="Models\Systems\LoginViewModel.cs" />
+    <Compile Include="Models\Systems\PermissionViewModel.cs" />
+    <Compile Include="Models\Systems\RegisterViewModel.cs" />
+    <Compile Include="Models\Systems\SystemLogViewModel.cs" />
+    <Compile Include="Models\Web\DeXuat\CongViecViewModel.cs" />
+    <Compile Include="Models\Web\DeXuat\DeXuatViewModel.cs" />
+    <Compile Include="Models\Web\DocumentDetailViewModel.cs" />
+    <Compile Include="Models\Web\DocumentPageViewModel.cs" />
+    <Compile Include="Models\Web\ExternalLoginListViewModel.cs" />
+    <Compile Include="Models\Web\HeaderViewModel.cs" />
+    <Compile Include="Models\Web\HomeViewModel.cs" />
+    <Compile Include="Models\Web\KetQuaBangGiaMTCViewModel.cs" />
+    <Compile Include="Models\Web\KetQuaBangGiaNCViewModel.cs" />
+    <Compile Include="Models\Web\KetQuaBangGiaVLViewModel.cs" />
+    <Compile Include="Models\Web\PageLibraryDetailViewModel.cs" />
+    <Compile Include="Models\Web\PostDetailViewModel.cs" />
+    <Compile Include="Models\Web\PostPageViewModel.cs" />
+    <Compile Include="Models\Web\PrintViewModel.cs" />
+    <Compile Include="Models\Web\RightViewModel.cs" />
+    <Compile Include="Models\Web\RssActionResult.cs" />
+    <Compile Include="Models\Web\TaiKhoanViewModel.cs" />
+    <Compile Include="Models\Web\TraCuuBangGiaViewModel.cs" />
+    <Compile Include="Models\Web\TraCuuDinhMucViewModel.cs" />
+    <Compile Include="Models\Web\TraCuuDonGiaViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Providers\ApplicationOAuthProvider.cs" />
+    <Compile Include="Providers\AuditAttribute.cs" />
+    <Compile Include="Providers\PermissionAttribute.cs" />
+    <Compile Include="Results\ChallengeResult.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\HelpPage\HelpPage.css" />
+    <Content Include="assets\gallery\close_black.png" />
+    <Content Include="assets\gallery\close_black_2x.png" />
+    <Content Include="assets\gallery\close_white.png" />
+    <Content Include="assets\gallery\fullscreen_black.png" />
+    <Content Include="assets\gallery\fullscreen_exit_black.png" />
+    <Content Include="assets\gallery\left_black.png" />
+    <Content Include="assets\gallery\left_black_2x.png" />
+    <Content Include="assets\gallery\left_white.png" />
+    <Content Include="assets\gallery\right_black.png" />
+    <Content Include="assets\gallery\right_black_2x.png" />
+    <Content Include="assets\gallery\right_white.png" />
+    <Content Include="assets\gallery\sprite.png" />
+    <Content Include="assets\img\desoslide_controls.png" />
+    <Content Include="assets\img\no_image-100x100.jpg" />
+    <Content Include="assets\Template\activeuser.html" />
+    <Content Include="assets\Template\mauin.html" />
+    <Content Include="assets\Template\newuser.html" />
+    <Content Include="Content\all.css" />
+    <Content Include="Content\animate\animate.min.css" />
+    <Content Include="Content\bootstrap-datepicker.min.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\chunhay.css" />
+    <Content Include="Content\fontawesome.css" />
+    <Content Include="Content\jquery.desoslide.min.css" />
+    <Content Include="Content\loadding.css" />
+    <Content Include="Content\magic\magic.min.css" />
+    <Content Include="Content\owl.carousel.min.css" />
+    <Content Include="Content\pgwslideshow.css" />
+    <Content Include="Content\print.css" />
+    <Content Include="Content\radio.css" />
+    <Content Include="Content\select2.min.css" />
+    <Content Include="Content\Site__.css" />
+    <Content Include="Content\treeview.css" />
+    <Content Include="Content\vit-gallery.css" />
+    <Content Include="Content\vit-gallery.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\banggia.js" />
+    <Content Include="Scripts\banggiamaythicong.js" />
+    <Content Include="Scripts\banggianhancong.js" />
+    <Content Include="Scripts\banggiavatlieu.js" />
+    <Content Include="Scripts\banhanh\chisogiachitiet.js" />
+    <Content Include="Scripts\banhanh\hopdongchitiet.js" />
+    <Content Include="Scripts\banhanh\suatvondautucongviec.js" />
+    <Content Include="Scripts\banhanh\timkiemchisogia.js" />
+    <Content Include="Scripts\banhanh\timkiemhopdong.js" />
+    <Content Include="Scripts\banhanh\timkiemsuatvondautu.js" />
+    <Content Include="Scripts\bootstrap-datepicker.min.js" />
+    <Content Include="Scripts\bootstrap-datepicker.vi.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Areas\HelpPage\Views\Web.config" />
+    <Content Include="Areas\HelpPage\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\ResourceModel.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Index.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\TextSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\SimpleTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Samples.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Parameters.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ModelDescriptionLink.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\KeyValuePairModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\InvalidSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ImageSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\HelpPageApiModel.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\EnumTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\DictionaryModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ComplexTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\CollectionModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ApiGroup.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Api.cshtml" />
+    <Content Include="AppSettings.config" />
+    <Content Include="ConnectionStrings.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="webfonts\fa-brands-400.svg" />
+    <Content Include="webfonts\fa-regular-400.svg" />
+    <Content Include="webfonts\fa-solid-900.svg" />
+    <Content Include="assets\Template\Mau_bieu_dang_ky.docx" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Scripts\jquery-3.3.1.intellisense.js" />
+    <Content Include="Scripts\comment.js" />
+    <Content Include="Scripts\contactmap.js" />
+    <Content Include="Scripts\dexuat\dexuat.js" />
+    <Content Include="Scripts\dexuat\dexuatchisogia.js" />
+    <Content Include="Scripts\dexuat\dexuatcommon.js" />
+    <Content Include="Scripts\dexuat\dexuatdinhmuc.js" />
+    <Content Include="Scripts\dexuat\dexuatsuatvondautu.js" />
+    <Content Include="Scripts\dmdinhmuc.js" />
+    <Content Include="Scripts\dmdinhmucchiphi.js" />
+    <Content Include="Scripts\dongiacongviec.js" />
+    <Content Include="Scripts\jquery.desoslide.js" />
+    <Content Include="Scripts\jquery.js" />
+    <Content Include="Scripts\jquery.lockfixed.js" />
+    <Content Include="Scripts\jquery.number.min.js" />
+    <Content Include="Scripts\jquery.query-object.js" />
+    <Content Include="Scripts\jquery.timeago.js" />
+    <Content Include="Scripts\main.js" />
+    <Content Include="Scripts\owl.carousel.min.js" />
+    <Content Include="Scripts\pgwslideshow.js" />
+    <Content Include="Scripts\plugin\jexcel\jexcel.css" />
+    <Content Include="Scripts\plugin\jexcel\jexcel.js" />
+    <Content Include="Scripts\plugin\jexcel\jsuites.css" />
+    <Content Include="Scripts\plugin\jexcel\jsuites.js" />
+    <Content Include="Scripts\register-receive-news.js" />
+    <Content Include="Scripts\resizefont.js" />
+    <Content Include="Scripts\select2.min.js" />
+    <Content Include="Scripts\sharedskype.js" />
+    <Content Include="Scripts\sharetwitter.js" />
+    <Content Include="Scripts\slide.js" />
+    <Content Include="Scripts\highlight\highlight.pack.js" />
+    <Content Include="Scripts\jquery-3.3.1.js" />
+    <Content Include="Scripts\jquery-3.3.1.min.js" />
+    <Content Include="Scripts\jquery-3.3.1.slim.js" />
+    <Content Include="Scripts\jquery-3.3.1.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.desoslide.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\thamkhao\banggia.js" />
+    <Content Include="Scripts\thamkhao\banggiamaythicong.js" />
+    <Content Include="Scripts\thamkhao\banggianhancong.js" />
+    <Content Include="Scripts\thamkhao\banggiavatlieu.js" />
+    <Content Include="Scripts\thamkhao\chisogiachitiet.js" />
+    <Content Include="Scripts\thamkhao\dmdinhmuc.js" />
+    <Content Include="Scripts\thamkhao\dongiacongviec.js" />
+    <Content Include="Scripts\thamkhao\hopdongchitiet.js" />
+    <Content Include="Scripts\thamkhao\suatvondautucongviec.js" />
+    <Content Include="Scripts\thamkhao\timkiemchisogia.js" />
+    <Content Include="Scripts\thamkhao\timkiemdinhmuc.js" />
+    <Content Include="Scripts\thamkhao\timkiemdongia.js" />
+    <Content Include="Scripts\thamkhao\timkiemhopdong.js" />
+    <Content Include="Scripts\thamkhao\timkiemsuatvondautu.js" />
+    <Content Include="Scripts\thamkhao\tkbanggiamaythicong.js" />
+    <Content Include="Scripts\thamkhao\tkbanggianhancong.js" />
+    <Content Include="Scripts\thamkhao\tkbanggiavatlieu.js" />
+    <Content Include="Scripts\thongtintaikhoan.js" />
+    <Content Include="Scripts\timedongho.js" />
+    <Content Include="Scripts\timkiemdinhmuc.js" />
+    <Content Include="Scripts\timkiemdinhmucchiphi.js" />
+    <Content Include="Scripts\timkiemdongia.js" />
+    <Content Include="Scripts\tkbanggiamaythicong.js" />
+    <Content Include="Scripts\tkbanggianhancong.js" />
+    <Content Include="Scripts\tkbanggiavatlieu.js" />
+    <Content Include="Scripts\vit-gallery.js" />
+    <Content Include="Scripts\vit-gallery.min.js" />
+    <Content Include="UploadedFiles\Avatars\avatar.png" />
+    <Content Include="UploadedFiles\Avatars\DSC_0060.JPG" />
+    <Content Include="UploadedFiles\Avatars\DSC_0128.JPG" />
+    <Content Include="UploadedFiles\Avatars\DSC_0128_1.JPG" />
+    <Content Include="UploadedFiles\Avatars\File5034.JPG" />
+    <Content Include="UploadedFiles\Avatars\File5810.JPG" />
+    <Content Include="UploadedFiles\Avatars\File5810_1.JPG" />
+    <Content Include="UploadedFiles\Avatars\images1.jpg" />
+    <Content Include="UploadedFiles\banner\1557306324-Banner.jpg" />
+    <Content Include="UploadedFiles\banner\banner-noel-2.jpg" />
+    <Content Include="UploadedFiles\banner\banner_left_cv.png" />
+    <Content Include="UploadedFiles\banner\banner_noel_1.jpg" />
+    <Content Include="UploadedFiles\banner\banner_phai_1.png" />
+    <Content Include="UploadedFiles\banner\banner_right_cv.png" />
+    <Content Include="UploadedFiles\banner\banner_trai_1.png" />
+    <Content Include="UploadedFiles\banner\banner_web.jpg" />
+    <Content Include="UploadedFiles\banner\bgTraCuu.png" />
+    <Content Include="UploadedFiles\banner\bgTraCuu_1.png" />
+    <Content Include="UploadedFiles\banner\bgTraCuu_1_2.png" />
+    <Content Include="UploadedFiles\banner\c30739a3bbe81402efd2780aca13911b-600x219.jpg" />
+    <Content Include="UploadedFiles\banner\thumb_1557306324-Banner.jpg" />
+    <Content Include="UploadedFiles\banner\thumb_banner-noel-2.jpg" />
+    <Content Include="UploadedFiles\banner\thumb_banner_left_cv.png" />
+    <Content Include="UploadedFiles\banner\thumb_banner_noel_1.jpg" />
+    <Content Include="UploadedFiles\banner\thumb_banner_phai_1.png" />
+    <Content Include="UploadedFiles\banner\thumb_banner_right_cv.png" />
+    <Content Include="UploadedFiles\banner\thumb_banner_trai_1.png" />
+    <Content Include="UploadedFiles\banner\thumb_banner_web.jpg" />
+    <Content Include="UploadedFiles\banner\thumb_bgTraCuu.png" />
+    <Content Include="UploadedFiles\banner\thumb_bgTraCuu_1.png" />
+    <Content Include="UploadedFiles\banner\thumb_bgTraCuu_1_2.png" />
+    <Content Include="UploadedFiles\banner\thumb_c30739a3bbe81402efd2780aca13911b-600x219.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\1474502400000bchsh_230x80d.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\1474502400000htsh_230x80b.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\1489536000000logocchn2.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\1515542400000qcvn162017.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\1545955200000tietkiem_nl_02.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\250px-Emblem_of_Vietnam-svg.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\a1a.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\BaoXD.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\BXD.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\HV.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\KHCN.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\KTQG.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\ktsVN.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\MKD.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_BaoXD.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_BXD.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_HV.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_KHCN.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_KTQG.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_ktsVN.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_MKD.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_VKTQG.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_VKTXD.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\thumb_VLQG.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\VKTQG.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\VKTXD.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-Lien-ket-web\VLQG.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\0814_image001.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\3707_image001.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\3709_image004.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\3710_image006.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\4-0-2.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\do-thi-xanh.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\hanquoc1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\images-1-.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\images.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\images1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\imagesbotruongxaydung.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\imagescuochop.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\images_1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\index.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\song-duong-1572501570232.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_0814_image001.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_3707_image001.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_3709_image004.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_3710_image006.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_4-0-2.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_do-thi-xanh.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_hanquoc1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_images-1-.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_images.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_images1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_imagesbotruongxaydung.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_imagescuochop.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_images_1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_index.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Anh-tin-nganh-xay-dung\thumb_song-duong-1572501570232.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\avatar.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\avatar2.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\avatar3.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\avatar5.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\banner.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\bgNew1712.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\bgTraCuu.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\bgTraCuu_1 - Copy.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\bgTraCuu_1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\bgTraCuu_2 - Copy.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\bgTraCuu_2.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\bridge.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\building.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\city.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\cocautochuc-2.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\cocautochuc-3.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\cocautochuc.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Dang-Hoai-Nam.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\eiffel.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Ho-Ngoc-Son.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Ho-Ngoc-Son2.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Hoang-Anh-Tuan.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\images.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\images1.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Le-Anh-Vu.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Le-Manh-Hung.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Ngo-Thi-Thu-Thuy.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Nguyen-Bac-Thuy.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Nguyen-Thanh-Nam.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Nguyen-Van-Duong.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Pham-Van-Khanh_2.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\sodotochuc-4.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_1474502400000bchsh_230x80d.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_1474502400000htsh_230x80b.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_1489536000000logocchn2.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_1515542400000qcvn162017.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_1545955200000tietkiem_nl_02.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_250px-Emblem_of_Vietnam-svg.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_a1a.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_avatar.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_avatar2.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_avatar3.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_avatar5.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_banner.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_bgTraCuu.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_bgTraCuu_1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_bridge.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_building.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_city.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_cocautochuc-2.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_cocautochuc-3.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_cocautochuc.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Dang-Hoai-Nam.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_eiffel.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Ho-Ngoc-Son.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Ho-Ngoc-Son2.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Hoang-Anh-Tuan.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_images.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_images1.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Le-Anh-Vu.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Le-Manh-Hung.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Ngo-Thi-Thu-Thuy.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Nguyen-Bac-Thuy.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Nguyen-Thanh-Nam.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Nguyen-Van-Duong.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Pham-Van-Khanh_1_1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Pham-Van-Khanh_2.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_sodotochuc-4.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_thumb_Pham-Van-Khanh_1_1.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Tran-Thi-My-Lan.JPG" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Truong-Thi-Thu-Thanh.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_Vu-Quoc-Trong.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\thumb_xbxd.png" />
+    <Content Include="UploadedFiles\Hinh-Anh\Tran-Thi-My-Lan.JPG" />
+    <Content Include="UploadedFiles\Hinh-Anh\Truong-Thi-Thu-Thanh.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\Vu-Quoc-Trong.jpg" />
+    <Content Include="UploadedFiles\Hinh-Anh\xbxd.png" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\2457052_beautiful_11.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\60339763_2370181739707043_8292092237953630208_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\60730544_2377682412290309_6637945846585360384_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\60870631_2374418812616669_5575977610275454976_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\60872355_2376077845784099_5825009920155582464_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\60898157_2374418865949997_5301334603682807808_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\60965424_2381456041912946_653561621494366208_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\61269622_2383064088418808_6669431968364494848_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\61329255_2377682522290298_6426342621911711744_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\61355410_2389529431105607_7872395292283240448_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\61375704_2387840181274532_5060365716943798272_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\61386464_2387840301274520_7940849576263548928_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\61619321_2382844485107435_1931458814624661504_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\61965002_2399187850139765_137595234446999552_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\62476928_2404258662966017_9087166366061953024_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\64687127_2430608083664408_3505342420533379072_n-1-.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\64687127_2430608083664408_3505342420533379072_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\65501718_2447107245347825_2299678708941717504_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\65551945_2433901623335054_1467750415654191104_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\65692933_2447106992014517_8559211161923354624_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\65770493_2447107078681175_4173499882792812544_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_2457052_beautiful_11.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_60339763_2370181739707043_8292092237953630208_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_60730544_2377682412290309_6637945846585360384_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_60870631_2374418812616669_5575977610275454976_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_60872355_2376077845784099_5825009920155582464_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_60898157_2374418865949997_5301334603682807808_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_60965424_2381456041912946_653561621494366208_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_61269622_2383064088418808_6669431968364494848_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_61329255_2377682522290298_6426342621911711744_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_61355410_2389529431105607_7872395292283240448_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_61375704_2387840181274532_5060365716943798272_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_61386464_2387840301274520_7940849576263548928_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_61619321_2382844485107435_1931458814624661504_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_61965002_2399187850139765_137595234446999552_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_62476928_2404258662966017_9087166366061953024_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_64687127_2430608083664408_3505342420533379072_n-1-.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_64687127_2430608083664408_3505342420533379072_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_65501718_2447107245347825_2299678708941717504_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_65551945_2433901623335054_1467750415654191104_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_65692933_2447106992014517_8559211161923354624_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Abum-Hoa-Hong\thumb_65770493_2447107078681175_4173499882792812544_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Anh-Bai-viet\img-0120.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Anh-Bai-viet\thumb_img-0120.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\anh-cuc-dep-ve-hoa-huong-duong_022805801.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\anh-dep-hoa-huong-duong-ruc-ro_022805911.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\anh-hoa-huong-duong-dep-duoi-nang-som_022806095.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\anh-hoa-huong-duong-dep-nhat_022806142.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\anh-hoa-huong-duong-dep_022806252.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-canh-dong-hoa-huong-duong_022806455.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-dep-hoa-huong-duong-duoi-nang_022806548.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-dep-hoa-huong-duong-tuoi_022806580.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-dep-hoa-huong-duong-va-ong_022806689.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-dep-ve-hoa-huong-duong_022806830.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-dep-ve-nhung-bong-hoa-huong-duong_022806892.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-hoa-huong-duong-cuc-dep_022807080.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-hoa-huong-duong-huong-ve-mat-troi_022807439.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-hoa-huong-duong-tu-nhien_022807752.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-hoa-huong-duong-tuoi-dep_022807814.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-lo-hoa-huong-duong-dep_022808033.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\hinh-anh-nhung-bong-hoa-huong-duong_022808189.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_anh-cuc-dep-ve-hoa-huong-duong_022805801.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_anh-dep-hoa-huong-duong-ruc-ro_022805911.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_anh-hoa-huong-duong-dep-duoi-nang-som_022806095.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_anh-hoa-huong-duong-dep-nhat_022806142.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_anh-hoa-huong-duong-dep_022806252.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-canh-dong-hoa-huong-duong_022806455.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-dep-hoa-huong-duong-duoi-nang_022806548.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-dep-hoa-huong-duong-tuoi_022806580.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-dep-hoa-huong-duong-va-ong_022806689.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-dep-ve-hoa-huong-duong_022806830.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-dep-ve-nhung-bong-hoa-huong-duong_022806892.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-hoa-huong-duong-cuc-dep_022807080.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-hoa-huong-duong-huong-ve-mat-troi_022807439.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-hoa-huong-duong-tu-nhien_022807752.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-hoa-huong-duong-tuoi-dep_022807814.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-lo-hoa-huong-duong-dep_022808033.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hoa-Huong-Duong\thumb_hinh-anh-nhung-bong-hoa-huong-duong_022808189.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4355.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4451.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4459.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4468.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4503.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4574.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4630.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4640.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4661.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4716.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4723.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4765.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4788.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4806.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4815.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4878.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\File4966.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4355.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4451.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4459.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4468.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4503.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4574.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4630.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4640.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4661.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4716.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4723.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4765.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4788.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4806.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4815.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4878.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Hue\thumb_File4966.JPG" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\71141510_2437022473077961_4424271426794553344_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\71531004_2438786752901533_528856631874682880_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\71803731_2457695547677320_551977321297346560_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\72258907_2457695464343995_7030102005959884800_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\72277382_2461498770630331_7012012810594942976_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\72322061_2468056243307917_8665275864629379072_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\72346265_2465720346874840_6480943987094978560_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\72433135_2461628340617374_8227979908211539968_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\72567054_2465617293551812_6119984116516519936_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\72614841_2457691644344377_6241022170433060864_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\72970022_2457695667677308_47560530805653504_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\73105055_2467826393330902_1395430081286897664_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\73229606_2457691121011096_5325627338140942336_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\76175670_2809929742359295_4913869274444988416_n.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_71141510_2437022473077961_4424271426794553344_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_71531004_2438786752901533_528856631874682880_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_71803731_2457695547677320_551977321297346560_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_72258907_2457695464343995_7030102005959884800_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_72277382_2461498770630331_7012012810594942976_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_72322061_2468056243307917_8665275864629379072_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_72346265_2465720346874840_6480943987094978560_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_72433135_2461628340617374_8227979908211539968_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_72567054_2465617293551812_6119984116516519936_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_72614841_2457691644344377_6241022170433060864_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_72970022_2457695667677308_47560530805653504_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_73105055_2467826393330902_1395430081286897664_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_73229606_2457691121011096_5325627338140942336_o.jpg" />
+    <Content Include="UploadedFiles\Thu-Vien\Thien-nhien-1\thumb_76175670_2809929742359295_4913869274444988416_n.jpg" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Areas\HelpPage\Views\_ViewStart.cshtml" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\Header.cshtml" />
+    <Content Include="Views\Shared\Footer.cshtml" />
+    <Content Include="Views\Shared\Right.cshtml" />
+    <Content Include="Views\Post\Index.cshtml" />
+    <Content Include="Views\Post\Detail.cshtml" />
+    <Content Include="Views\Shared\_Layout1.cshtml" />
+    <Content Include="Views\Shared\TinTucNew.cshtml" />
+    <Content Include="Views\Page\Index.cshtml" />
+    <Content Include="Views\Contact\Index.cshtml" />
+    <Content Include="Views\Library\Index.cshtml" />
+    <Content Include="UploadedFiles\Huong-dan-su-dung\HDTC_Ca_may_va_TBTC.pdf" />
+    <Content Include="UploadedFiles\Huong-dan-su-dung\HDTC_Chi_so_gia.pdf" />
+    <Content Include="UploadedFiles\Huong-dan-su-dung\HDTC_Dinh_muc.pdf" />
+    <Content Include="UploadedFiles\Huong-dan-su-dung\HDTC_Don_gia.pdf" />
+    <Content Include="UploadedFiles\Huong-dan-su-dung\HDTC_Gia_nhan_cong.pdf" />
+    <Content Include="UploadedFiles\Huong-dan-su-dung\HDTC_Gia_vat_lieu.pdf" />
+    <Content Include="UploadedFiles\Huong-dan-su-dung\HDTC_Hop_dong_XD.pdf" />
+    <Content Include="UploadedFiles\Huong-dan-su-dung\HDTC_Suat_von_dau_tu.pdf" />
+    <Content Include="UploadedFiles\Huong-dan-su-dung\HDTC_Tim_kiem_VB.pdf" />
+    <Content Include="UploadedFiles\SmartCE\SmartCE.rar" />
+    <Content Include="UploadedFiles\Van-ban\05-BXD-signed.pdf" />
+    <Content Include="UploadedFiles\Van-ban\13_2017_TT-BXD.pdf" />
+    <Content Include="UploadedFiles\Van-ban\24-BXD-signed.pdf" />
+    <Content Include="UploadedFiles\Van-ban\BXD_06-VBHN-BXD_22112019.pdf" />
+    <Content Include="Templates\congviecdinhmuc.xlsx" />
+    <Content Include="Templates\danhsachcongviec.xlsx" />
+    <Content Include="Templates\GiaCaMay.xlsx" />
+    <Content Include="Templates\GiaNhanCong.xlsx" />
+    <Content Include="Templates\GiaVatLieu.xlsx" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\PrintHtml.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ResetPassword.cshtml" />
+    <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\ThongTinTaiKhoan.cshtml" />
+    <Content Include="Views\BangGiaMayThiCong\Index.cshtml" />
+    <Content Include="Views\BangGiaMayThiCong\IndexMayThiCong.cshtml" />
+    <Content Include="Views\BangGiaNhanCong\Index.cshtml" />
+    <Content Include="Views\BangGiaNhanCong\IndexNhanCong.cshtml" />
+    <Content Include="Views\BangGiaVatLieu\Index.cshtml" />
+    <Content Include="Views\BangGiaVatLieu\IndexBangGia.cshtml" />
+    <Content Include="Views\ChiSoGia\Index.cshtml" />
+    <Content Include="Views\ChiSoGia\TraCuuChiSoGia.cshtml" />
+    <Content Include="Views\DeXuatChiSoGia\Index.cshtml" />
+    <Content Include="Views\DeXuatDinhMuc\Index.cshtml" />
+    <Content Include="Views\DeXuat\Index.cshtml" />
+    <Content Include="Views\DeXuatGiaMayThiCong\Index.cshtml" />
+    <Content Include="Views\DeXuatGiaNhanCong\Index.cshtml" />
+    <Content Include="Views\DeXuatGiaVatLieu\Index.cshtml" />
+    <Content Include="Views\DeXuatQuanLyHopDong\Index.cshtml" />
+    <Content Include="Views\DeXuatSuatVonDauTu\Index.cshtml" />
+    <Content Include="Views\DinhMucChiPhi\Index.cshtml" />
+    <Content Include="Views\DinhMucChiPhi\IndexDinhMuc.cshtml" />
+    <Content Include="Views\Document\Detail.cshtml" />
+    <Content Include="Views\Document\Index.cshtml" />
+    <Content Include="Views\DonGia\Index.cshtml" />
+    <Content Include="Views\DonGia\TraCuuCongViec.cshtml" />
+    <Content Include="Views\Feedback\Index.cshtml" />
+    <Content Include="Views\PagePhanMem\Index.cshtml" />
+    <Content Include="Views\QuanLyHopDong\HopDongChiTiet.cshtml" />
+    <Content Include="Views\QuanLyHopDong\Index.cshtml" />
+    <Content Include="Views\Rss\Rss.cshtml" />
+    <Content Include="Views\SearchDinhMuc\Index.cshtml" />
+    <Content Include="Views\SearchDinhMuc\IndexDinhMuc.cshtml" />
+    <Content Include="Views\SiteMap\Index.cshtml" />
+    <Content Include="Views\SuatVonDauTu\Index.cshtml" />
+    <Content Include="Views\SuatVonDauTu\TraCuuSuatVonDauTu.cshtml" />
+    <Content Include="Views\ThamKhaoBangGiaMayThiCong\Index.cshtml" />
+    <Content Include="Views\ThamKhaoBangGiaMayThiCong\IndexMayThiCong.cshtml" />
+    <Content Include="Views\ThamKhaoBangGiaNhanCong\Index.cshtml" />
+    <Content Include="Views\ThamKhaoBangGiaNhanCong\IndexNhanCong.cshtml" />
+    <Content Include="Views\ThamKhaoBangGiaVatLieu\Index.cshtml" />
+    <Content Include="Views\ThamKhaoBangGiaVatLieu\IndexBangGia.cshtml" />
+    <Content Include="Views\ThamKhaoChiSoGia\Index.cshtml" />
+    <Content Include="Views\ThamKhaoChiSoGia\TraCuuChiSoGia.cshtml" />
+    <Content Include="Views\ThamKhaoDinhMucChiPhi\Index.cshtml" />
+    <Content Include="Views\ThamKhaoDinhMucChiPhi\IndexDinhMuc.cshtml" />
+    <Content Include="Views\ThamKhaoDinhMuc\Index.cshtml" />
+    <Content Include="Views\ThamKhaoDinhMuc\IndexDinhMuc.cshtml" />
+    <Content Include="Views\ThamKhaoDonGia\Index.cshtml" />
+    <Content Include="Views\ThamKhaoDonGia\TraCuuCongViec.cshtml" />
+    <Content Include="Views\ThamKhaoQuanLyHopDong\HopDongChiTiet.cshtml" />
+    <Content Include="Views\ThamKhaoQuanLyHopDong\Index.cshtml" />
+    <Content Include="Views\ThamKhaoSuatVonDauTu\Index.cshtml" />
+    <Content Include="Views\ThamKhaoSuatVonDauTu\TraCuuSuatVonDauTu.cshtml" />
+    <Content Include="Views\Shared\_LayoutDeXuat.cshtml" />
+    <Content Include="Views\HuongDan\Index.cshtml" />
+    <Content Include="Views\Library\Detail.cshtml" />
+    <Content Include="Views\Home\BannerLeftRight.cshtml" />
+    <Content Include="Views\Home\DuongDanMenu.cshtml" />
+    <Content Include="Views\Home\MenuHuongDan.cshtml" />
+    <Content Include="Views\Home\MenuTraCuu.cshtml" />
+    <Content Include="Views\Home\MenuTrangChu.cshtml" />
+    <Content Include="Views\Shared\BannerTraCuu.cshtml" />
+    <Content Include="Views\Shared\_LayoutTimKiem.cshtml" />
+    <Content Include="Views\Shared\_LayoutTraCuu.cshtml" />
+    <Content Include="Views\Shared\_LayoutTrangChu.cshtml" />
+    <Content Include="Views\Shared\MenuLeft.cshtml" />
+    <Content Include="Views\Shared\MenuPage.cshtml" />
+    <Content Include="Views\Shared\QuangBa.cshtml" />
+    <Content Include="webfonts\fa-brands-400.eot" />
+    <Content Include="webfonts\fa-brands-400.ttf" />
+    <Content Include="webfonts\fa-brands-400.woff" />
+    <Content Include="webfonts\fa-brands-400.woff2" />
+    <Content Include="webfonts\fa-regular-400.eot" />
+    <Content Include="webfonts\fa-regular-400.ttf" />
+    <Content Include="webfonts\fa-regular-400.woff" />
+    <Content Include="webfonts\fa-regular-400.woff2" />
+    <Content Include="webfonts\fa-solid-900.eot" />
+    <Content Include="webfonts\fa-solid-900.ttf" />
+    <Content Include="webfonts\fa-solid-900.woff" />
+    <Content Include="webfonts\fa-solid-900.woff2" />
+    <Content Include="Views\Post\PrintPost.cshtml" />
+    <Content Include="Views\Post\Search.cshtml" />
+    <Content Include="Templates\DeXuat\01 Phu luc thong tu ve CSDL_dinh muc su dung vat lieu_bang 1.xlsx" />
+    <Content Include="Templates\DeXuat\02 Phu luc thong tu ve CSDL_dinh muc nang suat lao dong_bang 2.xlsx" />
+    <Content Include="Templates\DeXuat\03 Phu luc thong tu ve CSDL_dinh muc nang suat may va tbtc_bang 3.xlsx" />
+    <Content Include="Templates\DeXuat\04 Phu luc thong tu ve CSDL_dinh muc du toan XDCT_bang 4,5.xlsx" />
+    <Content Include="Templates\DeXuat\05 Phu luc thong tu ve CSDL_dinh muc chi phi QLDA va TVDTXD_bang 6,7.xlsx" />
+    <Content Include="Templates\DeXuat\06 Phu luc thong tu ve CSDL_dinh muc chi phi gian tiep_bang 8.xlsx" />
+    <Content Include="Templates\DeXuat\07 Phu luc thong tu ve CSDL_suat von dau tu_bang 9,10,11.xlsx" />
+    <Content Include="Templates\DeXuat\08 Phu luc thong tu ve CSDL_gia vat lieu_bang 12,13.xlsx" />
+    <Content Include="Templates\DeXuat\09 Phu luc thong tu ve CSDL_don gia nhan cong_bang 14,15.xlsx" />
+    <Content Include="Templates\DeXuat\10 Phu luc thong tu ve CSDL_don gia may thi cong_bang 16 den 21.xlsx" />
+    <Content Include="Templates\DeXuat\11 Phu luc thong tu ve CSDL_don gia xay dung cong trinh_bang 22,23,24.xlsx" />
+    <Content Include="Templates\DeXuat\12 Phu luc thong tu ve CSDL_chi so gia_bang 25 den 29.xlsx" />
+    <Content Include="Templates\DeXuat\13 Phu luc thong tu ve CSDL_du an DTXD va hop dong xay dung_bang 30.xlsx" />
+    <Content Include="Templates\congviecdongia.xlsx" />
+    <Content Include="Views\TraCuu\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Controllers\Api\DeXuatDinhMuc\" />
+    <Folder Include="UploadedFiles\DeXuatDinhMuc\" />
+    <Folder Include="Views\DeXuatApi\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-theme.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.3.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Common\Common.csproj">
+      <Project>{1311e4df-55c4-4a7d-b9bb-73be81cc945c}</Project>
+      <Name>Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Data\Data.csproj">
+      <Project>{d8d386be-8277-46a2-8935-3ff0e1f7b4c6}</Project>
+      <Name>Data</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>49822</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44382/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

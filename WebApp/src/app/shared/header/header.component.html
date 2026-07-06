@@ -1,0 +1,263 @@
+<header class="main-header">
+  <a (click)="clickHome()" class="logo">
+    <span class="logo-mini"> <b>HT</b></span>
+    <span class="logo-lg" style="cursor: pointer">
+      <b>QUẢN TRỊ CỔNG THÔNG TIN</b>
+    </span>
+  </a>
+  <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+    <span class="sr-only">Toggle navigation</span>
+    <span class="icon-bar"></span>
+    <span class="icon-bar"></span>
+    <span class="icon-bar"></span>
+  </a>
+  <nav class="navbar navbar-static-top">
+    <div class="menu-header">
+      <ul class="list-inline left-ul">
+        <li *ngFor="let item of functions">
+          <a routerLinkActive="active" routerLink="{{ item.Url }}" (click)="activeMenu(item.IdFunction)">
+            <i class="{{ item.IconCss }}"></i>
+            {{ item.Name }}</a>
+        </li>
+      </ul>
+    </div>
+    <div class="navbar-custom-menu">
+      <ul class="nav navbar-nav">
+        <li class="dropdown messages-menu">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <i class="fa fa-bell-o"></i>
+            <span class="label label-success" *ngIf="thongbaos && thongbaos?.length > 0">{{thongbaos.length}}</span>
+          </a>
+          <ul class="dropdown-menu noti-outter">
+            <li class="noti-header" *ngIf="thongbaos && thongbaos?.length > 0">{{thongbaos?.length}} thông báo mới</li>
+            <li *ngIf="thongbaos && thongbaos?.length > 0">
+              <ul class="menu noti-list">
+                <li *ngFor="let tb of thongbaos">
+                  <div class="noti-User">
+                    {{tb.TenUser}}
+                  </div>
+                  <div class="noti-Body" (click)="redirectTo(tb.Link, tb.Content, tb.Id)">
+                    <h4>
+                      {{tb.Title}}
+                    </h4>
+                    <p>{{tb.Content}}</p>
+                  </div>
+                  <div class="noti-bottom">
+                    <p class="noti-date">{{tb.CreatedDate | date : 'HH:mm dd/MM/yyyy'}}</p>
+                    <a class="noti-daxem" (click)="danhDauDaDocThongBao(tb.Id)">Đã xem</a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li class="noti-footer">
+              <a class="noti-xemtatca" (click)="showAllThongBao()">Xem tất cả</a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="http://cuckinhtexd.gov.vn/" target="_blank"><i class="fa fa-globe" aria-hidden="true"></i> Cổng thông
+            tin</a>
+        </li>
+        <li class="dropdown user user-menu">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <img src="{{ baseFolder + user.avatar }}" class="user-image" alt="{{ user.fullName }}" />
+            <span class="hidden-xs">{{ user.fullName }}</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li class="user-header">
+              <img src="{{ baseFolder + user.avatar }}" class="img-circle" alt="User Image" />
+              <p>
+                {{ user.fullName }}
+                <small>{{ user.username }}</small>
+              </p>
+            </li>
+            <li class="user-footer">
+              <div class="pull-left">
+                <a href="javascript:void(0);" class="btn btn-default btn-flat" (click)="showEditPassModal()">Đổi mật
+                  khẩu</a>
+              </div>
+              <div class="pull-right">
+                <a href="javascript:void(0);" class="btn btn-default btn-flat" (click)="logout()">Thoát</a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- Model đổi mật khẩu -->
+<div bsModal #modalEditPass="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true" (onShown)="onShow($event)">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">Đổi mật khẩu</h4>
+        <button type="button" class="close pull-right" (click)="modalEditPass.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChangePass(addEditForm.valid)"
+          *ngIf="entity">
+          <div class="box-body">
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-4 control-label">Mật khẩu cũ</label>
+              <div class="col-sm-8">
+                <input type="password" class="form-control" #currentPassword="ngModel"
+                  pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).*$" [(ngModel)]="entity.currentPassword" required
+                  minlength="6" name="currentPassword" placeholder="Nhập mật khẩu cũ" focus />
+                <small [hidden]="
+                    currentPassword.valid ||
+                    (currentPassword.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Mật khẩu phải lớn hơn 6 ký tự có chữ thường, chữ hoa và số
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-4 control-label">Mật khẩu mới</label>
+              <div class="col-sm-8">
+                <input type="password" class="form-control" #password="ngModel"
+                  pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).*$" [(ngModel)]="entity.Password" required
+                  minlength="6" name="password" placeholder="Nhập mật khẩu mới" />
+                <small [hidden]="
+                    password.valid ||
+                    (password.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Mật khẩu phải lớn hơn 6 ký tự có chữ thường, chữ hoa và số
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputEmail3" class="col-sm-4 control-label">Xác nhận mật khẩu</label>
+              <div class="col-sm-8">
+                <input type="password" class="form-control" #confirmpassword="ngModel"
+                  [(ngModel)]="entity.ConfirmPassword" required validateEqual="password" name="confirmpassword"
+                  placeholder="Nhập lại mật khẩu mới" />
+                <small [hidden]="
+                    confirmpassword.valid ||
+                    (confirmpassword.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Xác nhận mật khẩu sai
+                </small>
+              </div>
+            </div>
+          </div>
+          <div class="box-footer text-right">
+            <button type="submit" class="btn btn-primary" [disabled]="
+                !addEditForm.form.valid ||
+                entity.Password != entity.ConfirmPassword
+              ">
+              Lưu
+            </button>
+            <button type="button" (click)="modalEditPass.hide()" class="btn btn-danger">
+              Hủy
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div bsModal #modalThongBao="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">Danh sách thông báo</h4>
+        <button type="button" class="close pull-right" (click)="modalThongBao.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row" style="padding:8px 0;">
+          <div class="col-md-6">
+            <div class="input-group" style="display: flex;">
+              <input type="text" class="form-control" name="filterTB" (keyup.enter)="loadDanhSachThongBao()"
+                [(ngModel)]="filterTB" placeholder="Từ khóa" style="width:80%;">
+              <ng-select2 class="select-chon" name="donvibanhanh" [data]="listreads" [(ngModel)]="isRead"
+                style="width:20%;">
+              </ng-select2>
+              <span class="input-group-btn">
+                <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadDanhSachThongBao()"
+                  title="Tìm kiếm">
+                  <i class="fa fa-search"></i>
+                </button>
+              </span>
+            </div>
+          </div>
+          <div class="col-md-6 text-right">
+            <a class="" (click)="chontatca()" title="{{chontoanbotb ? 'Bỏ chọn tất cả':'Chọn tất cả'}}">
+              {{chontoanbotb ? 'Bỏ chọn tất cả':'Chọn tất cả'}}
+            </a>
+            <button class="btn btn-success btn-sm" (click)="daxemnhieu()" title="Đã xem">
+              <i class="fa fa-check"></i>
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="xoaThongBao()" title="Xóa">
+              <i class="fa fa-trash"></i>
+            </button>
+          </div>
+        </div>
+        <div class="row">
+          <table class="table table-bordered table-striped table-hover">
+            <thead>
+              <tr>
+                <th class="table-checkbox">
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="all" [checked]="isAllChecked()" (change)="checkAll($event)" />
+                    <span class="helping-el"></span>
+                  </label>
+                </th>
+                <th>Tiêu đề/ Nội Dung</th>
+                <th>Người gửi</th>
+                <th>Ngày gửi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of danhsachthongbaos" [class]="item.HasRead == true ? 'dadoc' : 'chuadoc'">
+                <td class="table-checkbox" (click)="ClickRow(item)">
+                  <label class="custom-checkbox">
+                    <input type="checkbox" value="{{item.Id}}" [checked]="item.Checked" disabled />
+                    <span class="helping-el"></span>
+                  </label>
+                </td>
+                <td (click)="redirectTo(item.Link, item.Content, item.Id)" style="cursor: pointer;">{{item.Title}}
+                  <br />
+                  {{item.Content}}
+                </td>
+                <td>{{item.TenUser}}</td>
+                <td>{{item.CreatedDate | date : 'HH:mm dd/MM/yyyy'}}</td>
+
+              </tr>
+              <tr *ngIf="danhsachthongbaos?.length == 0">
+                <td colspan="100%">
+                  Không có bản ghi được tìm thấy!
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row" *ngIf="danhsachthongbaos?.length > 0">
+          <div class="col-md-5">
+            <div class="dataTables_info">
+              <span>Tổng bản ghi: {{totalRowTB}}</span>
+            </div>
+          </div>
+          <div class="col-md-7 text-right">
+            <div class="page">
+              <pagination [boundaryLinks]="true" [itemsPerPage]="pageSizeTB" (pageChanged)="pageChangedTB($event)"
+                [totalItems]="totalRowTB" [maxSize]="maxSizeTB" [(ngModel)]="pageIndexTB" class="pagination-sm"
+                previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div [ngBusy]="busy"></div>

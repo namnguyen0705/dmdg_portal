@@ -1,0 +1,374 @@
+﻿@model WebAPI.Models.Web.DocumentPageViewModel
+@{
+    /**/
+
+    ViewBag.Title = "Văn bản";
+    Layout = "~/Views/Shared/_LayoutGiaThiTruong.cshtml";
+}
+@{ 
+    string bread = "";
+    var cq = Request.Params["coQuanBanHanh"];
+    if(cq != null && cq != "")
+    {
+        if (Model.CoQuanBanHanhs.Where(x => x.Id == Convert.ToInt32(cq)).Count() > 0)
+        {
+            bread = Model.CoQuanBanHanhs.Where(x => x.Id == Convert.ToInt32(cq)).FirstOrDefault().TenCoQuan;
+        }
+    }
+    var loaivb = Request.Params["loaiVanBan"];
+    if (loaivb != null && loaivb != "")
+    {
+        bread = Model.DocumentCategories.Where(x => x.Id == Convert.ToInt32(loaivb)).FirstOrDefault().Name;
+    }
+}
+<style>
+    .hidden-item {
+        visibility: hidden;
+        display: table-column;
+    }
+    .hidden-table-item {
+        display: none;
+    }
+    .trich-yeu {
+        width: auto;
+    }
+    .display-none {
+        display: none;
+    }
+    .column-date{width:100px;}
+    .column-name {
+        width: 110px;
+    }
+    li.active a {
+        font-weight: bold;
+        color: orange;
+    }
+</style>
+<div class="underMenu">
+    <div class="col-md-9 hidden-sm hidden-xs col-lg-9" style="padding: 0;">
+        <ul class="breadcrumb">
+            <li><a href="/index.html">TRANG CHỦ</a></li>
+            <li><a href="/tra-cuu-csdl.html">HỆ THỐNG CSDL</a></li>
+            <li><a href="/van-ban.html">VĂN BẢN</a></li>
+            @if (bread != "")
+            {
+                <li><a>@bread.ToUpper()</a></li>
+            }
+        </ul>
+    </div>
+    <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3" style="padding: 0;line-height: 32px; padding-right: 16px;">
+        <div id="clock" class="ngay-hien-tai"></div>
+    </div>
+</div>
+    @*<ul class="breadcrumb">
+        <li><a href="/index.html">TRANG CHỦ</a></li>
+        <li><a href="/tra-cuu-csdl.html">HỆ THỐNG CSDL</a></li>
+        <li><a href="/van-ban.html">VĂN BẢN</a></li>
+        @if (bread != "")
+        {
+            <li><a>@bread.ToUpper()</a></li>
+        }
+        <div id="clock" class="ngay-hien-tai"></div>
+    </ul>*@
+<div class="row">
+    <div class="col-md-3">
+        <div class="box-tintuc-header">
+            <h4>Cơ quan ban hành</h4>
+        </div>
+        <div class="dm-van-ban">
+            <ul>
+                @foreach (var item in ViewBag.CoQuanBanHanh)
+                {
+                    string sClass = "";
+                    if (Model.isLoai == 0 && Model.IdCoQuanBanHanh == item.Id)
+                    {
+                        sClass = "active";
+                    }
+                    <li onclick="changeCoQuanBanHanh(@item.Id)" class="@sClass"><a href="#"><i class="glyphicon glyphicon-chevron-right"></i> @item.TenCoQuan</a></li>
+                }
+            </ul>
+        </div>
+        <div class="box-tintuc-header">
+            <h4>Loại văn bản</h4>
+        </div>
+        <div class="dm-van-ban">
+            <ul>
+                @foreach (var item in ViewBag.LoaiVanBan)
+                {
+                    string sClass = "";
+                    if (Model.isLoai == 1 && Model.IdLoaiVanBan == item.Id)
+                    {
+                        sClass = "active";
+                    }
+                    <li onclick="changeLoaiVanBan(@item.Id)" class="@sClass"><a href="#"><i class="glyphicon glyphicon-chevron-right"></i> @item.Name</a></li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="box box-primary">
+            <div class="box-header">
+                <h4>Tìm kiếm văn bản</h4>
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal frm-tracuu" method="get">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label>Nội dung tìm kiếm</label>
+                            <input type="text" class="form-control" name="filter" placeholder="Nhập nội dung tìm kiếm" autofocus="autofocus" value="@Model.TenVanban">
+                        </div>
+                    </div>
+                    <input id="isLoai"
+                           name="isLoai"
+                           type="hidden"
+                           value="@Model.isLoai" />
+                    @if (Model.isVanBanHoiDap)
+                    {
+                        <div class="form-group hidden-item">
+                            <div class="col-sm-7">
+                                <label>Loại văn bản</label>
+                                <select class="form-control select2" name="loaiVanBan">
+                                    @if (Model.DocumentCategories.Count() > 1)
+                                    {
+                                    <option value="">Tất cả</option>
+                                    }
+                                    @foreach (var item in Model.DocumentCategories)
+                                    {
+                                        <option value="@item.Id" @(Model.IdLoaiVanBan == item.Id ? "selected" : "")>@item.Name</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-sm-5">
+
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-7">
+                                <label>Cơ quan ban hành</label>
+                                <select class="form-control select2" name="coQuanBanHanh">
+                                    @if (Model.CoQuanBanHanhs.Count() > 1)
+                                    {
+                                        <option value="">Tất cả</option>
+                                    }
+                                        @foreach (var item in Model.CoQuanBanHanhs)
+                                        {
+                                            <option value="@item.Id" @(Model.IdCoQuanBanHanh == item.Id ? "selected" : "")>@item.TenCoQuan</option>
+                                        }
+                                    </select>
+                            </div>
+                            <div class="col-sm-5">
+                                <label>Năm ban hành</label>
+                                <select class="form-control select2" name="namBanHanh">
+                                    <option value="">Tất cả</option>
+                                    @{
+                                        var namHienTai = DateTime.Now.Year;
+                                    }
+
+                                    @*@for (int i = 2019; i <= namHienTai; i++)
+                        {
+                            <option value="@(i)" @(Model.NamBanHanh == (i) ? "selected" : "")>@(i)</option>
+                        }*@
+
+                                    @foreach (int item in Model.NamBanHanhs)
+                                    {
+                                        <option value="@item" @(Model.NamBanHanh == item ? "selected" : "")>@item</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <div class="col-sm-7">
+                                <label>Loại văn bản</label>
+                                <select class="form-control select2" name="loaiVanBan">
+                                    @if (Model.DocumentCategories.Count() > 1)
+                                    {
+                                        <option value="">Tất cả</option>
+                                    }
+                                        @foreach (var item in Model.DocumentCategories)
+                                        {
+                                            <option value="@item.Id" @(Model.IdLoaiVanBan == item.Id ? "selected" : "")>@item.Name</option>
+                                        }
+                                    </select>
+                            </div>
+                            <div class="col-sm-5">
+                                <label>Năm ban hành</label>
+                                <select class="form-control select2" name="namBanHanh">
+                                    <option value="">Tất cả</option>
+                                    @{
+                                        var namHienTai = DateTime.Now.Year;
+                                    }
+                                    @*@for (int i = 0; i < 20; i++)
+                        {
+                            <option value="@(namHienTai-i)" @(Model.NamBanHanh == (namHienTai - i) ? "selected" : "")>@(namHienTai - i)</option>
+                        }*@
+                                    @foreach (int item in Model.NamBanHanhs)
+                                    {
+                                        <option value="@item" @(Model.NamBanHanh == item ? "selected" : "")>@item</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-7">
+                                <label>Cơ quan ban hành</label>
+                                <select class="form-control select2" name="coQuanBanHanh">
+                                    @if (Model.CoQuanBanHanhs.Count() > 1)
+                                    {
+                                        <option value="">Tất cả</option>
+                                    }
+                                        @foreach (var item in Model.CoQuanBanHanhs)
+                                        {
+                                            <option value="@item.Id" @(Model.IdCoQuanBanHanh == item.Id ? "selected" : "")>@item.TenCoQuan</option>
+                                        }
+                                    </select>
+                            </div>
+                            <div class="col-sm-5">
+                                <label>Hiệu lực</label>
+                                <select class="form-control select2" name="tinhTrang">
+                                    <option value="">Tất cả</option>
+                                    <option value="0" @(Model.TinhTrang == 0 ? "selected" : "")>Còn hiệu lực</option>
+                                    <option value="1" @(Model.TinhTrang == 1 ? "selected" : "")>Hết hiệu lực</option>
+                                    <option value="2" @(Model.TinhTrang == 2 ? "selected" : "")>Hết hiệu lực 1 phần</option>
+                                </select>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="form-group text-right">
+                        <div class="col-sm-12">
+                            @*<button type="reset" class="btn btn-default">Làm mới</button>*@
+                            <button type="submit" class="btn btn-info">Tìm kiếm</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="box-van-ban">
+            <table class="table table-bordered tbVanban">
+                <thead>
+                    <tr>
+                        <th class="column-name">Số văn bản</th>
+                        <th class="column-date">Ngày ban hành</th>
+                        <th class="@(Model.isVanBanHoiDap?"hidden-table-item":"")">Trích yếu nội dung</th>
+                        <th class="column-hieuluc @(Model.isVanBanHoiDap?"hidden-table-item":"")">Hiệu lực</th>
+                        <th class="trich-yeu @(Model.isVanBanHoiDap?"":"hidden-table-item")">Trích yếu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var dic = new Dictionary<int, string>();
+                        dic.Add(0, "Còn hiệu lực");
+                        dic.Add(1, "Hết hiệu lực");
+                        dic.Add(2, "Hết hiệu lực 1 phần");
+                    }
+                    @foreach (var item in Model.Document.Items)
+                    {
+                    <tr>
+                        @*Các vb ko phải là vb hỏi đáp*@
+                        <td class="@(Model.isVanBanHoiDap?"hidden-table-item":"")">
+                            <a href="/van-ban/@(item.Alias).vb-@(item.Id).html">@item.Code</a>
+                        </td>
+                        <td class="column-date @(Model.isVanBanHoiDap?"hidden-table-item":"")">
+
+                            @if (item.DateIssued != null)
+                            {
+                                @DateTime.Parse(item.DateIssued).ToString("dd/MM/yyyy")
+                            }
+                        </td>
+                        <td class="@(Model.isVanBanHoiDap?"hidden-table-item":"")"><a href="/van-ban/@(item.Alias).vb-@(item.Id).html"><div style="text-align: justify">@item.Name</div></a></td>
+                        <td class="column-hieuluc @(Model.isVanBanHoiDap?"hidden-table-item":"")">
+                            @dic[item.TinhTrang]
+                        </td>
+                        @*Văn bản hỏi đáp*@
+                        <td class="@(Model.isVanBanHoiDap?"":"hidden-table-item")">
+                            <a href="/van-ban/@(item.Alias).vb-@(item.Id).html">@item.Code</a>
+                        </td>
+                        <td class="column-date @(Model.isVanBanHoiDap?"":"hidden-table-item")">
+                            <a href="/van-ban/@(item.Alias).vb-@(item.Id).html">
+                                @if (item.DateIssued != null)
+                                {
+                                    @DateTime.Parse(item.DateIssued).ToString("dd/MM/yyyy")
+                                }
+                            </a>
+                        </td>
+                        <td class="trich-yeu @(Model.isVanBanHoiDap?"":"hidden-table-item")"><a href="/van-ban/@(item.Alias).vb-@(item.Id).html"><div style="text-align: justify">@item.Name</div></a></td>
+                        @*<td class="@(Model.isVanBanHoiDap?"":"hidden-table-item")"><a href="/van-ban/@(item.Alias).vb-@(item.Id).html"><div style="text-align: justify">@Html.Raw(item.Description)</div></a></td>*@
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>        
+
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <nav aria-label="...">
+                    @if (Model.Document.TotalPages > 1)
+                    {
+                        // Create numeric links
+                        var startPageIndex = Math.Max(1, Model.Document.Page - Model.Document.MaxPages / 2);
+                        var endPageIndex = Math.Min(Model.Document.TotalPages, Model.Document.Page + Model.Document.MaxPages / 2);
+                        <ul class="pagination">
+                            @if (Model.Document.Page > 1)
+                            {
+                                @*<li>
+                                    <a href="?page=1" aria-label="First">
+                                        |&laquo;
+                                    </a>
+                                </li>*@
+                                <li onclick="phanTrang(@(Model.Document.Page-1))">
+                                    <a href="#" aria-label="Previous">
+                                        &laquo;
+                                    </a>
+                                </li>
+                            }
+                            @for (int i = startPageIndex; i <= endPageIndex; i++)
+                            {
+                                if (Model.Document.Page == i)
+                                {
+                                    <li onclick="phanTrang(@i)" class="active"><a href="#" title="Trang @i">@i</a></li>
+                                }
+                                else
+                                {
+                                    <li onclick="phanTrang(@i)"><a href="#" title="Trang @i">@i</a></li>
+                                }
+                            }
+                            @if (Model.Document.Page < Model.Document.TotalPages)
+                            {
+                                <li onclick="phanTrang(@(Model.Document.Page+1))">
+                                    <a href="#" aria-label="Next">
+                                        &raquo;
+                                    </a>
+                                </li>
+                                @*<li>
+                                    <a href="?page=@Model.Posts.TotalPages" aria-label="Last">
+                                        <i class="fa fa-angle-double-right"></i>
+                                    </a>
+                                </li>*@
+                            }
+                        </ul>
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+@section footerJS
+{
+    <script src="~/Scripts/jquery.query-object.js"></script>
+    <script>
+        function changeCoQuanBanHanh(coQuan) {
+            var newUrl = jQuery.query.remove("page");
+            window.location.search = newUrl.set("isLoai",0).set("coQuanBanHanh", coQuan).remove("loaiVanBan").remove("tinhTrang").remove("namBanHanh").remove("filter");
+        }
+        function changeLoaiVanBan(loaiVanBan) {
+            var newUrl = jQuery.query.remove("page");
+            window.location.search = newUrl.set("isLoai", 1).set("loaiVanBan", loaiVanBan).remove("coQuanBanHanh").remove("tinhTrang").remove("filter");
+        }
+        function phanTrang(pageIndex) {
+            window.location.search = jQuery.query.set("page", pageIndex);
+        }
+    </script>
+}

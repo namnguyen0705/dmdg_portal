@@ -1,0 +1,177 @@
+.hinh-anh {
+  height: calc(100vh - 200px);
+  border: 1px solid #e4e4e4;
+  padding: 5px;
+  margin-top: 5px;
+  overflow: auto;
+}
+
+.thu-muc {
+  height: calc(100vh - 200px);
+  border: 1px solid #e4e4e4;
+  padding: 5px;
+  margin-top: 5px;
+}
+
+input[type=file] {
+  color: transparent;
+}
+
+.progress {
+  height: 10px;
+}
+
+.table tr>td .progress {
+  margin: 0;
+}
+
+.column-so-thu-tu span {
+  cursor: pointer;
+}
+
+.table-condensed {
+  margin-bottom: 5px;
+}
+
+.table-condensed tbody {
+  height: 200px;
+  ;
+}
+
+.box-chieu-cao .box-body {
+  min-height: calc(100vh - 193px);
+}
+
+.hinh-anh .col-xs-6, .hinh-anh .col-md-3 {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.image-select {
+  border: 1px solid #4377e6;
+  background: #bee0f3;
+}
+
+.row-select {
+  border: 1px solid #4377e6;
+  background: #bee0f3;
+}
+
+.thumbnail {
+  cursor: pointer;
+}
+
+.thumbnail span {
+  display: block;
+  padding-left: 8px;
+  padding-right: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-responsive {
+  max-height: 300px;
+}
+
+.column-so-thu-tu {
+  width: 30px;
+}
+
+.column-chuc-nang {
+  width: 30px;
+}
+
+.modal {
+  z-index: 9999;
+}
+
+.icon-tap-tin i {
+  font-size: 100px;
+  padding-bottom: 10px;
+}
+
+.icon-tap-tin {
+  max-height: 150px;
+  line-height: 150px;
+}
+
+.thumbnail img {
+  width: 100%;
+}
+
+.image-view {
+  width: 25%;
+}
+
+.dropdown-menu-width {
+  min-width: 105px;
+}
+
+.tenfile {
+  width: 300px;
+}
+
+.table thead tr {
+  width: calc(100% - -14px);
+}
+
+.table {
+  border-right: 0;
+}
+
+.box-chieu-cao .table tbody {
+  height: calc(100vh - 235px);
+}
+
+.hinh-anh-scroll {
+  overflow: hidden;
+}
+
+.text-hidden {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-menu-filter {
+  min-width: 200px;
+}
+
+table.table-danhsach thead {
+  cursor: default;
+}
+
+table.table-danhsach thead tr th:hover {
+  background-color: #bee0f3;
+}
+
+.header-filter {
+  position: absolute;
+  right: 0;
+  /* border: 1px solid; */
+  margin-top: 35px;
+  padding: 30px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  margin-right: 6px;
+  z-index: 1;
+  /* background: aliceblue; */
+}
+
+.user-filter {
+  position: absolute;
+  right: 0;
+  /* border: 1px solid; */
+  margin-top: 35px;
+  padding: 5px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  margin-right: 105px;
+  z-index: 1;
+  /* background: aliceblue; */
+}
+
+.click-item {
+  cursor: pointer;
+}

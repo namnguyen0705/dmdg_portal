@@ -1,0 +1,679 @@
+<div class="box box-primary box-chieu-cao box-chieu-cao-230">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-2">
+        <h3 class="box-title">Quản lý hợp đồng</h3>
+      </div>
+      <div class="col-md-3">
+        <div class="col-md-6">
+          <datetime name="tuNgay" [(ngModel)]="TuNgay" [timepicker]="false" [datepicker]="datepickerTuNgay"
+          class="date-ngay"></datetime>
+        </div>
+        <div class="col-md-6">
+          <datetime name="denNgay" [(ngModel)]="DenNgay" [timepicker]="false" [datepicker]="datepickerDenNgay" 
+              class="date-ngay"></datetime>
+        </div>
+      </div>
+      <div class="col-md-1">
+        <ng-select2 class="select-chon" name="congbosearch" [data]="lstTrangThaiCongBo" [width]="'100%'"
+          [(ngModel)]="idTrangThaiCongBo" [placeholder]="" (valueChanged)="onChangeTrangThaiCongBo($event)">
+        </ng-select2>
+      </div>
+      <div class="col-md-2">
+        <div class="input-group">
+          <input type="text" class="form-control" name="filter" (keyup.enter)="loadHopDong(1)" [(ngModel)]="filter"
+            placeholder="Từ khóa" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="loadHopDong(1)">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+     
+      <div class="col-md-4 text-right">
+        <div class="btn-group" dropdown>
+          <button id="button-basic" dropdownToggle type="button" class="btn btn-primary dropdown-toggle btn-sm"
+            aria-controls="dropdown-basic" [title]="'Xuất file'">
+            <i class="fa fa-file-o" aria-hidden="true"></i>
+          </button>
+          <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="button-basic">
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="showModalPdf()"
+                [title]="'Xuất PDF'">
+                <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+              </button>
+            </li>
+            <li role="menuitem">
+              <button class="btn btn-warning btn-sm" type="button" value="Download PDF" (click)="exportExcel()"
+                [title]="'Xuất Excel'">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i> Xuất Excel
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button class="btn btn-primary btn-sm" (click)="CongBoHopDong(selectedid)" [disabled]="flagDelete"
+          *ngIf="_authenService.hasPermission('CBHDXD', 'push')">
+          Xuất bản
+        </button>
+        <button class="btn btn-primary btn-sm" (click)="showEditHopDong(false)" [disabled]="flagEdit"
+          *ngIf="_authenService.hasPermission('CBHDXD', 'update')">
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <button class="btn btn-danger btn-sm" (click)="deleteHopDong(selectedid)" [disabled]="flagDelete"
+          *ngIf="_authenService.hasPermission('CBHDXD', 'delete')">
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+        <button class="btn btn-info btn-sm" [disabled]="flagEdit" (click)="showEditHopDong(true)">
+          <i class="fa fa-eye"></i> Xem
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <table class="table table-bordered table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="table-checkbox">
+            <label class="custom-checkbox">
+              <input type="checkbox" name="all" [checked]="isAllChecked()" (change)="checkAll($event)" />
+              <span class="helping-el"></span>
+            </label>
+          </th>
+          <th class="sothutu">#</th>
+          <th>Tên công trình/dự án</th>
+          <th>Địa điểm</th>
+          <th>Chủ đầu tư</th>
+          <th>Tổng mức đầu tư</th>
+          <th>Người gửi</th>
+          <th class="td-ngay">Ngày gửi</th>
+          <th>Người duyệt</th>
+          <th class="td-ngay">Ngày duyệt</th>
+          <th>Người xuất bản</th>
+          <th class="td-ngay">Ngày xuất bản</th>
+          <th class="teptin td-taptin">Tệp tin</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of lsCongTrinhs; let i = index" (click)="clickRow(item)"
+          [ngClass]="{ active: selectedid === item.IDCongTrinh }">
+          <td class="table-checkbox">
+            <label class="custom-checkbox">
+              <input type="checkbox" name="chkCheck" value="{{ item.IDCongTrinh }}" [(ngModel)]="item.Checked"
+                (click)="clickItem(item); $event.stopPropagation()" />
+              <span class="helping-el"></span>
+            </label>
+          </td>
+          <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>{{ item.TenCongTrinh }}</td>
+          <td>
+            {{ item.DiaDiemXayDung }}
+          </td>
+          <td>{{ item.ChuDauTu }}</td>
+          <td>
+            {{ item.TMDT | VND }}
+          </td>
+          <td class="text-overflow" [title]="item.CompletedName">{{ item.CompletedName }}</td>
+          <td class="td-ngay text-overflow" [title]="item.CompletedDate | date: 'dd/MM/yyyy'">{{ item.CompletedDate | date: "dd/MM/yyyy" }}</td>
+          <td class="text-overflow" [title]="item.NguoiTao">{{ item.NguoiTao }}</td>
+          <td class="td-ngay text-overflow" [title]="item.CreatedDate | date: 'dd/MM/yyyy'">{{ item.CreatedDate | date: "dd/MM/yyyy" }}</td>
+          <td class="text-overflow" [title]="item.PublicName">{{ item.PublicName }}</td>
+          <td class="td-ngay text-overflow" [title]="item.PublicDate | date: 'dd/MM/yyyy'">{{ item.PublicDate | date: "dd/MM/yyyy" }}</td>
+          <td class="teptin td-taptin">
+            <!-- <div *ngIf="item.TapTin == '' ? false : true" [title]="item.TapTin">
+              <i [class]="getIconTepTin(item.TapTin)" style="cursor: pointer" (click)="getFile(item.TapTin)"></i>
+            </div> -->
+            <!-- {{item.TongFile}} -->
+            <ng-container *ngIf="taptins[item.IDCongTrinh] != undefined">
+              <!-- <div class="div-TapTinHidden"> -->
+              <ul class="ul-TapTinHidden">
+                <li *ngFor="let tt of taptins[item.IDCongTrinh]" (click)="download(tt.TapTin, tt.TenTapTin)"
+                  title="{{ tt.TenTapTin }}">
+                  <span>{{ tt.TenTapTin }}</span>
+                </li>
+              </ul>
+              <!-- </div> -->
+            </ng-container>
+          </td>
+          <td>
+            <ng-container *ngIf="item.IsPublic; else elseTemplate">
+              Đã xuất bản
+            </ng-container>
+            <ng-template #elseTemplate> Chưa xuất bản </ng-template>
+
+            <!-- <span *ngIf="item.IsPublic">Đã xuất bản</span>
+                      <span *ngIf="!item.IsPublic">c</span> -->
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="lsCongTrinhs?.length == 0" class="col-md-12">
+      <div class="alert alert-info">
+        <strong>Thông báo!</strong> Hiện tại không có bản ghi nào được tìm thấy!
+      </div>
+    </div>
+  </div>
+  <div class="box-footer no-padding">
+    <div class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [boundaryLinks]="true" [itemsPerPage]="pageSize" (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow" [maxSize]="maxSize" [(ngModel)]="pageIndex" class="pagination-sm"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;">
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal them va sua -->
+<div ngDraggable [handle]="myHandle" bsModal #modalAddEdit="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Hợp đồng xây dựng</h4>
+        <button type="button" class="close pull-right" (click)="modalAddEdit.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange()" *ngIf="showpopup">
+          <div class="box-body">
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Đơn vị cung cấp thông tin</label>
+              <div class="col-sm-5">
+                <input type="text" #DonViCungCapThongTin="ngModel"
+                  [(ngModel)]="ModelBangGia.DonViCungCapThongTin" name="DonViCungCapThongTin"
+                  class="form-control" [readonly]="flagView" disabled readonly />
+              </div>
+              <label class="col-sm-2 control-label">Số điện thoại</label>
+              <div class="col-sm-3">
+                <input type="text" #SoDienThoai="ngModel" [(ngModel)]="ModelBangGia.SoDienThoai"
+                  name="SoDienThoai" class="form-control" [readonly]="flagView" disabled readonly />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Địa chỉ đơn vị</label>
+              <div class="col-sm-10">
+                <input type="text" #DiaChiDonVi="ngModel" [(ngModel)]="ModelBangGia.DiaChiDonVi"
+                  name="DiaChiDonVi" class="form-control" [readonly]="flagView" disabled readonly />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Ngày cung cấp thông tin</label>
+              <div class="col-sm-4">
+                <datetime name="NgayCungCapThongTin" [(ngModel)]="NgayCungCapThongTin" [timepicker]="false"
+                  [datepicker]="datepickerNgay" [disabled]="flagView" class="date-ngay"></datetime>
+              </div>
+              <label class="col-sm-2 control-label">Chủ đầu tư</label>
+              <div class="col-sm-4">
+                <input type="text" #ChuDauTu="ngModel" [(ngModel)]="ModelBangGia.ChuDauTu" name="ChuDauTu"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tên dự án<span class="error">*</span></label>
+              <div class="col-sm-10">
+                <input type="text" #tenda="ngModel" [(ngModel)]="ModelBangGia.TenCongTrinh" required name="tenda"
+                  class="form-control" focus [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Địa chỉ chủ đầu tư</label>
+              <div class="col-sm-10">
+                <input type="text" #DiaChiChuDauTu="ngModel" [(ngModel)]="ModelBangGia.DiaChiChuDauTu"
+                  name="DiaChiChuDauTu" class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Địa điểm xây dựng</label>
+              <div class="col-sm-10">
+                <input type="text" #DiaDiemXayDung="ngModel" [(ngModel)]="ModelBangGia.DiaDiemXayDung"
+                  name="DiaDiemXayDung" class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Hình thức đầu tư</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.HinhThucDauTu" name="hinhThucDauTu"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+              <label class="col-sm-2 control-label">Nhóm dự án</label>
+              <div class="col-sm-4">
+                <ng-select2 class="select-chon" name="nhomDuAns" [data]="nhomDuAns" [width]="'100%'"
+                  [(ngModel)]="ModelBangGia.IdNhomDuAn" [disabled]="flagView"></ng-select2>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Cấp công trình</label>
+              <div class="col-sm-4">
+                <ng-select2 class="select-chon" name="capCongTrinhs" [data]="capCongTrinhs" [width]="'100%'"
+                  [(ngModel)]="ModelBangGia.IdCapCongTrinh" [disabled]="flagView"></ng-select2>
+              </div>
+              <label class="col-sm-2 control-label">Nhóm công trình</label>
+              <div class="col-sm-4">
+                <ng-select2 class="select-chon" name="nhomCongTrinhs" [data]="nhomCongTrinhs" [width]="'100%'"
+                  [(ngModel)]="ModelBangGia.IdNhomCongTrinh" [disabled]="flagView"></ng-select2>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Công suất</label>
+              <div class="col-sm-10">
+                <input type="text" #CongSuat="ngModel" [(ngModel)]="ModelBangGia.CongSuat" name="CongSuat"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Năng lực</label>
+              <div class="col-sm-10">
+                <input type="text" #NangLuc="ngModel" [(ngModel)]="ModelBangGia.NangLuc" name="NangLuc"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Số quyết định phê duyệt TMĐT</label>
+              <div class="col-sm-4">
+                <input type="text" #SoQuyetDinh="ngModel" [(ngModel)]="ModelBangGia.SoQuyetDinh"
+                  name="SoQuyetDinh" class="form-control" [readonly]="flagView" />
+              </div>
+              <label class="col-sm-2 control-label">Ngày quyết định phê duyệt TMĐT</label>
+              <div class="col-sm-4">
+                <datetime name="HieuLuc" [(ngModel)]="NgayQuyetDinh" [timepicker]="false" [datepicker]="datepickerNgay"
+                  [disabled]="flagView" class="date-ngay"></datetime>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" style="padding-top: 0px">Còn hiệu lực
+              </label>
+              <div class="col-sm-4">
+                <label class="custom-checkbox">
+                  <input type="checkbox" [(ngModel)]="conHieuLuc" name="ConHieuLuc" [readonly]="flagView" />
+                  <span class="helping-el"></span>
+                </label>
+              </div>
+              <label class="col-sm-2 control-label">Xuất bản</label>
+              <div class="col-sm-4">
+                <ng-select2 *ngIf="lsconbos?.length > 0" class="select-chon" name="congbo" [data]="lsconbos"
+                  [width]="'100%'" [(ngModel)]="ModelBangGia.congbo" [disabled]="flagView">
+                </ng-select2>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tệp tin</label>
+              <div class="col-sm-2" *ngIf="!flagView">
+                <div class="div-file">
+                  <input type="file" id="file" name="taptin" class="form-control hidden" multiple
+                    (change)="ChangedFile($event)" [disabled]="flagView" />
+                  <label class="btn btn-default btn-xs" for="file">
+                    <i class="fa fa-upload"></i> Chọn tệp tin
+                  </label>
+                </div>
+
+              </div>
+              <div class="col-sm-8   div-filelist">
+                <ul class="ul-files">
+                  <li *ngFor="let file of selectedFiles; let i = index;">
+                    <span class="control-label"><small>{{ file.name }} - {{ file.size / 1024 / 1024 | number }}
+                        MB</small></span>
+                    <span class="xoa" (click)="XoaSelectedFile(i)"><i class="fa fa-trash" aria-hidden="true"
+                        title="Xóa"></i></span>
+                  </li>
+                </ul>
+                <ul *ngIf="entityFile != undefined" class="ul-files">
+                  <li *ngFor="let file of entityFile; let i = index;">
+                    <span class="control-label"><a (click)="download(file.TapTin, file.TenTapTin)"><small
+                          class="control-label">{{ file.TenTapTin }} - {{ file.DungLuongTapTin / 1024 / 1024 | number }}
+                          MB</small></a></span>
+                    <span *ngIf="!flagView" class="xoa" (click)="XoaTapTin(file)"><i class="fa fa-trash"
+                        aria-hidden="true" title="Xóa"></i></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="col-sm-2 control-label"></label>
+              <label class="col-sm-4 control-label" style="text-align: center;">Giá trị(đã gồm VAT)</label>
+              <label class="col-sm-5 control-label" style="text-align: center;">Ghi chú</label>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tổng mức đầu tư</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.TMDT" name="tMDT"
+                  class="form-control kieu-so" [readonly]="flagView" [textMask]="{ mask: numberMask }" />
+              </div>
+              <div class="col-sm-6">
+                <input type="text" [(ngModel)]="ModelBangGia.TongMucDauTu_GhiChu" name="TongMucDauTu_GhiChu"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Chi phí bồi thường, hỗ trợ và tái định cư</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.CPBoiThuongHoTroTaiDinhCu"
+                  name="CPBoiThuongHoTroTaiDinhCu" class="form-control kieu-so" [readonly]="flagView"
+                  [textMask]="{ mask: numberMask }" />
+              </div>
+              <div class="col-sm-6">
+                <input type="text" [(ngModel)]="ModelBangGia.CPBoiThuongHoTroTaiDinhCu_GhiChu"
+                  name="CPBoiThuongHoTroTaiDinhCu_GhiChu" class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Chi phí xây dựng</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.CPXayDung" name="CPXayDung"
+                  class="form-control kieu-so" [readonly]="flagView" [textMask]="{ mask: numberMask }" />
+              </div>
+              <div class="col-sm-6">
+                <input type="text" [(ngModel)]="ModelBangGia.CPXayDung_GhiChu" name="CPXayDung_GhiChu"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Chi phí thiết bị</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.CPThietBi" name="CPThietBi"
+                  class="form-control kieu-so" [readonly]="flagView" [textMask]="{ mask: numberMask }" />
+              </div>
+              <div class="col-sm-6">
+                <input type="text" [(ngModel)]="ModelBangGia.CPThietBi_GhiChu" name="CPThietBi_GhiChu"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Chi phí quản lý dự án</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.CPQuanLyDuAn" name="CPQuanLyDuAn"
+                  class="form-control kieu-so" [readonly]="flagView" [textMask]="{ mask: numberMask }" />
+              </div>
+              <div class="col-sm-6">
+                <input type="text" [(ngModel)]="ModelBangGia.CPQuanLyDuAn_GhiChu" name="CPQuanLyDuAn_GhiChu"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Chi phí tư vấn đầu tư xây dựng</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.CPTuVanDauTuXayDung" name="CPTuVanDauTuXayDung"
+                  class="form-control kieu-so" [readonly]="flagView" [textMask]="{ mask: numberMask }" />
+              </div>
+              <div class="col-sm-6">
+                <input type="text" [(ngModel)]="ModelBangGia.CPTuVanDauTuXayDung_GhiChu"
+                  name="CPTuVanDauTuXayDung_GhiChu" class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Chi phí khác</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.CPKhac" name="CPKhac" class="form-control kieu-so"
+                  [readonly]="flagView" [textMask]="{ mask: numberMask }" />
+              </div>
+              <div class="col-sm-6">
+                <input type="text" [(ngModel)]="ModelBangGia.CPKhac_GhiChu" name="CPKhac_GhiChu"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Chi phí dự phòng</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.CPDuPhong" name="CPDuPhong"
+                  class="form-control kieu-so" [readonly]="flagView" [textMask]="{ mask: numberMask }" />
+              </div>
+              <div class="col-sm-6">
+                <input type="text" [(ngModel)]="ModelBangGia.CPDuPhong_GhiChu" name="CPDuPhong_GhiChu"
+                  class="form-control" [readonly]="flagView" />
+              </div>
+            </div>
+          </div>
+          <!-- <div class="box-body">
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tên công trình/dự án
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-10">
+                <input type="text" #tendinhmuc="ngModel" [(ngModel)]="ModelBangGia.TenCongTrinh" required
+                  maxlength="256" name="TenHopDong" class="form-control" placeholder="Nhập công trình dự án"
+                  [readonly]="flagView" />
+                <small [hidden]="
+                    tendinhmuc.valid ||
+                    (tendinhmuc.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Tên bảng giá không được để trống và không vượt quá 256 kí tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Địa diểm </label>
+              <div class="col-sm-10">
+                <input type="text" #SoBanHanh="ngModel" [(ngModel)]="ModelBangGia.DiaDiem" maxlength="255"
+                  name="diadiem" class="form-control" placeholder="Nhập số văn bản" focus [readonly]="flagView" />
+                <small [hidden]="
+                    SoBanHanh.valid ||
+                    (SoBanHanh.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Địa điểm không được để trống và không vượt quá 256 kí tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Chủ đầu tư </label>
+              <div class="col-sm-10">
+                <input type="text" #chudautu="ngModel" [(ngModel)]="ModelBangGia.ChuDauTu" maxlength="255"
+                  name="chudautu" class="form-control" placeholder="Nhập chủ đầu tư" focus [readonly]="flagView" />
+                <small [hidden]="
+                    chudautu.valid ||
+                    (chudautu.pristine && !addEditForm.submitted)
+                  " class="text-danger">
+                  Chủ đầu tư không được để trống và không vượt quá 256 kí tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tổng mức đầu tư</label>
+              <div class="col-sm-4">
+                <input type="text" [(ngModel)]="ModelBangGia.TMDT" name="nhancongkhac" [textMask]="{ mask: numberMask }"
+                  class="form-control kieu-so" placeholder="Khối lượng" [readonly]="flagView" />
+              </div>
+              <label class="col-sm-2 control-label">Xuất bản</label>
+              <div class="col-sm-4">
+                <ng-select2 *ngIf="lsconbos?.length > 0" class="select-chon" name="congbo" [data]="lsconbos"
+                  [width]="'100%'" [(ngModel)]="ModelBangGia.congbo" [disabled]="flagView">
+                </ng-select2>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Thuyết minh </label>
+              <div class="col-sm-10">
+                <ckeditor
+                #ckeditor
+                name="MoTa"
+                [(ngModel)]="ModelBangGia.MoTa"
+                [config]="ckConfig"
+                [readonly]="flagView"
+                debounce="500"
+              >
+              </ckeditor>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" style="padding-top: 0px">Còn hiệu lực
+              </label>
+              <div class="col-sm-10">
+                <label class="custom-checkbox">
+                  <input type="checkbox" [(ngModel)]="conHieuLuc" name="ConHieuLuc" [readonly]="flagView" />
+                  <span class="helping-el"></span>
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Tệp tin tải lên</label>
+              <div class="col-sm-2" *ngIf="!flagView">
+                <div class="div-file">
+                  <input type="file" id="file" name="taptin" class="form-control hidden" multiple
+                    (change)="ChangedFile($event)" (click)="$event.target.value = null" [disabled]="flagView" />
+                  <label class="btn btn-default btn-xs" for="file">
+                    <i class="fa fa-upload"></i> Chọn tệp tin
+                  </label>
+                </div>
+                <div>
+                  <small>File không quá {{ fileSize }}mb</small>
+                </div>
+              </div>
+              <div class="col-sm-8 div-filelist">
+                <ul class="ul-files">
+                  <li *ngFor="let file of selectedFiles; let i = index">
+                    <span class="control-label"><small>{{ file.name }} -
+                        {{ file.size / 1024 / 1024 | number }} MB</small></span>
+                    <span class="xoa" (click)="XoaSelectedFile(i)"><i class="fa fa-trash" aria-hidden="true"
+                        title="Xóa"></i></span>
+                  </li>
+                </ul>
+                <ul *ngIf="entityFile != undefined" class="ul-files">
+                  <li *ngFor="let file of entityFile; let i = index">
+                    <span class="control-label"><a (click)="download(file.TapTin, file.TenTapTin)"><small
+                          class="control-label">{{ file.TenTapTin }} -
+                          {{ file.DungLuongTapTin / 1024 / 1024 | number }}
+                          MB</small></a></span>
+                    <span *ngIf="!flagView" class="xoa" (click)="XoaTapTin(file)"><i class="fa fa-trash"
+                        aria-hidden="true" title="Xóa"></i></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div> -->
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button type="submit" class="btn btn-primary btn-sm" [disabled]="!addEditForm.form.valid" *ngIf="!flagView">
+              <i class="fa fa-edit"></i> Lưu
+            </button>
+            <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div ngDraggable [handle]="myHandle" bsModal #modalImport="bs-modal" class="modal fade modal-mg-top-80" tabindex="-1"
+  role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg modal-dialog-centered" style="width: 500px">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Import Excel</h4>
+        <button type="button" class="close pull-right" (click)="modalImport.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div [ngBusy]="busy"></div>
+
+<!-- Modal Pdf -->
+<div bsModal #modalShowPDF="bs-modal" class="modal fade modal-mg-top-80 modalPdf" tabindex="-1" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{ backdrop: 'static' }">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Xuất PDF</h4>
+        <button type="button" class="close pull-right" (click)="modalShowPDF.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <!-- Body -->
+      <div>
+        <div class="box-body body-max-height-450" id="content" #content>
+          <h3 class="box-title" style="text-align: center">Quản lý hợp đồng</h3>
+          <table *ngIf="lstHopDongFilter?.length > 0" class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th class="sothutu">#</th>
+                <th>Tên công trình/dự án</th>
+                <th>Địa điểm</th>
+                <th>Chủ đầu tư</th>
+                <th>Tổng mức đầu tư</th>
+                <th>Ngày gửi</th>
+                <th>Người gửi</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lstHopDongFilter; let i = index">
+                <td class="sothutu">
+                  {{ (pageIndex - 1) * pageSize + i + 1 }}
+                </td>
+                <td>{{ item.TenCongTrinh }}</td>
+                <td>
+                  {{ item.DiaDiem }}
+                </td>
+                <td>{{ item.ChuDauTu }}</td>
+                <td>
+                  {{ item.TMDT | VND }}
+                </td>
+                <td>
+                  {{ item.CreatedDate | date: "dd/MM/yyyy" }}
+                </td>
+                <td>{{ item.NguoiTao }}</td>
+                <td>
+                  <ng-container *ngIf="item.IsPublic; else elseTemplate">
+                    Đã xuất bản
+                  </ng-container>
+                  <ng-template #elseTemplate> Chưa xuất bản </ng-template>
+
+                  <!-- <span *ngIf="item.IsPublic">Đã xuất bản</span>
+                      <span *ngIf="!item.IsPublic">c</span> -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="box-footer no-padding">
+        <div *ngIf="lstHopDongFilter?.length > 0" class="col-md-12 footer-phantrang">
+          <div class="row">
+            <div class="col-md-5">
+              <div class="dataTables_info">
+                <span>Tổng số bản ghi: {{ totalRow }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div class="box-footer text-right">
+        <div class="col-md-7"></div>
+        <div class="col-md-2" style="text-align: center">
+          <ng-select2 class="select-chon" name="chonkieupdf" [data]="lstKieuPdf" [width]="'100%'"
+            [(ngModel)]="idKieuPdf" [placeholder]="" (valueChanged)="selectKieuExport($event)">
+          </ng-select2>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary btn-sm" (click)="exportPDF()">
+            <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+          </button>
+
+          <button type="button" (click)="modalShowPDF.hide()" class="btn btn-danger btn-sm">
+            <i class="fa fa-close"></i> Hủy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Pdf -->

@@ -1,0 +1,16 @@
+﻿@model WebAPI.Models.PortalPageViewModel
+@{
+    ViewBag.Title = Model?.Name;
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+<div class="col-lg-3 page-left">
+        @{ Html.RenderAction("MenuPage", "Home", new { url = "/page/chuc-nang-nhiem-vu.html", isMenuTraCuu = false });}
+        
+    </div>
+<div class="col-lg-9 page-body">
+    <div class="box-tintuc-header">
+        <h4>@(Model?.Name)</h4>
+    </div>
+    @Html.Raw(Model?.Content)
+</div>

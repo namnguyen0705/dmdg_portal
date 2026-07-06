@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<style>
+	.text-center {
+		text-align: center;
+	}
+	body {
+		padding: 30px;
+	}
+.container {
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  float: right;
+}
+
+/* Hide the browser's default checkbox */
+.container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+
+  border: 1px solid;
+}
+
+/* On mouse-over, add a grey background color */
+.container:hover input ~ .checkmark {
+  background-color: #ccc;
+}
+
+/* When the checkbox is checked, add a blue background */
+.container input:checked ~ .checkmark {
+  border: 1px solid;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.container .checkmark:after {
+  left: 9px;
+  top: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid black;
+  border-width: 0 3px 3px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+</style>
+</head>
+<body>
+<h3 class="text-center">MẪU PHIẾU YÊU CẦU, VĂN BẢN YÊU CẦU CUNG CẤP THÔNG TIN, DỮ LIỆU VỀ ĐỊNH MỨC, GIÁ XÂY DỰNG VÀ CHỈ SỐ GIÁ XÂY DỰNG</h3>
+<h3 class="text-center">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</h3>
+<p class="text-center">Độc lập - Tự do - Hạnh phúc</p>
+<p class="text-center">-----------------</p>
+<p class="text-center">............, ngày {Ngay} tháng {Thang} năm {Nam}</p>
+<p class="text-center">Kính gửi: .............................</p>
+<p>1. Tên tổ chức, cá nhân yêu cầu cung cấp thông tin, dữ liệu: {FullName}</p>
+<p>Chứng minh thư nhân dân (đối với cá nhân):</p>
+<p>Số CMTND:{SoCMTND} Ngày cấp: {NgayCap} Nơi cấp: {NoiCap}</p>
+<p>2. Thông tin liên hệ:</p>
+<p>Địa chỉ liên hệ: {DiaChi}</p>
+<p>Số điện thoại: {DienThoai} Fax: {Fax} E-mail: {Email}</p>
+<p>3. Danh mục và nội dung các thông tin, dữ liệu cần cung cấp:</p>
+<p>{DanhMucNoiDung}</p>
+<p>4. Hình thức khai thác, sử dụng và phương thức nhận kết quả:</p>
+<p>a) Hình thức khai thác, sử dụng thông tin, dữ liệu:</p>
+<p>- Nhận thông tin, số liệu do Bên cung cấp gửi 
+<label class="container">
+  <input type="checkbox" {IsNhanThongTinSoLieu}>
+  <span class="checkmark"></span>
+</label>
+</p>
+<p>- Khai thác qua mạng internet, trang thông tin điện tử 
+<label class="container">
+  <input type="checkbox" {IsKhaiThacQuaInternet}>
+  <span class="checkmark"></span>
+</label></p>
+<p>Thời gian khai thác qua mạng internet, trang điện tử: từ {TuNgay} đến {DenNgay} </p>
+<p>b) Hình thức nhận kết quả thông tin, dữ liệu hoặc tài khoản truy cập:</p>
+<p>- Nhận trực tiếp tại cơ quan, đơn vị cung cấp thông tin, dữ liệu 
+<label class="container">
+  <input type="checkbox" {IsNhanTrucTiep}>
+  <span class="checkmark"></span>
+</label></p>
+<p>- Nhận qua đường công văn 
+<label class="container">
+  <input type="checkbox" {IsNhanQuaCongVan}>
+  <span class="checkmark"></span>
+</label></p>
+<p>- Nhận qua đường bưu điện 
+<label class="container">
+  <input type="checkbox" {IsNhanQuaBuiDien}>
+  <span class="checkmark"></span>
+</label></p>
+<p>- Nhận qua Fax 
+<label class="container">
+  <input type="checkbox" {IsNhanQuaFax}>
+  <span class="checkmark"></span>
+</label></p>
+<p>- Nhận qua E-mail 
+<label class="container">
+  <input type="checkbox" {IsNhanQuaFax}>
+  <span class="checkmark"></span>
+</label></p>
+<p>5. Cam kết sử dụng thông tin, dữ liệu:</p>
+<p>- Không cung cấp thông tin, dữ liệu, tài khoản truy cập cho các tổ chức, cá nhân khác;</p>
+<p>- Tuân thủ các quy định trong việc khai thác, sử dụng thông tin, dữ liệu về định mức, giá xây dựng và chỉ số giá xây dựng và chịu mọi trách nhiệm về sai phạm trong việc sử dụng thông tin, dữ liệu.</p>
+</body>
+</html>

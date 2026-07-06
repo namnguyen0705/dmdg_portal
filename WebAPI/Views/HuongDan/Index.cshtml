@@ -1,0 +1,15 @@
+﻿@model WebAPI.Models.PortalHuongDanViewModel
+@{
+    ViewBag.Title = "Hướng dẫn sử dụng Hệ thống CSDL";
+    //ViewBag.Title = Model.TenHuongDan;
+    Layout = "~/Views/Shared/_LayoutTraCuu.cshtml";
+}
+
+    <div class="row">
+        <div class="col-lg-3 tra-cuu-left">
+            @{ Html.RenderAction("MenuHuongDan", "Home", new { url = "/tra-cuu-dinh-muc.html", cssClass = "sub" });}
+        </div>
+        <div class="col-lg-9 tra-cuu-body">
+            @Html.Raw(Model.NoiDung)
+        </div>
+    </div>

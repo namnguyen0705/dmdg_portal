@@ -1,0 +1,286 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-2">
+        <h3 class="box-title">Nhật ký truy cập</h3>
+      </div>
+      <div class="col-md-2">
+        <datetime
+          name="TuNgay"
+          [(ngModel)]="TuNgay"
+          [timepicker]="false"
+          [datepicker]="datepickerTuNgay"
+          class="date-ngay"
+        ></datetime>
+      </div>
+      <div class="col-md-2">
+        <datetime
+          name="DenNgay"
+          [(ngModel)]="DenNgay"
+          [timepicker]="false"
+          [datepicker]="datepickerDenNgay"
+          class="date-ngay"
+        ></datetime>
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            name="filter"
+            (keyup.enter)="LoadActivity(1)"
+            [(ngModel)]="filter"
+            placeholder="Địa chỉ IP"
+          />
+          <span class="input-group-btn">
+            <button
+              class="btn btn-info btn-flat btn-sm"
+              type="button"
+              (click)="LoadActivity(1)"
+            >
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+
+      <div class="col-md-2 text-right">
+        <div class="btn-group" dropdown>
+          <button
+            id="button-basic"
+            dropdownToggle
+            type="button"
+            class="btn btn-primary dropdown-toggle btn-sm"
+            aria-controls="dropdown-basic"
+            [title]="'Xuất file'"
+          >
+            <i class="fa fa-file-o" aria-hidden="true"></i>
+          </button>
+          <ul
+            id="dropdown-basic"
+            *dropdownMenu
+            class="dropdown-menu"
+            role="menu"
+            aria-labelledby="button-basic"
+          >
+            <li role="menuitem">
+              <button
+                class="btn btn-warning btn-sm"
+                type="button"
+                value="Download PDF"
+                (click)="showModalPdf()"
+                [title]="'Xuất PDF'"
+              >
+                <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+              </button>
+            </li>
+            <li role="menuitem">
+              <button
+                class="btn btn-warning btn-sm"
+                type="button"
+                value="Download PDF"
+                (click)="exportExcel()"
+                [title]="'Xuất Excel'"
+              >
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i> Xuất Excel
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button
+          class="btn btn-danger btn-sm"
+          (click)="deleteMulti()"
+          data-toggle="tooltip"
+          data-placement="top"
+          title="Xóa bản ghi"
+          [disabled]="!flagDelete"
+        >
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <div class="box-body table-responsive no-padding">
+      <table class="table table-bordered table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="table-checkbox">
+              <label class="custom-checkbox">
+                <input
+                  type="checkbox"
+                  name="all"
+                  [checked]="isAllChecked()"
+                  (change)="checkAll($event)"
+                />
+                <span class="helping-el"></span>
+              </label>
+            </th>
+            <th>Địa chỉ Ip</th>
+            <th>Ngày</th>
+            <th>Đường dẫn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let activity of listActivity">
+            <td class="table-checkbox">
+              <label class="custom-checkbox">
+                <input
+                  type="checkbox"
+                  value="{{ activity.Id }}"
+                  [(ngModel)]="activity.Checked"
+                  (change)="Icheck()"
+                />
+                <span class="helping-el"></span>
+              </label>
+            </td>
+            <td>{{ activity.IdAddress }}</td>
+            <td>{{ activity.CreatedDate | date: "dd/MM/yyyy HH:mm" }}</td>
+            <td>{{ activity.Url }}</td>
+          </tr>
+          <tr *ngIf="listActivity?.length == 0">
+            <td colspan="5">Không có bản ghi được tìm thấy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- /.box-body -->
+
+  <div class="box-footer no-padding">
+    <div *ngIf="listActivity?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination
+              [boundaryLinks]="true"
+              [itemsPerPage]="pageSize"
+              (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow"
+              [maxSize]="maxSize"
+              [(ngModel)]="pageIndex"
+              class="pagination-sm"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- /.box -->
+</div>
+
+<div [ngBusy]="busy"></div>
+
+<!-- Modal Pdf -->
+<div
+  bsModal
+  #modalShowPDF="bs-modal"
+  class="modal fade modal-mg-top-80 modalPdf"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+  aria-hidden="true"
+  [config]="{ backdrop: 'static' }"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Xuất PDF</h4>
+        <button
+          type="button"
+          class="close pull-right"
+          (click)="modalShowPDF.hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <!-- Body -->
+      <div>
+        <div class="box-body" id="content" #content>
+          <h3 class="box-title" style="text-align: center">Nhật ký truy cập</h3>
+          <table
+            *ngIf="listActivityFilter?.length > 0"
+            class="table table-bordered table-hover"
+            id="modal-table"
+          >
+            <thead>
+              <tr>
+                <th>Địa chỉ Ip</th>
+                <th>Ngày</th>
+                <th>Đường dẫn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let activity of listActivityFilter; let i = index">
+                <td>{{ activity.IdAddress }}</td>
+                <td>{{ activity.CreatedDate | date: "HH:mm dd/MM/yyyy" }}</td>
+                <td>{{ activity.Url }}</td>
+                <!-- <td></td> -->
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="box-footer no-padding">
+        <div
+          *ngIf="listActivityFilter?.length > 0"
+          class="col-md-12 footer-phantrang"
+        >
+          <div class="row">
+            <div class="col-md-5">
+              <div class="dataTables_info">
+                <span>Tổng số bản ghi: {{ totalRow }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div class="box-footer text-right">
+        <div class="col-md-7"></div>
+        <div class="col-md-2" style="text-align: center">
+          <ng-select2
+            class="select-chon"
+            name="chonkieupdf"
+            [data]="lstKieuPdf"
+            [width]="'100%'"
+            [(ngModel)]="idKieuPdf"
+            [placeholder]=""
+            (valueChanged)="selectKieuExport($event)"
+          >
+          </ng-select2>
+        </div>
+        <div class="col-md-3">
+          <button
+            type="submit"
+            class="btn btn-primary btn-sm"
+            (click)="exportPDF()"
+          >
+            <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Xuất PDF
+          </button>
+
+          <button
+            type="button"
+            (click)="modalShowPDF.hide()"
+            class="btn btn-danger btn-sm"
+          >
+            <i class="fa fa-close"></i> Hủy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Pdf -->

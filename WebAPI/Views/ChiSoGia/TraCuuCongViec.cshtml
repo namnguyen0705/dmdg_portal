@@ -1,0 +1,139 @@
+﻿@model WebAPI.Models.Web.TraCuuDonGiaViewModel
+@{
+    ViewBag.Title = "Tra cứu chỉ số giá";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu chỉ số giá</h4>
+    </div>
+    <div class="box-body">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="form-group">
+                <div class="col-sm-5">
+                    <label>Mã hiệu</label>
+                    <input type="text" class="form-control" id="txtMaHieu" placeholder="Nhập mã hiệu" autofocus="autofocus">
+                </div>
+                <div class="col-sm-7">
+                    <label>Tên công việc</label>
+                    <input type="text" class="form-control" id="txtTenCongViec" placeholder="Nhập tên công việc">
+                </div>
+            </div>
+            <input id="idDonGia" value="@Model.DonGia.IDDonGia" hidden />
+            <div class="box box-timkiem">
+                <div class="box-header">
+                    @Model.DonGia.Ten
+                </div>
+                <div class="box-body">
+                    <p>Thuyết minh:</p>
+                    <p>
+                        @Html.Raw(Model.DonGia.Ma)
+                    </p>
+                </div>
+            </div>
+            <div class="form-group text-right">
+                <div class="col-sm-12">
+                    <button type="reset" class="btn btn-default">Làm mới</button>
+                    <button id="btntimkiemdongia" type="submit" class="btn btn-info">Tra cứu</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body">
+        <table class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr>
+                    <th class="col-mahieu">Mã hiệu</th>
+                    <th class="col-ten-cv">Tên công việc</th>
+                    <th class="col-donvi">Đơn vị</th>
+                    <th>Vật liệu</th>
+                    <th>Nhân công</th>
+                    <th>Máy thi công</th>
+                </tr>
+            </thead>
+            <tbody id="bodynoidung">
+                <tr>
+                    <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-5 excel">
+            <a id="excelcongviec" href="javascript:void(0);">Kết xuất danh sách công việc ra excel</a>
+        </div>
+        <div class="col-sm-7 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang">
+                </select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination">
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+<div class="tk-huongdan">
+    <p><span class="text-bold">HƯỚNG DẪN: </span>Hãy nhập từ khóa và ô “Mã hiệu” hoặc “Tên công việc” liên quan tới công việc muốn tra cứu, chương trình sẽ thực hiện tra cứu ngay tức thì.</p>
+    <p>Ví dụ: - "AC.21": Tất cả các công việc có mã hiệu là AC.21 trong mã hiệu.</p>
+    <p style="padding-left: 38px;"> - "bê tông": Tất cả các công việc có tên với từ khóa "bê tông"</p>
+</div>
+
+
+<div id="modalCongViec" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="mySmallModalLabel">Công việc</h4>
+            </div>
+            <div class="modal-body">
+                <ul id="listChuongMuc">
+                    <li></li>
+                </ul>
+                <table class="table table-bordered table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Vật liệu</th>
+                            <th>Nhân công</th>
+                            <th>Máy thi công</th>
+                            <th class="col-so-luong">Đơn giá</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyhaophi">
+                        <tr>
+                            <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-6 text-left btn-next" id="next-previous">
+                    <a href="#"><i class="glyphicon glyphicon-menu-left"></i><i class="glyphicon glyphicon-menu-left"></i></a>
+                    <a href="#"><i class="glyphicon glyphicon-menu-right"></i><i class="glyphicon glyphicon-menu-right"></i></a>
+                </div>
+                <div class="col-md-6">
+                    <a id="excelcongviechp" href="javascript:void(0);">Kết xuất thông tin công việc ra file xlsx</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section footerJS
+{
+    <script src="~/Scripts/banhanh/chisogiacongviec.js"></script>
+}

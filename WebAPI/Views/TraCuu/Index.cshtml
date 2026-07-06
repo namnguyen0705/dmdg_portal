@@ -1,0 +1,12 @@
+﻿@model WebAPI.Models.PortalPageViewModel
+@{
+    ViewBag.Title = "Tra cứu cơ sở dữ liệu";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+<div class="page-body">
+    <div class="box-tintuc-header">
+        <h4>@(Model?.Name)</h4>
+    </div>
+    @Html.Raw(Model?.Content)
+</div>
+

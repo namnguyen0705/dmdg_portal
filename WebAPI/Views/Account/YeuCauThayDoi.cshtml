@@ -1,0 +1,86 @@
+﻿@model WebAPI.Models.YeuCauThayDoiViewModel
+@{
+    ViewBag.Title = "Yêu cầu thay đổi";
+    Layout = "~/Views/Shared/_LayoutTaiKhoan.cshtml";
+}
+@using (Html.BeginForm("YeuCauThayDoi", "Account", FormMethod.Post, new { @class = "form-horizontal", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    if (ViewData["SuccessMsg"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            Yêu cầu đã gửi thành công.
+        </div>
+    }
+    @Html.ValidationSummary(false, "", new { @class = "error" })
+    if (ViewBag.IsToChuc) {
+    <div class="text-center">
+        Bạn có thể tải mẫu thay đổi thông tin tài khoản tổ chức tại đây <a href="@ViewBag.filethaydoiurl"><i class="glyphicon glyphicon-download-alt"></i></a>
+    </div>
+    }
+    <div class="form-group">
+        <label class="col-sm-12">Tiêu đề<span class="error">*</span></label>
+    </div>
+    <div class="form-group">
+        <div class="col-sm-12">
+            @Html.TextBoxFor(model => model.Ten, new { @class = "form-control", @placeholder = "Nhập tiêu đề yêu cầu", required = true })
+            @Html.ValidationMessageFor(model => model.Ten, "", "text-danger")
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-sm-12">Yêu cầu thay đổi<span class="error">*</span></label>
+    </div>
+    <div class="form-group">
+        <div class="col-sm-12">
+            @Html.TextAreaFor(model => model.NoiDung, new { @class = "form-control", @rows = "5", @placeholder = "Nội dung", required = true })
+            @Html.ValidationMessageFor(model => model.NoiDung, "", "text-danger")
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-sm-2">Tập tin<span class="error">*</span></label>
+        <div class="col-sm-4">
+            <label for="fileDinhKem" class="lbFile">
+                <i class="fa fa-upload" aria-hidden="true"></i> <p id="lbFileDinhKem">Chọn tệp</p>
+            </label>
+            @Html.TextBoxFor(model => model.TapTinDinhKem, new { type = "file", id = "fileDinhKem", @class = "hidden", @required = "required" })
+            @Html.ValidationMessageFor(model => model.TapTinDinhKem, "", "text-danger")
+            @*@Html.HiddenFor(model => model.TapTinDinhKem, new { id = "fileDinhKem" })*@
+        </div>
+    </div>
+
+    <div class="text-right">
+        <button type="submit" class="btn btn-success">Gửi yêu cầu</button>
+    </div>
+}
+
+
+@section footerJS {
+    <script>
+        var input2 = document.getElementById('fileDinhKem');
+        var infoArea2 = document.getElementById('lbFileDinhKem');
+        if (input2 != null)
+            input2.addEventListener('change', showFileName2);
+        function showFileName2(event) {
+            var input = event.srcElement;
+            var fileName = text_truncate(input.files[0].name);
+            infoArea2.textContent = fileName;
+        }
+
+        function text_truncate(str) {
+            var length = 35;
+            var ending = '.....';
+            if (str.length > length) {
+                var s1 = str.substring(0, 15);
+                var s2 = str.substring(str.length - 15, str.length);
+                return s1 + ending + s2;
+            } else {
+                return str;
+            }
+        }
+    </script>
+    <script src="https://cdn.ckeditor.com/4.13.0/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('NoiDung');
+    </script>
+}

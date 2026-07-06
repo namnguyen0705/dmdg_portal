@@ -1,0 +1,122 @@
+﻿@model WebAPI.Models.Web.PostPageViewModel
+@{
+    ViewBag.Title = Model.PostCategory.Name;
+    ViewBag.MetaKeywords = Model.PostCategory.MetaKeyword;
+    ViewBag.MetaDescription = Model.PostCategory.MetaDescription;
+    ViewBag.MetaImage = Model.PostCategory.Image;
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+@if (@Model.GroupPost.Count() == 0)
+{
+    <div class="box-tintuc-header">
+        <h4>@Model.PostCategory.Name</h4>
+    </div>
+    <div class="row tin-tuc">
+        @foreach (var item in Model.Posts.Items)
+        {
+            @*<div class="media">
+                    <div class="media-left">
+                        <a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">
+                            <img class="media-object" src="@item.Image" alt="@item.Name">
+                        </a>
+                    </div>
+                    <div class="media-body">
+                        <h4 class="media-heading"><a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">@item.Name</a> <span class="date-ngay">(@item.CreatedDate.GetValueOrDefault().ToString("dd/MM/yy HH:mm"))</span></h4>
+                        @Html.Raw(item.Description)
+                    </div>
+                </div>*@
+            <div class="col-lg-12 box-tintuc">
+                @*<a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">
+                        <img class="media-object" src="@item.Image" alt="@item.Name">
+                        <h4 class="media-heading"><a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">@item.Name</a> <span class="date-ngay">(@item.CreatedDate.GetValueOrDefault().ToString("dd/MM/yy HH:mm"))</span></h4>
+                    </a>
+                    @Html.Raw(item.Description)*@
+                <div class="hinh-anh">
+                    <a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">
+                        <img class="media-object" src="@item.Image" alt="@item.Name">
+                    </a>
+                </div>
+                <div class="description">
+                    <h4 class="media-heading"><a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">@item.Name</a> <span class="date-ngay">(@item.CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy HH:mm"))</span></h4>
+                    @(new HtmlString(@item.Description))
+                </div>
+            </div>
+        }
+    </div>
+    <div class="row">
+        <div class="col-md-12 text-right">
+            <nav aria-label="...">
+                @if (Model.Posts.TotalPages > 1)
+                {
+                    // Create numeric links
+                    var startPageIndex = Math.Max(1, Model.Posts.Page - Model.Posts.MaxPages / 2);
+                    var endPageIndex = Math.Min(Model.Posts.TotalPages, Model.Posts.Page + Model.Posts.MaxPages / 2);
+                    <ul class="pagination">
+                        @if (Model.Posts.Page > 1)
+                        {
+                            @*<li>
+                                    <a href="?page=1" aria-label="First">
+                                        |&laquo;
+                                    </a>
+                                </li>*@
+                            <li>
+                                <a href="?page=@(Model.Posts.Page - 1)" aria-label="Previous">
+                                    &laquo;
+                                </a>
+                            </li>
+                        }
+
+                        @for (int i = startPageIndex; i <= endPageIndex; i++)
+                        {
+                            if (Model.Posts.Page == i)
+                            {
+                                <li class="active"><a href="?page=@i" title="Trang @i">@i</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="?page=@i" title="Trang @i">@i</a></li>
+                            }
+                        }
+                        @if (Model.Posts.Page < Model.Posts.TotalPages)
+                        {
+                            <li>
+                                <a href="?page=@(Model.Posts.Page + 1)" aria-label="Next">
+                                    &raquo;
+                                </a>
+                            </li>
+                            @*<li>
+                                    <a href="?page=@Model.Posts.TotalPages" aria-label="Last">
+                                        <i class="fa fa-angle-double-right"></i>
+                                    </a>
+                                </li>*@
+                        }
+                    </ul>
+                }
+            </nav>
+        </div>
+    </div>
+}
+else
+{
+    foreach (var grp in Model.GroupPost) { 
+        <div class="box-tintuc-header">
+            <h4><a style="color:#FFF;" href="@grp.Url">@grp.Ten</a></h4>
+        </div>
+        <div class="row tin-tuc">
+            @foreach (var item in grp.ListPost)
+            {
+                <div class="col-lg-12 box-tintuc">
+                    <div class="hinh-anh">
+                        <a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">
+                            <img class="media-object" src="@item.Image" alt="@item.Name">
+                        </a>
+                    </div>
+                    <div class="description">
+                        <h4 class="media-heading"><a href="/tin-tuc/@(item.Alias).t-@(item.Id).html">@item.Name</a> <span class="date-ngay">(@item.CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy HH:mm"))</span></h4>
+                        @Html.Raw(item.Description)
+                    </div>
+                </div>
+            }
+        </div>
+    }
+}

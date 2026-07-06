@@ -1,0 +1,29 @@
+﻿@using WebAPI.Infrastructure.Extensions
+@{
+    ViewBag.Title = ViewBag.Title;
+    ViewBag.MetaKeywords = ViewBag.MetaKeywords;
+    ViewBag.MetaDescription = ViewBag.MetaDescription;
+    ViewBag.MetaImage = ViewBag.MetaImage;
+    Layout = "~/Views/Shared/_LayoutTrangChu.cshtml";
+}
+@section HeaderCss{
+    @RenderSection("HeaderCss", false)
+}
+@{ Html.RenderAction("BannerTraCuu", "Home");}
+@{ if (Html.IsSelected(actions: "Detail", controllers: "Post", cssClass: "1") != "1")
+    {
+        Html.RenderAction("DuongDanMenu", "Home", new { url = Request.Url.AbsolutePath, isMenuTraCuu = false });
+    } 
+   }
+<div class="row">
+    <div class="col-lg-9 col-sm-12">
+        @RenderBody()
+    </div>
+    <div class="col-lg-3 col-sm-12">
+        @{ Html.RenderAction("TinTucNew", "Home");}
+        @{ Html.RenderAction("Right", "Home");}
+    </div>
+</div>
+@section footerJS{
+    @RenderSection("footerJS", required: false)
+}

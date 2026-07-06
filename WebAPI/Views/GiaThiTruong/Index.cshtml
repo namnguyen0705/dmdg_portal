@@ -1,0 +1,399 @@
+﻿@{
+    ViewBag.Title = "Giá thị trường";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+<style>
+    .box-gtt {
+        border: 1px solid #e0e0e0;
+        display: block;
+        height: 108px;
+        vertical-align: middle;
+        margin-bottom: 4px;
+    }
+
+    .image-gtt {
+        vertical-align: middle;
+        line-height: 104px;
+    }
+
+        .image-gtt img {
+            width: 100px;
+            height: auto;
+        }
+
+    .out-title-gtt {
+        line-height: 100px;
+    }
+
+    .inout-title-gtt {
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 104px;
+    }
+
+    .title-gtt {
+        padding: 0px;
+        font-weight: bold;
+    }
+
+    .titGRP {
+        margin-bottom: 8px;
+        background: #007acc;
+        color: #FFF;
+        padding-left: 8px;
+        margin-top: 0px;
+        line-height: 30px;
+    }
+    .ul-gtt-0 {
+        list-style: none;
+        padding-left: 0;
+        margin-top: 4px;
+    }
+
+        .ul-gtt-0 > li > span {
+            background: #007accb3;
+            width: 100%;
+            display: block;
+            padding: 4px;
+            color: #FFF;
+            text-align: center;
+        }
+
+    .ul-gtt-1 {
+        list-style: none;
+        padding-left: 0;
+        max-height: 140px;
+        overflow: auto;
+        padding: 0 8px 4px;
+        margin-top: 4px;
+    }
+</style>
+@*<ul class="breadcrumb">
+        <li><a href="/index.html">TRANG CHỦ</a></li>
+        <li><a href="/gia-thi-truong.html">GIÁ THỊ TRƯỜNG</a></li>
+        @if (Model.BreParent != "")
+        {
+            <li><a>Model.BreParen</a></li>
+        }
+        @if (Model.BreCurrent != "")
+        {
+            <li><a href="/gia-thi-truong.html?danhmuc="@Model.CategoryId>Model.BreCurrent</a></li>
+        }
+
+        <div id="clock" class="ngay-hien-tai"></div>
+    </ul>*@
+<div class="row">
+    @*<div class="col-md-3">*@
+    @*@foreach (var item in Model.TreePostCategory)
+        {
+            <div class="box-tintuc-header">
+                <h4 class="titleCategoryGTT">@item.PostCategory.Name</h4>
+            </div>
+            <div class="dm-van-ban">
+                <ul>
+                    @foreach (var child in item.Childrens)
+                    {
+                        string sClass = "";
+                        if (child.Id == Model.CategoryId)
+                        {
+                            sClass = "active";
+                        }
+                        <li onclick="changeCoQuanBanHanh(@child.Id)">
+                            <a class="@sClass" href="/gia-thi-truong.html?danhmuc=@child.Id"><i class="glyphicon glyphicon-chevron-right"></i> @child.Name</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }*@
+
+    @*@(item.Childrens.Any(x=>x.Url == Request.Path)?"in":"")
+        class="@Html.IsSelected(actions: child.Action, controllers: child.Controller)"*@
+    @*<div class="menu-left">
+
+            @foreach (var item in Model.TreePostCategory)
+            {
+                <ul>
+                    <li class="dropdown">
+                        @if (item.Childrens.Count > 0)
+                        {
+                            <a href="#" data-toggle="collapse" data-target="#submenu-@item.PostCategory.Id" aria-expanded="True">@item.PostCategory.Name <span class="caret"></span></a>
+                            <ul id="submenu-@item.PostCategory.Id" class="submenu-leve2 collapse @(Model.CategoryParentId == item.PostCategory.Id ? "in ": "")">
+                                @foreach (var child in item.Childrens)
+                                {
+                                    string sClass = "";
+                                    if (child.Id == Model.CategoryId)
+                                    {
+                                        sClass = "active";
+                                    }
+                                    <li><a class="@sClass" href="/gia-thi-truong.html?danhmuc=@child.Id">@child.Name</a></li>
+                                }
+
+                            </ul>
+                        }
+                    </li>
+                </ul>
+            }
+            <ul>
+                <li class="dropdown" style="margin-bottom:4px;">
+                    <a href="#" data-toggle="collapse" data-target="#submenu-guibg" aria-expanded="True">Doanh nghiệp gửi báo giá <span class="caret"></span></a>
+                    <ul id="submenu-guibg" class="submenu-leve2 collapse">
+                        <li><a href="/tiep-nhan-gia-thi-truong.html">Doanh nghiệp gửi báo giá</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>*@
+
+
+    @*<div class="box-tintuc-header">
+            <h4>Doanh nghiệp gửi báo giá</h4>
+        </div>
+        <div class="dm-van-ban">
+            <ul>
+                <li><a href="/tiep-nhan-gia-thi-truong.html"><i class="glyphicon glyphicon-chevron-right"></i>Doanh nghiệp gửi báo giá</a></li>
+            </ul>
+        </div>*@
+    @*</div>*@
+    <div class="col-md-12">
+        <div class="box box-primary">
+            <div class="box-header">
+                <h4>Tìm kiếm giá thị trường</h4>
+            </div>
+            <div class="box-body" style="overflow: hidden;">
+                @using (Html.BeginForm("Index", "GiaThiTruong", FormMethod.Get, new { @class = "form-horizontal frm-tracuu" }))
+                {
+                    <input type="hidden" value="@Request.Params["danhmuc"]" id="danhmuc" name="danhmuc" />
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label>Tên bảng giá</label>
+                            <input type="text" class="form-control" name="filter" id="filter" autofocus="autofocus" value="@Request.Params["filter"]" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-4">
+                            <label>Báo giá tại</label>
+                            <select class="form-control select2" id="tinh" name="tinh">
+                                <option value="">Tất cả</option>
+                                @foreach (var item in Model.TinhThanhs)
+                                {
+                                    <option value="@item.IDTinh" @(item.IDTinh.ToString() == Request.Params["tinh"] ? "selected" : "")>@item.Ten</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <label>Từ ngày</label>
+                            <div class="input-group date">
+                                <input type="text" class="form-control" id="tuNgay" name="tuNgay" placeholder="Ngày tháng" value="@Request.Params["tuNgay"]"><span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <label>Đến ngày</label>
+                            <div class="input-group date">
+                                <input type="text" class="form-control" id="denNgay" name="denNgay" placeholder="Ngày tháng" value="@Request.Params["denNgay"]"><span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                            </div>
+                        </div>
+                        @{var dm = Request.Params["danhmuc"]; }
+                            @if (dm == null || dm == "")
+                        {
+                        <div class="col-sm-12" style="padding-right: 0px; padding-top: 8px;">
+                            <label>
+                                Danh mục báo giá
+                            </label>
+                            <div class="">
+                                @{
+                                    var checkList = new List<string>();
+                                    if (Request.Params["checkCate"] != null)
+                                    { checkList = Request.Params["checkCate"].Split(',').ToList(); }
+                                }
+                                @foreach (var itm in Model?.TreePostCategory)
+                                {
+                                    <ul class="col-sm-4 col-md-4 ul-gtt-0">
+                                        <li>
+                                            <span>@itm.PostCategory.Name</span>
+                                            @if (itm.Childrens.Count > 0)
+                                            {
+                                                <ul class="ul-gtt-1">
+                                                    @foreach (var itmc in itm.Childrens)
+                                                    {
+                                                        <li>
+                                                            <input type="checkbox" name="checkCate" id="'checkCate' + @itmc.Id" value="@itmc.Id" checked="@checkList.Contains(itmc.Id.ToString())" />
+                                                            @itmc.Name
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            }
+                                        </li>
+                                    </ul>
+                                }
+                            </div>
+                        </div>
+
+                                    }
+                    </div>
+                    <div class="form-group text-right">
+                        <div class="col-sm-12">
+                            <button type="submit" class="btn btn-info">Tìm kiếm</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="box-van-ban row">
+            @*<table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="column-name">Nội dung</th>
+                            <th class="">Số hiệu</th>
+                            <th class="column-date">Ngày ban hành</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Posts.Items)
+                        {
+                            <tr>
+                                <td>
+                                    <a href="/gia-thi-truong/@(item.Alias).gtt-@(item.Id).html">@item.Name</a>
+                                </td>
+                                <td>@item.SoHieu</td>
+                                <td class="column-date">
+                                    @if (item.NgayBanHanh != null)
+                                    {
+                                        @DateTime.Parse(item.NgayBanHanh).ToString("dd/MM/yyyy")
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>*@
+            @*@if (Model.Post1s.Items == null)
+            {*@
+              @foreach (var item in Model.Posts.Items)
+                {
+                    <div class="col-md-6 col-lg-6 col-sm-12 ">
+                        <div class="d-flex box-gtt">
+                            <div class="col-md-4 image-gtt">
+                                <a href="/tham-khao/gia-thi-truong/@(item.Alias).gtt-@(item.Id).html"><img src="@item.Avatar" /></a>
+                            </div>
+                            <div class="col-md-8 out-title-gtt">
+                                <div class="inout-title-gtt">
+                                    <h5 class="title-gtt"><a href="/tham-khao/gia-thi-truong/@(item.Alias).gtt-@(item.Id).html">@item.Name</a></h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @* } *@
+            @*else
+            {
+                <div class="col-md-6 col-lg-6 col-sm-12 ">
+                    <div class="box-header">
+                        <h4 class="titGRP">Giá vật liệu xây dựng thị trường</h4>
+                    </div>
+                    <div class="row">
+                        @foreach (var item in Model.Posts.Items)
+                        {
+                            <div class="col-md-12 col-lg-12 col-sm-12 ">
+                                <div class="d-flex box-gtt">
+                                    <div class="col-md-4 image-gtt">
+                                        <a href="/tham-khao/gia-thi-truong/@(item.Alias).gtt-@(item.Id).html"><img src="@item.Avatar" /></a>
+                                    </div>
+                                    <div class="col-md-8 out-title-gtt">
+                                        <div class="inout-title-gtt">
+                                            <h5 class="title-gtt"><a href="/tham-khao/gia-thi-truong/@(item.Alias).gtt-@(item.Id).html">@item.Name</a></h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-sm-12 ">
+                    <div class="box-header">
+                        <h4 class="titGRP">Giá ca máy và thiết bị thị trường</h4>
+                    </div>
+                    <div class="row">
+                        @foreach (var item in Model.Post1s.Items)
+                        {
+                            <div class="col-md-12 col-lg-12 col-sm-12 ">
+                                <div class="d-flex box-gtt">
+                                    <div class="col-md-4 image-gtt">
+                                        <img src="@item.Avatar" />
+                                    </div>
+                                    <div class="col-md-8 out-title-gtt">
+                                        <div class="inout-title-gtt">
+                                            <h5 class="title-gtt">@item.Name</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }*@
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <nav aria-label="...">
+                    @if (Model.Posts.TotalPages > 1)
+                    {
+                        var startPageIndex = Math.Max(1, Model.Posts.Page - Model.Posts.MaxPages / 2);
+                        var endPageIndex = Math.Min(Model.Posts.TotalPages, Model.Posts.Page + Model.Posts.MaxPages / 2);
+                        <ul class="pagination">
+                            @if (Model.Posts.Page > 1)
+                            {
+                                @*<li>
+                                        <a href="?page=1" aria-label="First">
+                                            |&laquo;
+                                        </a>
+                                    </li>*@
+                                <li onclick="phanTrang(@(Model.Posts.Page-1))">
+                                    <a href="#" aria-label="Previous">
+                                        &laquo;
+                                    </a>
+                                </li>
+                            }
+                            @for (int i = startPageIndex; i <= endPageIndex; i++)
+                            {
+                                if (Model.Posts.Page == i)
+                                {
+                                    <li onclick="phanTrang(@i)" class="active"><a href="#" title="Trang @i">@i</a></li>
+                                }
+                                else
+                                {
+                                    <li onclick="phanTrang(@i)"><a href="#" title="Trang @i">@i</a></li>
+                                }
+                            }
+                            @if (Model.Posts.Page < Model.Posts.TotalPages)
+                            {
+                                <li onclick="phanTrang(@(Model.Posts.Page+1))">
+                                    <a href="#" aria-label="Next">
+                                        &raquo;
+                                    </a>
+                                </li>
+                                @*<li>
+                                        <a href="?page=@Model.Posts.TotalPages" aria-label="Last">
+                                            <i class="fa fa-angle-double-right"></i>
+                                        </a>
+                                    </li>*@
+                            }
+                        </ul>
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+@section footerJS
+{
+    <script src="~/Scripts/jquery.query-object.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.vi.min.js"></script>
+    <script>
+        $('.date').datepicker({
+            format: "dd/mm/yyyy",
+            clearBtn: true,
+            autoclose: true,
+            language: 'vi'
+        });
+    </script>
+}

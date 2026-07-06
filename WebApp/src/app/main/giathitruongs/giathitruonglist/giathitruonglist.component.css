@@ -1,0 +1,64 @@
+.tap-tin i {
+  font-size: 20px;
+}
+
+.tap-tin {
+  width: 100px;
+}
+
+.order {
+  width: 80px;
+}
+.ul-gtt-0 {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 4px;
+}
+.ul-gtt-0 > li > span {
+  background: #206891;
+  width: 100%;
+  display: block;
+  padding: 4px;
+  color: #fff;
+  text-align: center;
+}
+.ul-gtt-1 {
+  list-style: none;
+  padding-left: 0;
+  max-height: 120px;
+  overflow: auto;
+  padding: 0 8px 4px;
+  margin-top: 4px;
+}
+.circle-stack {
+  display: inline-block;
+  position: relative;
+}
+
+.textInsideFa {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.circle-stack i {
+  font-size: 28px;
+  color: #f0a370;
+}
+
+.circle-stack span {
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 29px;
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+}
+td.order,
+td.tap-tin,
+td.datetime {
+  text-align: center;
+}
+th.datetime,
+td.datetime {
+  width: 140px;
+}

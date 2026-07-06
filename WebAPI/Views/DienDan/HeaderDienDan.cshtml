@@ -1,0 +1,83 @@
+﻿@model WebAPI.Models.DienDan.HeaderDienDanViewModel
+<div class="row">
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" role="tablist">
+        <li role="presentation" class="active"><a href="#baivietnong" aria-controls="home" role="tab" data-toggle="tab">Bài viết đang nóng</a></li>
+        <li role="presentation"><a href="#xemnhieunhat" aria-controls="profile" role="tab" data-toggle="tab">Bài viết xem nhiều nhất</a></li>
+        <li role="presentation"><a href="#baivietmoinhat" aria-controls="messages" role="tab" data-toggle="tab">Bài viết mới nhất</a></li>
+        <li role="presentation"><a href="#baiviettop" aria-controls="messages" role="tab" data-toggle="tab">Bài viết top</a></li>
+    </ul>
+
+    <!-- Tab panes -->
+    <div class="tab-content">
+        <div role="tabpanel" class="tab-pane active" id="baivietnong">
+            @{ var i = 0;}
+            <table class="table table-hover table-dd">
+                <tbody>
+                    @foreach (var item in Model.BaiVietNongs)
+                    {
+                        i++;
+                        <tr class="dd-tr-top">
+                            <td class="td-stt">@i</td>
+                            <td class="td-tenbv"><a href="/diendan/@(item.Alias).bv-@(item.Id).html">@item.Ten</a></td>
+                            <td class="td-traloi">Trả lời @item.SoBinhLuan</td>
+                            <td class="td-taikhoan">@item.TenTaiKhoanTao</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div role="tabpanel" class="tab-pane" id="xemnhieunhat">
+            @{ i = 0;}
+            <table class="table table-hover table-dd">
+                <tbody>
+                    @foreach (var item in Model.BaiVietXemNhieuNhats)
+                    {
+                        i++;
+                        <tr class="dd-tr-top">
+                            <td class="td-stt">@i</td>
+                            <td class="td-tenbv"><a href="/diendan/@(item.Alias).bv-@(item.Id).html">@item.Ten</a></td>
+                            <td class="td-traloi">Trả lời @item.SoBinhLuan</td>
+                            <td class="td-taikhoan">@item.TenTaiKhoanTao</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div role="tabpanel" class="tab-pane" id="baivietmoinhat">
+            @{ i = 0;}
+            <table class="table table-hover table-dd">
+                <tbody>
+                    @foreach (var item in Model.BaiVietMoiNhats)
+                    {
+                        i++;
+                        <tr class="dd-tr-top">
+                            <td class="td-stt">@i</td>
+                            <td class="td-tenbv"><a href="/diendan/@(item.Alias).bv-@(item.Id).html">@item.Ten</a></td>
+                            <td class="td-traloi">Trả lời @item.SoBinhLuan</td>
+                            <td class="td-taikhoan">@item.TenTaiKhoanTao</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div role="tabpanel" class="tab-pane" id="baiviettop">
+            @{ i = 0;}
+            <table class="table table-hover table-dd">
+                <tbody>
+                    @foreach (var item in Model.BaiGhims)
+                    {
+                        i++;
+                        <tr class="dd-tr-top">
+                            <td class="td-stt">@i</td>
+                            <td class="td-tenbv"><a href="/diendan/@(item.Alias).bv-@(item.Id).html">@item.Ten</a></td>
+                            <td class="td-traloi">Trả lời @item.SoBinhLuan</td>
+                            <td class="td-taikhoan">@item.TenTaiKhoanTao</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,40 @@
+﻿@model WebAPI.Models.Systems.DoiMatKhauViewModel
+@{
+    ViewBag.Title = "Đổi mật khẩu";
+    Layout = "~/Views/Shared/_LayoutTaiKhoan.cshtml";
+}
+
+@using (Html.BeginForm("DoiMatKhau", "Account", FormMethod.Post, new {@class = "form-horizontal"}))
+{
+    @Html.AntiForgeryToken()
+    if (ViewData["SuccessMsg"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            <strong>Chúc mừng bạn! </strong> đã đổi mật khẩu thành công.
+        </div>
+    }
+    @Html.ValidationSummary(false, "", new { @class = "error" })
+    <div class="form-group">
+        <label class="col-sm-4 control-label">Mật khẩu hiện tại của bạn<span class="error">*</span></label>
+        <div class="col-sm-8">
+            @Html.PasswordFor(model => model.CurrentPassword, new { @class = "form-control", placeholder = "Mật khẩu hiện tại của bạn", autocomplete= "true" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-sm-4 control-label">Mật khẩu mới<span class="error">*</span></label>
+        <div class="col-sm-8">
+            @Html.PasswordFor(model => model.Password, new { @class = "form-control", placeholder = "Nhập mật khẩu mới" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-sm-4 control-label">Xác nhận mật khẩu mới<span class="error">*</span></label>
+        <div class="col-sm-8">
+            @Html.PasswordFor(model => model.ConfirmPassword, new { @class = "form-control", placeholder = "Xác nhận mật khẩu mới" })
+        </div>
+    </div>
+    <div class="text-right">
+        <button type="submit" class="btn btn-success">Cập nhập</button>
+        @*<button type="submit" class="btn btn-primary"><i class="glyphicon glyphicon-floppy-save"></i> Save</button>*@
+    </div>
+}
+

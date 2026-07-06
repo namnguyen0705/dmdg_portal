@@ -1,0 +1,89 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "project": {
+    "name": "web-app"
+  },
+  "apps": [
+    {
+      "root": "src",
+      "outDir": "dist",
+      "assets": [
+        "assets",
+        "favicon.ico"
+      ],
+      "index": "index.html",
+      "main": "main.ts",
+      "polyfills": "polyfills.ts",
+      "test": "test.ts",
+      "tsconfig": "tsconfig.app.json",
+      "testTsconfig": "tsconfig.spec.json",
+      "prefix": "app",
+      "styles": [
+        "../node_modules/bootstrap/dist/css/bootstrap.css",
+        "../node_modules/font-awesome/css/font-awesome.css",
+        "../node_modules/alertifyjs/build/css/alertify.css",
+        "../node_modules/alertifyjs/build/css/themes/default.css",
+        "../node_modules/icheck/skins/all.css",
+        "../src/assets/css/AdminLTE.min.css",
+        "../src/assets/css/skins/_all-skins.min.css",
+        "../node_modules/select2/dist/css/select2.min.css",
+        "../src/assets/css/ionicons/css/ionicons.css",
+        "../src/assets/css/busy.css",
+        "../src/assets/css/checkbox.css",
+        "../node_modules/bootstrap-datepicker/dist/css/bootstrap-datepicker3.min.css",
+        "../node_modules/bootstrap-timepicker/css/bootstrap-timepicker.min.css",
+        "../node_modules/angular-tree-component/dist/angular-tree-component.css",
+        "../src/assets/css/date.css",
+        "styles.css"
+      ],
+      "scripts": [
+        "../node_modules/jquery/dist/jquery.js",
+        "../node_modules/signalr/jquery.signalR.js",
+        "../node_modules/select2/dist/js/select2.min.js",
+        "../node_modules/bootstrap/dist/js/bootstrap.js",
+        "../node_modules/icheck/icheck.js",
+        "../node_modules/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js",
+        "../node_modules/bootstrap-timepicker/js/bootstrap-timepicker.min.js",
+        "../node_modules/bootstrap-datepicker/dist/locales/bootstrap-datepicker.vi.min.js",
+        "../src/assets/js/app.min.js",
+        "../src/assets/js/fastclick/lib/fastclick.js",
+        "../src/assets/js/slimscroll/jquery.slimscroll.min.js",  
+        "../node_modules/alertifyjs/build/alertify.js",
+        "../node_modules/moment/moment.js"
+      ],
+      "environmentSource": "environments/environment.ts",
+      "environments": {
+        "dev": "environments/environment.ts",
+        "prod": "environments/environment.prod.ts"
+      }
+    }
+  ],
+  "e2e": {
+    "protractor": {
+      "config": "./protractor.conf.js"
+    }
+  },
+  "lint": [
+    {
+      "project": "src/tsconfig.app.json",
+      "exclude": "**/node_modules/**"
+    },
+    {
+      "project": "src/tsconfig.spec.json",
+      "exclude": "**/node_modules/**"
+    },
+    {
+      "project": "e2e/tsconfig.e2e.json",
+      "exclude": "**/node_modules/**"
+    }
+  ],
+  "test": {
+    "karma": {
+      "config": "./karma.conf.js"
+    }
+  },
+  "defaults": {
+    "styleExt": "css",
+    "component": {}
+  }
+}

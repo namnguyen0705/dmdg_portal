@@ -1,0 +1,95 @@
+.form-control {
+  height: 36px;
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 5px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.loading {
+  margin-top: -250px;
+}
+
+.login-box-body, .register-box-body {
+  background-color: #efeff1;
+  border-radius: 8px;
+}
+
+.form-control {
+  background-color: rgba(255, 255, 255, 0.63) !important;
+}
+
+b, strong {
+  color: orange;
+  text-shadow: 2px 2px 2px #29bb29;
+}
+
+.container {
+  background: white;
+  box-shadow: 0px 1px 5px 0px rgba(0, 0, 0, 0.75);
+  height: auto;
+}
+
+@media(min-width: 1200px) {
+  .container {
+    width: 990px;
+  }
+}
+
+.out-login{
+  height: 100vh;
+  position: relative;
+}
+
+.login-box {
+  /* width: 350px; */
+  padding: 20px;
+  border: 3px solid #aed0ec;
+  background-color: #efeff1;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: inherit !important;
+}
+
+.login-text {
+  font-size: 18px;
+  color: #1d5cc6;
+  text-shadow: none;
+}
+
+b.login-text {
+  display: block;
+  line-height: 1.5 !important;
+}
+
+.text {
+  text-shadow: none;
+  color: black;
+  display: block;
+  padding-bottom: 5px;
+}
+
+.login-box-body {
+  padding-top: 0px;
+  /* padding-bottom: 0px; */
+}
+
+.text-login {
+  font-weight: 700!important;
+    display: block;
+    line-height: 1.5 !important;
+    font-size: 18px;
+    color: #1d5cc6;
+    text-shadow: none;
+}
+
+.icon-pos {
+  float: right;
+  margin: -25px;
+  margin-right: 10px;
+}

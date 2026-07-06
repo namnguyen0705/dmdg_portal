@@ -1,0 +1,105 @@
+﻿@model WebAPI.Models.Web.TraCuuBangGiaViewModel
+@{
+    ViewBag.Title = "Tra cứu ca máy và thiết bị thi công";
+    Layout = "~/Views/Shared/_LayoutTimKiem.cshtml";
+}
+
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Tra cứu ca máy và thiết bị thi công</h4>
+    </div>
+    <div class="box-body">
+        <form class="form-horizontal frm-tracuu" id="idfrmtimkiem">
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <label>Tên máy thi công</label>
+                    <input type="text" class="form-control" id="txtTenMayThiCong" placeholder="Nhập tên máy thì công" autofocus="autofocus">
+                </div>
+            </div>
+            <input id="idBangGia" value="@Model.BangGia.IDBangGia" hidden />
+            <input type="hidden" id="tenTinh" value="@Model.TenTinh" hidden />
+            <div class="box box-timkiem">
+                <div class="box-header">
+                    @Model.BangGia.Ten
+                </div>
+                <div class="box-body">
+                    <div class="tk-huongdan">
+                        <p><span class="text-bold">HƯỚNG DẪN: </span>Hãy nhập từ khóa liên quan tới máy thi công muốn tra cứu.</p>
+                        <p>Ví dụ: “ô tô”: Tất cả các máy thi công có tên chứa từ khóa “ô tô”</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group text-right">
+                <div class="col-sm-12">
+                    <button type="reset" class="btn btn-default">Làm mới</button>
+                    <button id="btntkbanggiamtc" type="submit" class="btn btn-info">Tra cứu</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="box box-primary">
+    <div class="box-header">
+        <h4>Kết quả tra cứu <span id="idTotalRow"></span></h4>
+    </div>
+    <div class="box-body" style="overflow-x: auto" id="box">
+        <table class="table table-bordered table-striped table-hover" style="width:785px;">
+            <thead>
+                <tr>
+                    <th rowspan="2" style="width: 200px">Vùng/Khu vực/Huyện</th>
+                    <th rowspan="2" style="width: 60px">Mã hiệu</th>
+                    <th rowspan="2" class="col-tenthietbi-new">Máy và thiết bị thi công</th>
+                    <th colspan="3">Định mức chi phí gián tiếp (%)</th>
+                    <th rowspan="2" style="width: 100px">Định mức tiêu hao nhiên liệu, năng lượng (1ca)</th>
+                    <th rowspan="2" class="col-width-150">Nhân công điều khiển máy</th>
+                    <th rowspan="2" class="col-width-150">Nguyên giá</th>
+                    <th colspan="3">Giá ca máy</th>
+                </tr>
+                <tr>
+                    <th class="col-width-60">Khấu hao</th>
+                    <th class="col-width-60">Sửa chữa</th>
+                    <th class="col-width-60">Chi phí khác</th>
+                    <th class="col-width-150">Chi phí nhiên liệu, năng lượng</th>
+                    <th class="col-width-150">Chi phí tiền lương</th>
+                    <th>Tổng số</th>
+                </tr>
+            </thead>
+            <tbody id="bodynoidung">
+                <tr>
+                    <td colspan="100%">Không có bản ghi nào được tìm thấy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="box-footer">
+        <div class="col-sm-5 excel">
+            @if (Model.isExcel)
+            {
+                <a id="excelmaythicong" href="javascript:void(0);">
+                    <img src="~/assets/img/icon-excel.png" width="30" data-toggle="tooltip" data-placement="left" title="Kết xuất danh sách ra file .xslx" />
+                </a>
+            }
+        </div>
+        <div class="col-sm-7 phan-trang">
+            <div id="viewTonTrang" style="display: none">
+                <select style="width: 50px;" id="idListTrang">
+                </select>
+                <div class="tong-trang">
+                    <label id="idTongTrang">12</label>
+                </div>
+            </div>
+            <nav aria-label="Page navigation">
+                <ul id="phanTrang" class="pagination">
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+@section footerJS
+{
+    <script src="~/Scripts/banggia.js"></script>
+    <script src="~/Scripts/banggiamaythicong.js"></script>
+}

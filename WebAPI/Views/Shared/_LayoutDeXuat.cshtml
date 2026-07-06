@@ -1,0 +1,94 @@
+﻿@using Microsoft.AspNet.Identity
+@using WebAPI.Infrastructure.Extensions
+@{
+    ViewBag.Title = ViewBag.Title;
+    ViewBag.MetaKeywords = ViewBag.MetaKeywords;
+    ViewBag.MetaDescription = ViewBag.MetaDescription;
+    ViewBag.MetaImage = ViewBag.MetaImage;
+    Layout = "~/Views/Shared/_LayoutTraCuu.cshtml";
+}
+@section HeaderCss{
+    <link rel="stylesheet" type="text/css" href="~/Scripts/plugin/jexcel/jexcel.css" />
+    <link rel="stylesheet" type="text/css" href="~/Scripts/plugin/jexcel/jsuites.css" />
+    @RenderSection("HeaderCss", false)
+}
+
+<style>
+    .text-box.single-line {
+        display: block;
+        width: 100%;
+        height: 34px;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 1.42857143;
+        color: #555555;
+        background-color: #fff;
+        background-image: none;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+        box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+        -webkit-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+        -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+        -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+    }
+    /*input[name="NgayBanHanh"].text-box.single-line {
+        border-right: 0px;
+        border-radius: 4px 0 0 4px;
+    }*/
+    .custom-file-input::-webkit-file-upload-button {
+        visibility: hidden;
+    }
+
+    .custom-file-input::before {
+        content: 'Select some files';
+        display: inline-block;
+        background: -webkit-linear-gradient(top, #f9f9f9, #e3e3e3);
+        border: 1px solid #999;
+        border-radius: 3px;
+        padding: 5px 8px;
+        outline: none;
+        white-space: nowrap;
+        -webkit-user-select: none;
+        cursor: pointer;
+        text-shadow: 1px 1px #fff;
+        font-weight: 700;
+        font-size: 10pt;
+    }
+
+    .custom-file-input:hover::before {
+        border-color: black;
+    }
+
+    .custom-file-input:active::before {
+        background: -webkit-linear-gradient(top, #e3e3e3, #f9f9f9);
+    }
+
+    .jexcel > tbody > tr > td {
+        white-space: initial;
+        word-break: break-word;
+    }
+
+    #idTapTin a {
+        cursor: pointer;
+    }
+</style>
+
+<div class="row">
+    <div class="col-lg-3 tra-cuu-left">
+        @{ Html.RenderAction("MenuLeft", "Home", new { url = "/de-xuat/dinh-muc.html", cssClass = "sub" });}
+    </div>
+    <div class="col-lg-9 tra-cuu-body">
+        @RenderBody()
+    </div>
+</div>
+
+@section footerJS{
+    <script src="~/Scripts/jquery.number.min.js"></script>
+    <script src="~/Scripts/plugin/jexcel/jexcel.js"></script>
+    <script src="~/Scripts/plugin/jexcel/jsuites.js"></script>
+    @RenderSection("footerJS", required: false)
+}

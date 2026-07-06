@@ -1,0 +1,36 @@
+﻿@{
+    ViewBag.Title = ViewBag.Title;
+    ViewBag.MetaKeywords = ViewBag.MetaKeywords;
+    ViewBag.MetaDescription = ViewBag.MetaDescription;
+    ViewBag.MetaImage = ViewBag.MetaImage;
+    Layout = "~/Views/Shared/_LayoutTraCuu.cshtml";
+}
+@section HeaderCss{
+    @RenderSection("HeaderCss", false)
+}
+<div class="row">
+    <div class="col-md-3">
+        <div class="panel panel-primary menu-taikhoan">
+            <div class="panel-heading">Tài khoản của bạn</div>
+            <div class="panel-body">
+                <div class="list-group">
+                    <a href="/thong-tin-tai-khoan.html" class="list-group-item @(Request.CurrentExecutionFilePath == "/thong-tin-tai-khoan.html"?"active":"")">
+                        Chi tiết tài khoản
+                    </a>
+                    <a href="/mat-khau-va-bao-mat.html" class="list-group-item  @(Request.CurrentExecutionFilePath == "/mat-khau-va-bao-mat.html"?"active":"")">Mật khẩu và bảo mật</a>
+                    <a href="/yeu-cau-thay-doi-thong-tin-tai-khoan.html" class="list-group-item  @(Request.CurrentExecutionFilePath == "/yeu-cau-thay-doi-thong-tin-tai-khoan.html"?"active":"")">Yêu cầu thay đổi</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-9">
+        @RenderBody()
+    </div>
+</div>
+<link rel="stylesheet" type="text/css" href="https://code.jquery.com/ui/1.12.0/themes/smoothness/jquery-ui.css">
+@section footerJS{
+    <script src="~/Scripts/jquery-3.3.1.js"></script>
+    <script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+    <script src="~/Scripts/bootstrap.js"></script>
+    @RenderSection("footerJS", required: false)
+}

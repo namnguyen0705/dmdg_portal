@@ -1,0 +1,284 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="box-header with-border">
+    <div class="row">
+      <div class="col-md-4">
+        <h3 class="box-title">Danh sách nhóm quyền</h3>
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            name="filter"
+            (keyup.enter)="loadNhomQuyen(1)"
+            [(ngModel)]="filter"
+            placeholder="Từ khóa"
+          />
+          <span class="input-group-btn">
+            <button
+              class="btn btn-info btn-flat btn-sm"
+              type="button"
+              (click)="loadNhomQuyen(1)"
+            >
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <button
+          *ngIf="_authenService.hasPermission('ROLE', 'create')"
+          class="btn btn-success btn-sm"
+          (click)="showAddNhomQuyen()"
+        >
+          <i class="fa fa-plus"></i> Thêm
+        </button>
+        <button
+          *ngIf="_authenService.hasPermission('ROLE', 'update')"
+          class="btn btn-primary btn-sm"
+          (click)="showEditNhomQuyen()"
+          [disabled]="!flagEdit"
+        >
+          <i class="fa fa-edit"></i> Sửa
+        </button>
+        <button
+          *ngIf="_authenService.hasPermission('ROLE', 'delete')"
+          class="btn btn-danger btn-sm"
+          (click)="deleteNhomQuyen()"
+          [disabled]="!flagDelete"
+        >
+          <i class="fa fa-trash"></i> Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /.box-header -->
+  <div class="box-body">
+    <div class="box-body table-responsive no-padding">
+      <table class="table table-bordered table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="table-checkbox">
+              <label class="custom-checkbox">
+                <input
+                  type="checkbox"
+                  name="all"
+                  [checked]="isAllChecked()"
+                  (change)="checkAll($event)"
+                />
+                <span class="helping-el"></span>
+              </label>
+            </th>
+            <th class="sothutu">#</th>
+            <th>Mã nhóm quyền</th>
+            <th>Tên nhóm quyền</th>
+            <th>Ghi chú</th>
+            <th class="soluong">Số lượng</th>
+            <th class="column-trang-thai">Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let nhomquyen of listNhomQuyens; let i = index"
+            (click)="ClickRow(nhomquyen)"
+          >
+            <td class="table-checkbox">
+              <label class="custom-checkbox">
+                <input
+                  type="checkbox"
+                  value="{{ nhomquyen.Id }}"
+                  [ngModel]="nhomquyen.Checked"
+                  disabled
+                />
+                <span class="helping-el"></span>
+              </label>
+            </td>
+            <td class="sothutu">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+            <td>{{ nhomquyen.MaNhom }}</td>
+            <td>{{ nhomquyen.Description }}</td>
+            <td>{{ nhomquyen.GhiChu }}</td>
+            <td class="soluong" style="text-align: right">
+              {{ UserRoleCount(nhomquyen.Name) }}
+            </td>
+            <td class="column-trang-thai">
+              <span
+                [ngClass]="
+                  nhomquyen.Status
+                    ? 'label label-success'
+                    : 'label label-danger'
+                "
+                >{{ nhomquyen.Status | Status }}</span
+              >
+            </td>
+          </tr>
+          <tr *ngIf="listNhomQuyens?.length == 0">
+            <td colspan="5">Không có bản ghi được tìm thấy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- /.box-body -->
+
+  <div class="box-footer no-padding">
+    <div *ngIf="listNhomQuyens?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info">
+            <span>Tổng số bản ghi: {{ totalRow }}</span>
+          </div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination
+              [boundaryLinks]="true"
+              [itemsPerPage]="pageSize"
+              (pageChanged)="pageChanged($event)"
+              [totalItems]="totalRow"
+              [maxSize]="maxSize"
+              [(ngModel)]="pageIndex"
+              class="pagination-sm"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- /.box -->
+</div>
+
+<!-- Modal them va sua -->
+<div
+  ngDraggable
+  [handle]="myHandle"
+  bsModal
+  #modalAddEdit="bs-modal"
+  class="modal fade modal-mg-top-80"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+  aria-hidden="true"
+  (onShown)="onShow($event)"
+  [config]="{ backdrop: 'static' }"
+>
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div #myHandle class="modal-header">
+        <h4 class="modal-title pull-left">Nhóm quyền</h4>
+        <button
+          type="button"
+          class="close pull-right"
+          (click)="modalAddEdit.hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form
+          class="form-horizontal"
+          novalidate
+          #addEditForm="ngForm"
+          (ngSubmit)="saveChange(addEditForm)"
+          *ngIf="entityNhomQuyen"
+        >
+          <div class="box-body">
+            <div class="form-group" *ngIf="entityNhomQuyen.Id == null">
+              <label class="col-sm-3 control-label"
+                >Mã nhóm
+                <span class="error">*</span>
+              </label>
+              <div class="col-sm-9">
+                <input
+                  type="text"
+                  #manhom="ngModel"
+                  [(ngModel)]="entityNhomQuyen.Name"
+                  required
+                  maxlength="128"
+                  name="manhom"
+                  class="form-control"
+                  placeholder="Nhập mã nhóm"
+                  focus
+                  [readonly]="flagXem"
+                />
+                <small
+                  [hidden]="
+                    manhom.valid || (manhom.pristine && !addEditForm.submitted)
+                  "
+                  class="text-danger"
+                >
+                  Mã nhóm quyền không được để trống và không vượt quá 128 kí tự
+                </small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-3 control-label">Tên nhóm quyền</label>
+              <div class="col-sm-9 date">
+                <input
+                  type="text"
+                  [(ngModel)]="entityNhomQuyen.Description"
+                  name="Description"
+                  class="form-control"
+                  placeholder="Nhập tên nhóm"
+                  [readonly]="flagXem"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-3 control-label">Trạng thái</label>
+              <div class="col-sm-9">
+                <label class="custom-checkbox">
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="entityNhomQuyen.Status"
+                    name="status"
+                  />
+                  <span class="helping-el"></span> Kích hoạt
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-3 control-label">Ghi chú</label>
+              <div class="col-sm-9">
+                <textarea
+                  class="form-control textrea-size"
+                  [(ngModel)]="entityNhomQuyen.GhiChu"
+                  name="ghichu"
+                  rows="3"
+                  placeholder="Nhập ghi chú"
+                  [readonly]="flagXem"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- /.box-body -->
+          <div class="box-footer text-right">
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              [disabled]="!addEditForm.form.valid"
+            >
+              <i class="fa fa-save"></i> Lưu
+            </button>
+            <button
+              type="button"
+              (click)="modalAddEdit.hide()"
+              class="btn btn-danger btn-sm"
+            >
+              <i class="fa fa-close"></i> Hủy
+            </button>
+          </div>
+          <!-- /.box-footer -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>

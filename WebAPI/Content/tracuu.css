@@ -1,0 +1,26 @@
+﻿.td-tm {
+    white-space: break-spaces;
+    height: 300px;
+    overflow: auto;
+}
+.td-tm-bg {
+    height: 80px !important;
+}
+#bodydetail tr td:first-child {
+    width: 120px;
+}
+#bodynoidung tr {
+    cursor: pointer;
+}
+.tencongtrinh {
+    width: 170px;
+}
+.capcongtrinh {
+    width: 90px;
+}
+.heso {
+    width: 100px;
+}
+.box-body {
+    overflow-x: hidden;
+}

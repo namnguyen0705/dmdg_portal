@@ -1,0 +1,38 @@
+.thumbnail {
+  margin-bottom: 0px;
+}
+
+.column-image {
+  /* height: 100px; */
+  width: 100px;
+}
+
+.column-function {
+  width: 30px;
+}
+
+.column-function i {
+  font-size: 18px;
+  color: red;
+}
+
+.column-sort {
+  width: 100px;
+}
+
+.table-image {
+  height: 450px;
+}
+
+.column-don-gia {
+  width: 100px;
+  text-align: right;
+}
+
+.column-trang-thai {
+  width: 100px;
+}
+
+.date-column {
+  width: 200px;
+}

@@ -1,0 +1,304 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="row">
+    <div class="col-lg-12 col-sm-12 col-md-12 out-content-dash">
+      <div class="col-lg-4 col-sm-4 col-md-4">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <i class="fa fa-globe" aria-hidden="true"></i> Cổng thông tin
+          </div>
+          <div class="panel-body scroll-dash">
+            <ul class="dashList">
+              <li>
+                <a (click)="
+                    clickItem(
+                      '/main/congthongtin/post/postlist',
+                      'CONGTHONGTIN'
+                    )
+                  " routerLinkActive="active" routerLink="/main/congthongtin/post/postlist">
+                  <span class="dashTitle">Tin tức chưa duyệt</span>
+                  <span class="dashCount">{{ tinBaiChuaDuyet }}</span>
+                </a>
+              </li>
+              <li>
+                <a routerLinkActive="active" routerLink="/main/congthongtin/post/postlist">
+                  <span class="dashTitle">Tin tức vi phạm (Từ nhạy cảm)</span>
+                  <span class="dashCount">{{ tinTucViPham }}</span>
+                </a>
+              </li>
+              <li>
+                <a (click)="
+                    clickItem('/main/congthongtin/comment', 'CONGTHONGTIN')
+                  " routerLinkActive="active" routerLink="/main/congthongtin/comment">
+                  <span class="dashTitle">Bình luận - Tin tức chưa duyệt</span>
+                  <span class="dashCount">{{ binhLuanChuaDuyet }}</span>
+                </a>
+              </li>
+              <li>
+                <a routerLinkActive="active" routerLink="/main/congthongtin/comment">
+                  <span class="dashTitle">Bình luận - Tin tức vi phạm (Từ nhạy cảm)</span>
+                  <span class="dashCount">{{ binhLuanViPham }}</span>
+                </a>
+              </li>
+              <li>
+                <a (click)="
+                    clickIsView(
+                      '/main/congthongtin/utility/feedback',
+                      'CONGTHONGTIN',
+                      1
+                    )
+                  " routerLinkActive="active" routerLink="/main/congthongtin/utility/feedback">
+                  <span class="dashTitle">Ý kiến đóng góp (Chưa đọc)</span>
+                  <span class="dashCount">{{ yKienDongGop }}</span>
+                </a>
+              </li>
+              <li>
+                <a (click)="
+                    clickIsView(
+                      '/main/congthongtin/utility/contact',
+                      'CONGTHONGTIN',
+                      2
+                    )
+                  " routerLinkActive="active" routerLink="/main/congthongtin/utility/contact">
+                  <span class="dashTitle">NSD liên hệ (Chưa đọc)</span>
+                  <span class="dashCount">{{ nSDLienHe }}</span>
+                </a>
+              </li>
+              <li>
+                <a (click)="
+                    clickItem(
+                      '/main/congthongtin/utility/receive',
+                      'CONGTHONGTIN'
+                    )
+                  " routerLinkActive="active" routerLink="/main/congthongtin/utility/receive">
+                  <span class="dashTitle">Đăng ký nhận tin</span>
+                  <span class="dashCount">{{ dangKyNhanTin }}</span>
+                </a>
+              </li>
+              <li>
+                <a (click)="
+                    clickThoiGian(
+                      '/main/congthongtin/utility/linkweb',
+                      'CONGTHONGTIN'
+                    )
+                  " routerLinkActive="active" routerLink="/main/congthongtin/utility/linkweb">
+                  <span class="dashTitle">Link web (Quảng bá hết hạn)</span>
+                  <span class="dashCount">{{ linkWeb }}</span>
+                </a>
+              </li>
+              <li>
+                <a (click)="
+                    clickItem(
+                      '/main/congthongtin/document/documentlist',
+                      'CONGTHONGTIN'
+                    )
+                  " routerLinkActive="active" routerLink="/main/congthongtin/document/documentlist">
+                  <span class="dashTitle">Văn bản chưa duyệt</span>
+                  <span class="dashCount">{{ vanBanChuaDuyet }}</span>
+                </a>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-sm-4 col-md-4">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <i class="fa fa-database" aria-hidden="true"></i>Cơ sở dữ liệu
+          </div>
+          <div class="panel-body scroll-dash">
+            <ul class="dashList">
+              <li>
+                Quản lý CSDL đã công bố
+                <ul class="dashSubList">
+                  <li>
+                    <a (click)="clickItemCongBo('/main/csdl/dm', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/csdl/dm">
+                      <span class="dashTitle">Định mức</span>
+                      <span class="dashCount">{{ dinhMuc }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/csdl/dg', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/csdl/dg">
+                      <span class="dashTitle">Đơn giá</span>
+                      <span class="dashCount">{{ donGia }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="
+                        clickItemCongBo(
+                          '/main/csdl/dinhmucchiphi',
+                          'COSODULIEU'
+                        )
+                      " routerLinkActive="active" routerLink="/main/csdl/dinhmucchiphi">
+                      <span class="dashTitle">Định mức chi phí</span>
+                      <span class="dashCount">{{ dinhMucChiPhi }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/csdl/GVL', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/csdl/GVL">
+                      <span class="dashTitle">Giá vật liệu</span>
+                      <span class="dashCount">{{ giaVatLieu }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/csdl/gnc', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/csdl/gnc">
+                      <span class="dashTitle">Giá nhân công</span>
+                      <span class="dashCount">{{ giaNhanCong }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/csdl/gcm', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/csdl/gcm">
+                      <span class="dashTitle">Giá ca máy và thiết bị thi công</span>
+                      <span class="dashCount">{{ giaMayThiCong }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="
+                        clickItemCongBo('/main/csdl/csgxd', 'COSODULIEU')
+                      " routerLinkActive="active" routerLink="/main/csdl/csgxd">
+                      <span class="dashTitle">Chỉ số giá</span>
+                      <span class="dashCount">{{ chiSoGia }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/csdl/svdt', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/csdl/svdt">
+                      <span class="dashTitle">Suất vốn đầu tư</span>
+                      <span class="dashCount">{{ suatVonDauTu }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/csdl/hdxd', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/csdl/hdxd">
+                      <span class="dashTitle">Hợp đồng</span>
+                      <span class="dashCount">{{ hopDong }}</span>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                Quản lý thông tin đề xuất
+                <ul class="dashSubList">
+                  <li>
+                    <a (click)="clickItemCongBo('/main/qldx/dm', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/qldx/dm">
+                      <span class="dashTitle">Định mức</span>
+                      <span class="dashCount">{{ dx_dinhMuc }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/qldx/dg', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/qldx/dg">
+                      <span class="dashTitle">Đơn giá</span>
+                      <span class="dashCount">{{ dx_donGia }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/qldx/gvl', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/qldx/gvl">
+                      <span class="dashTitle">Giá vật liệu</span>
+                      <span class="dashCount">{{ dx_giaVatLieu }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/qldx/gnc', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/qldx/gnc">
+                      <span class="dashTitle">Giá nhân công</span>
+                      <span class="dashCount">{{ dx_giaNhanCong }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/qldx/gcm', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/qldx/gcm">
+                      <span class="dashTitle">Giá ca máy và thiết bị thi công</span>
+                      <span class="dashCount">{{ dx_giaMayThiCong }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/qldx/csg', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/qldx/csg">
+                      <span class="dashTitle">Chỉ số giá</span>
+                      <span class="dashCount">{{ dx_chiSoGia }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/qldx/svdt', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/qldx/svdt">
+                      <span class="dashTitle">Suất vốn đầu tư</span>
+                      <span class="dashCount">{{ dx_suatVonDauTu }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/qldx/duan', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/qldx/duan">
+                      <span class="dashTitle">Thông tin dự án/Công trình</span>
+                      <span class="dashCount">{{ duAnCongTrinh }}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a (click)="clickItemCongBo('/main/qldx/hdxd', 'COSODULIEU')" routerLinkActive="active"
+                      routerLink="/main/qldx/hdxd">
+                      <span class="dashTitle">Hợp đồng</span>
+                      <span class="dashCount">{{ dx_hopDong }}</span>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                Quản lý giá thị trường
+                <ul class="dashSubList">
+                  <li>
+                    <a (click)="
+                        clickItemCongBo(
+                          '/main/giathitruong/giathitruongtiepnhan',
+                          'COSODULIEU'
+                        )
+                      " routerLinkActive="active" routerLink="/main/giathitruong/giathitruongtiepnhan">
+                      <span class="dashTitle">Doanh nghiệp gửi báo giá</span>
+                      <span class="dashCount">{{ doanhNghiepGuiBaoGia }}</span>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-sm-4 col-md-4">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <i class="fa fa-comments" aria-hidden="true"></i> Diễn đàn
+          </div>
+          <div class="panel-body scroll-dash">
+            <ul class="dashList">
+              <li>
+                <a routerLinkActive="active" routerLink="/main/diendan/diendanbaiviet"><span class="dashTitle">Chủ đề
+                    cần duyệt</span>
+                  <span class="dashCount">{{ baiVietChuDe }}</span>
+                </a>
+              </li>
+              <li>
+                <a routerLinkActive="active" routerLink="/main/diendan/diendanbaiviet"><span class="dashTitle">Bài viết
+                    vi phạm (Từ nhạy cảm)</span>
+                  <span class="dashCount">{{ dienDanBaiVietViPham }}</span>
+                </a>
+              </li>
+              <li>
+                <a routerLinkActive="active" routerLink="/main/diendan/binhluandiendan"><span class="dashTitle">Bình
+                    luận vi phạm (Từ nhạy cảm)</span>
+                  <span class="dashCount">{{ dienDanBinhLuanViPham }}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div [ngBusy]="busy"></div>

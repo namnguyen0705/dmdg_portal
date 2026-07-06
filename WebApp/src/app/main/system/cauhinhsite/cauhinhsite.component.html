@@ -1,0 +1,87 @@
+<div class="box box-primary box-chieu-cao">
+  <!-- /.box-header -->
+  <form class="form-horizontal" novalidate #addEditForm="ngForm" (ngSubmit)="saveChange(addEditForm)" *ngIf="entity">
+      <div class="text-right" style="border-bottom: 1px solid #3c8dbc8f;">
+        <button type="submit" class="btn btn-success btn-sm" [disabled]="!addEditForm.form.valid" style="margin: 4px 16px;">
+        <i class="fa fa-save"></i> Lưu cấu hình</button></div>
+    <div class="box-body-chs">
+      <div class="col-md-7">
+        <div class="form-group">
+          <label class="control-label">Nội dung Email kích hoạt</label>
+          <div>
+            <ckeditor #ckeditor name="EmailKichHoat" required [(ngModel)]="entity.EmailKichHoat" [config]="ckConfigFull"
+              debounce="500">
+            </ckeditor>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="control-label">Nội dung Email kích hoạt thành công</label>
+          <div>
+            <ckeditor #ckeditor name="EmailKichHoatThanhCong" required [(ngModel)]="entity.EmailKichHoatThanhCong"
+              [config]="ckConfigFull" debounce="500">
+            </ckeditor>
+          </div>
+        </div>
+        <!-- <div class="form-group">
+          <label class=" control-label">Nội dung Email nhận tin</label>
+          <div>
+            <ckeditor #ckeditor name="EmailNhanTin" required [(ngModel)]="entity.EmailNhanTin" [config]="ckConfigFull"
+              debounce="500">
+            </ckeditor>
+          </div>
+        </div> -->
+      </div>
+      <div class="col-md-5">
+        <div class="form-group">
+          <label class="control-label">Email hệ thống
+            <span class="error">*</span>
+          </label>
+          <div>
+            <input type="text" #emailHeThong="ngModel" [(ngModel)]="entity.EmailHeThong" required maxlength="255"
+              name="emailHeThong" class="form-control" placeholder="Nhập tên" [readonly]="flagXem" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="control-label">Mật khẩu Email hệ thống
+            <span class="error">*</span>
+          </label>
+          <div>
+            <input type="password" #passwordEmail="ngModel" [(ngModel)]="entity.PasswordEmail" required maxlength="255"
+              name="passwordEmail" class="form-control" [readonly]="flagXem" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="control-label">SMTP Host
+            <span class="error">*</span>
+          </label>
+          <div>
+            <input type="text" #smtpHost="ngModel" [(ngModel)]="entity.SmtpHost" required maxlength="255"
+              name="smtpHost" class="form-control" [readonly]="flagXem" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="control-label">SMTP Port
+            <span class="error">*</span>
+          </label>
+          <div>
+            <input type="number" #smtpPort="ngModel" [(ngModel)]="entity.SmtpPort" required 
+              name="smtpPort" class="form-control" [readonly]="flagXem" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="control-label">Giới hạn tải lên(MB)
+            <span class="error">*</span>
+          </label>
+          <div>
+            <input type="number" #sizeFileUpload="ngModel" [(ngModel)]="entity.SizeFileUpload" required maxlength="255"
+              name="sizeFileUpload" class="form-control" [readonly]="flagXem" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>
+
+<!-- Simple syntax -->
+<div [ngBusy]="busy"></div>
